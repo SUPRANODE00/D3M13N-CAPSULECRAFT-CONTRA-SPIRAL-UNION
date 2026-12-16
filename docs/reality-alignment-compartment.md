@@ -10,6 +10,22 @@ CONTRA-GENERATIVE ENGINE → MEMORY / REASONING / SPATIAL → API GATEWAY →
 REST · SOAP · MQTT → IPFS KUBO · HIVE CLOUD · SDK → ANDROID APK · BSD DEPLOYMENT
 ```
 
+## EPSILON // REALITY ALIGNMENT (v1.1)
+
+Fifth compartment, authoritative observation layer. ALPHA Sensory · BETA
+Motor · GAMMA Memory · DELTA Spatial · EPSILON Reality Alignment (actual
+server state, evidence, service verification). Connection states CONNECTED /
+DEGRADED / DISCONNECTED / UNVERIFIED — simulated never displays as connected.
+Classifications OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING.
+Endpoints `/api/v1/reality/{status,services,verify,evidence,events,compartments,approval}`
+with optional API-key auth, roles, rate limits, audit log, approval queue.
+MQTT reality topics and message schema in `src/contra_spiral/reality.py`;
+config contract `.env.example` (PROJECT_VERSION=1.1.0,
+BSD_DEPLOYMENT_TARGET=FREEBSD_COMPATIBLE — FreeBSD primary, OpenBSD separate).
+IPFS Evidence Vault: versioned manifests, approved docs, verification
+reports, public releases, non-sensitive records with CID + integrity hash;
+private memory/credentials/personal info/sensitive telemetry never published.
+
 ## Avatar Cortex
 
 Avatar Head (visual intelligence) · Cortex Core (contra-generative engine) ·

@@ -35,3 +35,17 @@ paths:
       summary: Evidence ledger entry by index or hash
       parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
       responses: { '200': { description: Entry }, '404': { description: Not found } }
+  /api/v1/reality/status:
+    get: { summary: Overall reality-alignment state (EPSILON), responses: { '200': { description: OK } } }
+  /api/v1/reality/services:
+    get: { summary: Connected-service registry with connection states, responses: { '200': { description: OK } } }
+  /api/v1/reality/verify:
+    post: { summary: Request a real service health check (unconfigured stays UNVERIFIED), responses: { '200': { description: Verification result }, '401': { description: Unauthorized } } }
+  /api/v1/reality/evidence:
+    get: { summary: Verification/evidence records, responses: { '200': { description: OK } } }
+  /api/v1/reality/events:
+    get: { summary: Server events and audit log, responses: { '200': { description: OK } } }
+  /api/v1/reality/compartments:
+    get: { summary: ALPHA–EPSILON compartment status, responses: { '200': { description: OK } } }
+  /api/v1/reality/approval:
+    post: { summary: Submit a human-approval request (queued PENDING), responses: { '200': { description: Queued }, '401': { description: Unauthorized } } }

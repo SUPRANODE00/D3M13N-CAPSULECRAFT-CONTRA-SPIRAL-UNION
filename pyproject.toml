@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "contra-spiral-union"
-version = "1.0.0"
+version = "1.1.0"
 description = "D3M13N CAPSULECRAFT Contra-Generative Spiral Union v1.0 — six-agent human-supervised prototype with hash-chained evidence ledger (simulated agents, no external actions)"
 readme = "README.md"
 requires-python = ">=3.10"

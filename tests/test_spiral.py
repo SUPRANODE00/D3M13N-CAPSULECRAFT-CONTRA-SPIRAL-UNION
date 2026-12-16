@@ -115,3 +115,32 @@ class TestCompartment(unittest.TestCase):
         env = soap_envelope("RunSpiral", {"x": "<script>"})
         self.assertIn("RunSpiral", env)
         self.assertNotIn("<script>", env)
+
+class TestRealityEpsilon(unittest.TestCase):
+    def test_unconfigured_service_never_connected(self):
+        from contra_spiral.reality import ServiceRegistry
+        reg = ServiceRegistry()
+        out = reg.verify("mqtt-hivemq")
+        self.assertEqual(out["status"], "UNVERIFIED")
+        self.assertIsNone(out["observed_at"])
+
+    def test_status_compartments_and_counts(self):
+        from contra_spiral.reality import ServiceRegistry
+        st = ServiceRegistry().status()
+        self.assertEqual([c["window"] for c in st["compartments"]],
+                         ["ALPHA", "BETA", "GAMMA", "DELTA", "EPSILON"])
+        self.assertEqual(st["connection_counts"]["CONNECTED"], 0)
+        self.assertFalse(st["external_actions_enabled"])
+
+    def test_approval_queue_pending(self):
+        from contra_spiral.reality import ServiceRegistry
+        reg = ServiceRegistry()
+        item = reg.request_approval("publish release")
+        self.assertEqual(item["state"], "PENDING")
+        self.assertEqual(reg.status()["approval_queue_pending"], 1)
+
+    def test_classification_pending_without_connections(self):
+        from contra_spiral.reality import ServiceRegistry, classify_verification
+        out = classify_verification("all services live", ServiceRegistry())
+        self.assertEqual(out["classification"], "PENDING")
+        self.assertIn("mqtt-hivemq", out["unverified"])

@@ -1,4 +1,4 @@
-# D3M13N 𖤐 CAPSULECRAFT — Contra-Generative Spiral Union v1.0
+# D3M13N 𖤐 CAPSULECRAFT — Contra-Generative Spiral Union v1.1
 
 **By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT** · Open source (MIT)
 
@@ -32,6 +32,13 @@ OpenAPI, SOAP WSDL adapter, HiveMQ MQTT topic spec, IPFS Kubo CID policy,
 Android TWA/APK path, and BSD deployment are in `docs/` and `sdk/` — external
 adapters stay **UNAVAILABLE** until configured and tested live.
 Detail: [docs/reality-alignment-compartment.md](docs/reality-alignment-compartment.md).
+
+**v1.1 EPSILON // REALITY ALIGNMENT** — fifth compartment and authoritative
+observation layer: service registry with CONNECTED / DEGRADED / DISCONNECTED /
+UNVERIFIED states (simulated never displays as connected), `/api/v1/reality/*`
+endpoints, approval queue, audit log, rate limits, optional API-key auth with
+roles, and OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING classifications.
+Config contract in `.env.example` (defaults, not credentials).
 
 ## The six agents
 

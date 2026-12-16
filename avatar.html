@@ -26,12 +26,18 @@ textarea{width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;bo
 <textarea id="proposal" rows="2">A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks.</textarea>
 <button id="run">Run spiral turn through the Cortex</button><div id="out" aria-live="polite"></div></div>
 <div class="grid" id="roles"></div>
+<div class="card"><h2>EPSILON // REALITY ALIGNMENT</h2>
+<p class="mut">ALPHA Sensory · BETA Motor · GAMMA Memory · DELTA Spatial · <b>EPSILON Reality Alignment</b> — actual server state, evidence, service verification. The Avatar visualizes, the Cortex reasons, EPSILON establishes what infrastructure can prove.</p>
+<div id="epsilon"></div>
+<p class="mut">States: CONNECTED (responded) · DEGRADED (responded with problem) · DISCONNECTED (unreachable) · UNVERIFIED (no successful verification). A simulated connection never displays as connected. Classifications: OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING.</p></div>
 <div class="card"><h2>Integration adapters — honest state</h2><div id="adapters"></div>
 <p class="mut">Real-time APIs, MQTT (HiveMQ Cloud), SOAP, and IPFS Kubo must be tested against actual services before being described as operational. A visual simulation is not evidence of a live connection. Private memory publication is prohibited; telemetry requires consent; unauthorized device control is prohibited.</p></div>
 </section>
 <script>
 const ROLES=[["Generator","SOLAR-02"],["Contrarian","ORACLE-05"],["Investigator","MANDALA-03"],["Validator","AXIS-04"],["Reconstructor","ATLAS-06"],["Archivist","EVIDENCE-07"]];
 document.getElementById('roles').innerHTML=ROLES.map(r=>`<div class="card"><b>${r[0]}</b><div class="mut">${r[1]} · SIMULATED</div></div>`).join('');
+const EPS=[["rest-api","UNVERIFIED"],["soap-gateway","UNVERIFIED"],["ipfs-kubo","UNVERIFIED"],["mqtt-hivemq","UNVERIFIED"],["sdk-javascript","UNVERIFIED"],["sdk-python","UNVERIFIED"],["android-client","UNVERIFIED"],["database-sqlite","UNVERIFIED"],["evidence-vault","UNVERIFIED"],["human approval queue","PENDING"]];
+document.getElementById('epsilon').innerHTML=EPS.map(e=>`<div>${e[0]} — <code>${e[1]}</code></div>`).join('')+'<p class="mut">Live states come from GET /api/v1/reality/status on the local/hosted server; this static page verifies nothing by itself.</p>';
 const AD=[["REST API (local)","CONFIGURED — local server in repo"],["SOAP gateway","UNAVAILABLE"],["HiveMQ Cloud MQTT","UNAVAILABLE — broker supplied by Erik via secure entry"],["IPFS Kubo","UNAVAILABLE — approved public CIDs only"],["Android APK (TWA)","Build path documented"],["BSD deployment","FreeBSD/OpenBSD docs; license MIT unless Erik chooses BSD"]];
 document.getElementById('adapters').innerHTML=AD.map(a=>`<div>${a[0]} — <code>${a[1]}</code></div>`).join('');
 // Three.js Avatar Cortex
@@ -46,10 +52,10 @@ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),
 const rings=ROLES.map((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35+i*.16,.015,8,80),
  new THREE.MeshBasicMaterial({color:[0x22d3ee,0xff007f,0x8b5cf6,0x34d399,0xf5c542,0xffffff][i]}));
  ring.rotation.x=Math.PI/2+i*.35;head.add(ring);return ring;});
-const cubicles=["ALPHA","BETA","GAMMA","DELTA"].map((n,i)=>{
+const cubicles=["ALPHA","BETA","GAMMA","DELTA","EPSILON"].map((n,i)=>{
  const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),
   new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.55}));
- b.position.set(Math.cos(i*Math.PI/2)*3.4,Math.sin(i*1.7)*.6,Math.sin(i*Math.PI/2)*3.4);scene.add(b);return b;});
+ b.position.set(Math.cos(i*2*Math.PI/5)*3.4,Math.sin(i*1.7)*.6,Math.sin(i*2*Math.PI/5)*3.4);if(i===4)b.material.color.set(0xf5c542);scene.add(b);return b;});
 const orb=new THREE.Mesh(new THREE.SphereGeometry(.3,20,20),
  new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true}));scene.add(orb);
 let mode=2;window.setMode=m=>{mode=m;document.getElementById('mode').textContent=["","POV VISOR","FOLLOW","OMNI ORB"][m];};

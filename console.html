@@ -28,12 +28,24 @@ code{color:var(--acc2)}a{color:var(--acc2)}
 @media(max-width:640px){header,main,footer{padding:14px}}
 </style></head><body>
 <header>
-<span class="badge">v1.1.4</span><span class="badge">LIVE ONLINE CONSOLE · in-tab</span><span class="badge">SIMULATED servers · UNVERIFIED</span><span class="badge">EPSILON zero-spoof</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
+<span class="badge">v1.1.4</span><span class="badge">● ACTIVE PAGE · GLOBAL GAMER CONSOLE</span><span class="badge">LIVE ONLINE CONSOLE · in-tab</span><span class="badge">GTA ARCHITECTURE v1.1.4</span><span class="badge">SIMULATED servers · UNVERIFIED</span><span class="badge">EPSILON zero-spoof</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
 <h1>D3M13N 𖤐 CAPSULECRAFT<br>Live Online Console</h1>
 <p class="sub">Compartment-Source Console-Injunction Hosting-Engine for the Reality POV World, by <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b>. This console runs entirely in your tab: every server is <b>SIMULATED · UNVERIFIED</b>, nothing is sent anywhere, and no external action executes without human approval.</p>
 <p><a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="pov.html"><b>Reality POV World →</b></a></p>
 </header>
 <main>
+
+<section class="card"><h2>🌐 Reality POV World — GTA systems (active)</h2>
+<p class="mut">This console is the active global gamer page for the POV World sandbox. Every system below is <b>SIMULATED</b> in-tab; servers stay <b>UNVERIFIED</b> under EPSILON zero-spoof.</p>
+<div class="grid">
+<div><h3><a href="pov.html">▶ Enter Reality POV World</a></h3><p class="mut">Third-person humanoid Avatar Cortex in simulated Houston / global server map.</p></div>
+<div><h3>Spatial grid streaming</h3><p class="mut">WorldGrid cells load/unload sectors around you (Python <code>WorldSpatialGrid</code>, 250 m / radius 2). <a href="docs/gta-architecture.md">Architecture doc</a></p></div>
+<div><h3>Vehicles + drift</h3><p class="mut"><span class="kbd">F</span> enter/exit cruisers, WASD/gamepad drive, Space/B handbrake drift-grip.</p></div>
+<div><h3>Combat / cover / wanted</h3><p class="mut">Pulse-only loadouts (scroll switch, <span class="kbd">R</span> reload), <span class="kbd">Q</span> cover snap, wanted ★0–5 patrol dispatch + evade cooldown.</p></div>
+<div><h3>Character creator</h3><p class="mut">Wardrobe slots, morph/face/iris sliders, tattoos, wetness/dirt, ragdoll balance, local JSON profile.</p></div>
+<div><h3>Missions / wanted / saves</h3><p class="mut">Mission chain M01 waypoint → M02 vehicle → M03 escape wanted → M04 free roam, simulated cash, rotating radar, health/armor, checkpoint + 3 save slots (cash/garage/weapons/missions JSON), multiplayer replication panel SIMULATED · UNVERIFIED — no real server. Audit: <code>sh tools/audit_missions.sh</code> · <code>missions.tsv</code></p></div>
+<div><h3>Traffic + spring-arm camera</h3><p class="mut">Waypoint traffic with yield + traffic lights, crowd grid despawn, orbit / OTS aim FOV 44 / vehicle chase.</p></div>
+</div></section>
 
 <section class="card"><h2>🎮 Player session</h2>
 <div class="grid">
@@ -82,7 +94,7 @@ code{color:var(--acc2)}a{color:var(--acc2)}
 </section>
 
 <section class="card"><h2>⚙️ Global gamer settings</h2>
-<p class="mut">Saved in this browser only (<code>localStorage</code>), applied to the Reality POV World on next load. Nothing is uploaded.</p>
+<p class="mut">Saved in this browser only (<code>localStorage</code> key <code>capsulecraft-gamer-settings</code>) and <b>synced same-origin into the Reality POV World on load</b>: camera default, base FOV, sensitivity, minimap/crosshair/EPSILON HUD/labels visibility. Sound/voice still start only on your tap in POV World (browser autoplay rules). Nothing is uploaded; clearing site data resets both pages.</p>
 <div class="grid">
 <div>
 <label>Graphics quality<select id="gfx"><option>Low</option><option selected>Medium</option><option>High</option><option>Ultra</option></select></label>
@@ -111,7 +123,10 @@ code{color:var(--acc2)}a{color:var(--acc2)}
 <table>
 <tr><td><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / arrows</td><td>Walk</td><td><span class="kbd">Shift</span></td><td>Sprint</td></tr>
 <tr><td><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></td><td>POV / follow / omni-lens camera</td><td><span class="kbd">Space</span></td><td>Pulse</td></tr>
-<tr><td><span class="kbd">Q</span></td><td>Hover</td><td><span class="kbd">B</span></td><td>Radar sweep</td></tr>
+<tr><td><span class="kbd">F</span></td><td>Enter / exit vehicle</td><td><span class="kbd">Space</span> driving</td><td>Handbrake drift</td></tr>
+<tr><td><span class="kbd">Q</span></td><td>Cover snap</td><td><span class="kbd">H</span></td><td>Hover</td></tr>
+<tr><td>Click / scroll / <span class="kbd">R</span></td><td>Fire pulse / switch loadout / reload</td><td><span class="kbd">Ctrl</span>/<span class="kbd">X</span> · <span class="kbd">G</span></td><td>Crouch · impact ragdoll</td></tr>
+<tr><td>Gamepad</td><td>Left stick move · RT/LT throttle/fire/aim · Y enter · B handbrake · right stick orbit</td><td><span class="kbd">B</span></td><td>Radar sweep</td></tr>
 <tr><td><span class="kbd">C</span></td><td>Day / -IR</td><td>Drag / wheel / touch joystick</td><td>Look / zoom / move</td></tr>
 </table>
 </section>

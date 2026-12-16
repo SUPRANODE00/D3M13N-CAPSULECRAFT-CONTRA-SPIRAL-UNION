@@ -1,0 +1,5 @@
+id	title	objective	reward_cash_simulated	trigger
+M01	Reach the Houston Origin waypoint	Walk or drive to the HOUSTON ORIGIN beacon	250	start
+M02	Enter a vehicle	Press F at a labelled cruiser	150	waypoint_reached
+M03	Escape wanted	Reach wanted 2+ then evade until heat clears	500	vehicle_entered
+M04	Free roam	Explore the streamed grid, creator, and console	0	escaped

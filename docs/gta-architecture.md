@@ -125,6 +125,18 @@ pipeline stages below are implemented as real-time procedural equivalents.
 | Balance / ragdoll | 💥 impact button or G: STUMBLE (arm flail) → RAGDOLL (procedural fall pose, limb sprawl) → GET_UP (eased recovery) → BALANCED; movement locked while down; no injury model | SIMULATED |
 | Character creator UI | 🎨 panel with all controls; **JSON save/load** to `localStorage` plus export/import text box — local browser only, nothing uploaded | SIMULATED |
 
+## Missions, HUD, saves & replication (simulated)
+
+| System | Implementation | State |
+|---|---|---|
+| Mission state machine | M01 reach Houston Origin waypoint → M02 enter vehicle → M03 escape wanted (★2+ then evade clear) → M04 free roam; simulated cash rewards ($250/$150/$500); definitions in `missions.tsv`, audited by `tools/audit_missions.sh` (cat/sed/awk, read-only) | SIMULATED |
+| Rotating minimap radar | Heading-up rotation, sweep, server/traffic/patrol/mission blips **clamped to the perimeter** when out of range, rotating north marker | SIMULATED |
+| Wanted HUD | ★0–5 stars **flash** at ★2+, patrol blips alternate red/blue | SIMULATED |
+| Health / armor | Health + armor bars; armor absorbs 65% of impact/patrol-contact damage; simulated respawn at origin | SIMULATED |
+| Checkpoint save | Auto-checkpoint on mission complete + 💾 button; `localStorage` restore on load | SIMULATED |
+| Save-slot serializer | 3 slots + JSON export/import serializing cash, garage, weapons, missions, position, health/armor, wanted, creator profile — local only | SIMULATED |
+| Multiplayer replication panel | Driver ownership / wanted / cash / mission mirror labelled **SIMULATED · UNVERIFIED** — no real multiplayer server, nothing transmitted | UNVERIFIED |
+
 ## Unreal Engine 5 equivalents (mapping, not a UE project)
 
 For developers reading this build from a UE5 background. This project is

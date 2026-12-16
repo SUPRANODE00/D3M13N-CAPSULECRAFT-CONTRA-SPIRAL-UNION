@@ -36,6 +36,8 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 #prompt{position:fixed;z-index:6;left:50%;bottom:24%;transform:translateX(-50%);display:none;background:rgba(7,5,16,.88);border:1px solid #22d3ee;border-radius:12px;padding:9px 16px;font-weight:700;color:#ece7ff;pointer-events:none}
 #prompt b{color:#22d3ee}
 #speedo{font-size:22px;font-weight:800;color:#22d3ee}
+#wanted.flash{animation:wflash .55s infinite alternate}
+@keyframes wflash{from{opacity:1;text-shadow:0 0 14px #f5c542}to{opacity:.35;text-shadow:none}}
 #worldmap{position:fixed;z-index:6;inset:8% 6%;display:none}
 #worldmap canvas{width:100%;height:calc(100% - 74px);background:#0b0720;border-radius:12px}
 @media(max-width:900px){#epsilon,#right{display:none}#epsilon.open,#right.open{display:block;top:132px}#right{right:12px}
@@ -70,7 +72,11 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div class="hud" id="bottom">
 <div class="panel" id="stats">
 <b>LVL 01 · OPERATIVE</b> <span class="mut" id="xp">0 XP · SIMULATED</span>
-<div class="mut">HP <span id="hpv">100</span></div><div class="bar"><i id="hp" style="width:100%"></i></div>
+<div class="mut">HEALTH <span id="hpv">100</span> · ARMOR <span id="armorv">50</span></div>
+<div class="bar"><i id="hp" style="width:100%"></i></div>
+<div class="bar"><i id="armor" style="width:50%;background:linear-gradient(90deg,#38bdf8,#818cf8)"></i></div>
+<div class="mut" id="missionState">MISSION M01 · Reach the Houston Origin waypoint · reward $250 SIMULATED</div>
+<div class="mut"><b id="cashState" style="color:#34d399">$0</b> simulated cash · <button id="checkpointBtn" class="alt" style="padding:4px 9px">💾 Checkpoint</button> <button id="netBtn" class="alt" style="padding:4px 9px">🌐 Network / Save slots</button></div>
 <div class="mut">STAMINA</div><div class="bar" id="stam"><i style="width:70%"></i></div>
 <div class="mut">CHARGE / -IR·SOLAR</div><div class="bar" id="charge"><i style="width:18%"></i></div>
 <div class="mut" id="telemetry">HDG 000° · Geofence INSIDE 152.4 m · Radar R=60 m</div>
@@ -121,6 +127,21 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <span class="mut" id="balanceState">BALANCED</span>
 <div style="margin-top:7px"><button id="creatorSave">💾 Save JSON (local)</button><button id="creatorLoad" class="alt">Load</button><button id="creatorExport" class="alt">Export</button></div>
 <textarea id="creatorJson" rows="4" style="width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:8px" placeholder="Creator JSON — Export fills this; paste JSON and press Load to import"></textarea>
+</div>
+
+<div class="hud panel" id="netPanel" style="display:none;left:12px;top:150px;width:300px;max-height:72vh;overflow:auto;pointer-events:auto">
+<h2 style="color:#22d3ee;margin:2px 0">🌐 MULTIPLAYER REPLICATION — SIMULATED</h2>
+<div class="mut">No real multiplayer server. This panel mirrors what <b>would</b> replicate — driver ownership, wanted, cash, mission — every value <b>SIMULATED · UNVERIFIED</b>, nothing leaves this tab. A simulated connection never displays as connected.</div>
+<div id="netState" class="mut" style="margin:7px 0"></div>
+<h2 style="color:#22d3ee;margin:8px 0 2px">💾 SAVE SLOTS — serializer (local)</h2>
+<div class="mut">Slots serialize cash / garage (owned vehicles) / weapons (loadout+ammo) / missions / position / health-armor / wanted to JSON in <code>localStorage</code>. Export/import via text box.</div>
+<div style="margin:7px 0">
+<button class="slotSave" data-slot="1">Save 1</button><button class="slotLoad alt" data-slot="1">Load 1</button>
+<button class="slotSave" data-slot="2">Save 2</button><button class="slotLoad alt" data-slot="2">Load 2</button>
+<button class="slotSave" data-slot="3">Save 3</button><button class="slotLoad alt" data-slot="3">Load 3</button></div>
+<div><button id="saveExport" class="alt">Export JSON</button><button id="saveImport" class="alt">Import JSON</button></div>
+<textarea id="saveJson" rows="6" style="width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:8px" placeholder="Save-game JSON — Export fills this; paste and Import to restore"></textarea>
+<div class="mut" id="saveOut"></div>
 </div>
 
 <div class="panel" id="worldmap"><h2 style="color:#22d3ee;margin:2px 0">🌍 Global server map — SIMULATED nodes, all UNVERIFIED</h2>
@@ -521,7 +542,8 @@ function setCam(n){camMode=n;document.querySelectorAll('.cam').forEach(b=>b.clas
 document.querySelectorAll('.cam').forEach(b=>b.onclick=()=>setCam(+b.dataset.cam));
 let drag=null;renderer.domElement.addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);
 addEventListener('pointerup',()=>drag=null);
-addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(.05,Math.min(1.15,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];});
+addEventListener('pointermove',e=>{if(!drag)return;const sens=(window.__gamerSettings&&+window.__gamerSettings.sens)||1;
+ yaw-=(e.clientX-drag[0])*.005*sens;pitch=Math.max(.05,Math.min(1.15,pitch+(e.clientY-drag[1])*.004*sens));drag=[e.clientX,e.clientY];});
 let wheelLock=0;
 addEventListener('wheel',e=>{if(controlMode==='IN_VEHICLE'||e.altKey){
   dist=Math.max(6,Math.min(30,dist+e.deltaY*.02));return;}
@@ -638,12 +660,13 @@ function updateWanted(dt,t){
    log(wanted?'Evading… wanted down to ★'+wanted:'★ Heat cleared — patrol stood down · SIMULATED');
    if(!wanted)heat=0;}}
  else{evadeT=0;
-  if(nearest<11&&controlMode==='ON_FOOT')heat=Math.min(100,heat+dt*1.2);}}
+  if(nearest<11&&controlMode==='ON_FOOT'){heat=Math.min(100,heat+dt*1.2);
+   if(Math.random()<dt*.5)damage(4,'patrol contact (simulated)');}}}
 
 /* ---------- balance: stumble / ragdoll / get-up (simulated) ---------- */
 let balanceState='BALANCED',balanceT=0,fallDir=1;
 function triggerImpact(){if(controlMode==='IN_VEHICLE'||balanceState!=='BALANCED')return;
- balanceState='STUMBLE';balanceT=0;fallDir=Math.random()<.5?-1:1;
+ balanceState='STUMBLE';balanceT=0;damage(9,'impact stumble');fallDir=Math.random()<.5?-1:1;
  blip(140,.25,'triangle',.08);log('Impact — stumble · balance simulation');}
 document.getElementById('ragdollBtn').onclick=triggerImpact;
 function updateBalance(dt,t){
@@ -670,6 +693,93 @@ function updateBalance(dt,t){
   if(k>=1){balanceState='BALANCED';avatar.rotation.x=0;avatar.position.y=0;
    log('Balanced again · get-up complete · SIMULATED');}}}
 addEventListener('keydown',e=>{if(e.code==='KeyG'&&!e.repeat)triggerImpact();});
+
+/* ---------- mission state machine + health/armor + cash + saves ----------
+   M01 waypoint -> M02 enter vehicle -> M03 escape wanted -> M04 free roam.
+   Cash is simulated. Checkpoint + save slots serialize to localStorage. */
+const MISSION_STATES=[
+ {id:'M01',title:'Reach the Houston Origin waypoint',reward:250},
+ {id:'M02',title:'Enter a vehicle (F at a cruiser)',reward:150},
+ {id:'M03',title:'Escape wanted: reach ★2+, then evade until heat clears',reward:500},
+ {id:'M04',title:'Free roam — explore grid, creator, console',reward:0}];
+let missionIdx=0,cash=0,health=100,armor=50,garage=[];
+function mission(){return MISSION_STATES[missionIdx];}
+function completeMission(why){const m=mission();if(m.reward){cash+=m.reward;}
+ xp+=25;blip(1046,.25,'triangle',.07);
+ log('✔ '+m.id+' complete · '+why+' · +$'+m.reward+' SIMULATED cash · balance $'+cash);
+ if(missionIdx<MISSION_STATES.length-1)missionIdx++;
+ checkpointSave('mission');}
+function updateMission(){
+ if(missionIdx===0){const d=Math.hypot(avatar.position.x-0,avatar.position.z-(-42));
+  if(d<9)completeMission('waypoint reached');}
+ else if(missionIdx===1){if(controlMode==='IN_VEHICLE'){
+  if(activeVehicle&&!garage.includes(activeVehicle.name))garage.push(activeVehicle.name);
+  completeMission('vehicle entered: '+(activeVehicle?activeVehicle.name:''));}}
+ else if(missionIdx===2){if(wanted>=2)window.__wasWanted=true;
+  if(window.__wasWanted&&wanted===0){window.__wasWanted=false;
+   completeMission('heat escaped');}}}
+function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
+  armor-=absorbed;n-=absorbed;}
+ health=Math.max(0,health-n);
+ if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
+  log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
+ else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
+function serializeSave(){return{version:'1.1.4',state:'SIMULATED',
+ external_actions_enabled:false,saved_at:new Date().toISOString(),
+ cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
+ missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,
+ position:{x:+avatar.position.x.toFixed(1),z:+avatar.position.z.toFixed(1)},
+ creator};}
+function applySave(d){if(!d||d.state!=='SIMULATED')throw new Error('not a simulated save');
+ cash=d.cash||0;garage=d.garage||[];xp=d.xp||0;
+ health=d.health??100;armor=d.armor??50;heat=d.heat||0;wanted=d.wanted||0;
+ missionIdx=Math.min(MISSION_STATES.length-1,d.missions?.missionIdx||0);
+ if(d.weapons){loadoutIdx=d.weapons.loadoutIdx||0;ammo=d.weapons.ammo??LOADOUTS[loadoutIdx].mag;}
+ if(d.position)avatar.position.set(d.position.x,0,d.position.z);
+ if(d.creator){Object.assign(creator,d.creator);
+  creator.tattoos=Object.assign({chest:false,arm:false,face:false},d.creator.tattoos||{});
+  syncCreatorUI();applyCreator();}
+ syncPatrol();}
+function checkpointSave(why){try{localStorage.setItem('capsulecraft.checkpoint.v1',
+ JSON.stringify(serializeSave()));
+ if(why==='manual')log('Checkpoint saved locally · '+mission().id+' · $'+cash+' SIMULATED');
+ }catch(e){}}
+document.getElementById('checkpointBtn').onclick=()=>checkpointSave('manual');
+try{const cp=localStorage.getItem('capsulecraft.checkpoint.v1');
+ if(cp){applySave(JSON.parse(cp));
+  setTimeout(()=>log('Checkpoint restored · '+mission().id+' · $'+cash+' SIMULATED cash'),600);}}catch(e){}
+document.getElementById('netBtn').onclick=()=>{
+ const el=document.getElementById('netPanel');
+ el.style.display=el.style.display==='none'?'block':'none';};
+document.querySelectorAll('.slotSave').forEach(b=>b.onclick=()=>{
+ localStorage.setItem('capsulecraft.save.slot'+b.dataset.slot,JSON.stringify(serializeSave()));
+ document.getElementById('saveOut').textContent='Slot '+b.dataset.slot+' saved · $'+cash+' · '+mission().id+' · SIMULATED';
+ log('Save slot '+b.dataset.slot+' written (localStorage)');});
+document.querySelectorAll('.slotLoad').forEach(b=>b.onclick=()=>{
+ try{const raw=localStorage.getItem('capsulecraft.save.slot'+b.dataset.slot);
+  if(!raw){document.getElementById('saveOut').textContent='Slot '+b.dataset.slot+' empty';return;}
+  applySave(JSON.parse(raw));
+  document.getElementById('saveOut').textContent='Slot '+b.dataset.slot+' loaded · $'+cash+' · '+mission().id;
+  log('Save slot '+b.dataset.slot+' loaded · SIMULATED');}
+ catch(e){document.getElementById('saveOut').textContent='Slot load failed — invalid JSON';}});
+document.getElementById('saveExport').onclick=()=>{
+ document.getElementById('saveJson').value=JSON.stringify(serializeSave(),null,1);
+ log('Save JSON exported — cash/garage/weapons/missions');};
+document.getElementById('saveImport').onclick=()=>{
+ try{applySave(JSON.parse(document.getElementById('saveJson').value));
+  document.getElementById('saveOut').textContent='Imported · $'+cash+' · '+mission().id+' · SIMULATED';
+  log('Save JSON imported · SIMULATED');}
+ catch(e){document.getElementById('saveOut').textContent='Import failed — invalid save JSON';}};
+function updateNetPanel(){
+ const el=document.getElementById('netState');if(!el)return;
+ const owner=controlMode==='IN_VEHICLE'&&activeVehicle?activeVehicle.name+' → SELF-4179 (driver)':'none (on foot)';
+ el.innerHTML=
+  'Session: <b>UNVERIFIED · SIMULATED</b> (no server)<br>'+
+  'Driver ownership: '+owner+'<br>'+
+  'Wanted sync: ★'+wanted+' · heat '+heat.toFixed(0)+' · SIMULATED<br>'+
+  'Cash sync: $'+cash+' SIMULATED · garage: '+(garage.join(', ')||'empty')+'<br>'+
+  'Mission sync: '+mission().id+' '+mission().title+'<br>'+
+  'Replication tick: in-tab mirror only · external_actions_enabled=false';}
 
 /* ---------- unified input mapping: keyboard + touch + gamepad ----------
    Every device writes into one normalized Input state each frame, so the
@@ -752,12 +862,25 @@ function drawMinimap(t){const S=336,C=S/2,scale=S/340;mm.clearRect(0,0,S,S);
  if(sweepOn){const a=t*1.4;const gr=mm.createConicGradient?null:null;
   mm.fillStyle='rgba(52,211,153,.20)';mm.beginPath();mm.moveTo(C,C);
   mm.arc(C,C,60*scale*1.7,a,a+.7);mm.closePath();mm.fill();}
- const px=x=>C+(x-avatar.position.x)*scale*1.7,pz=z=>C+(z-avatar.position.z)*scale*1.7;
- for(const b of beacons){mm.fillStyle='#fbbf24';mm.beginPath();mm.arc(px(b.x),pz(b.z),5,0,7);mm.fill();}
- mm.fillStyle='#a99fd1';for(const car of cars){mm.fillRect(px(car.g.position.x)-2,pz(car.g.position.z)-2,4,4);}
- mm.save();mm.translate(C,C);mm.rotate(-avatar.rotation.y);
- mm.fillStyle='#22d3ee';mm.beginPath();mm.moveTo(0,-13);mm.lineTo(8,10);mm.lineTo(-8,10);mm.closePath();mm.fill();mm.restore();
- mm.fillStyle='#ece7ff';mm.font='bold 17px system-ui';mm.textAlign='center';mm.fillText('N',C,24);}
+ /* rotatingRadar: world rotates around heading-up player; blips beyond
+    radar range clamp to the perimeter ring (GTA-style) */
+ const rot=avatar.rotation.y,cosR=Math.cos(rot),sinR=Math.sin(rot);
+ const blip=(x,z,color,r)=>{let dx=(x-avatar.position.x)*scale*1.7;
+  let dz=(z-avatar.position.z)*scale*1.7;
+  let rx=dx*cosR-dz*sinR,rz=dx*sinR+dz*cosR;
+  const d=Math.hypot(rx,rz),maxR=C-14;
+  if(d>maxR){rx*=maxR/d;rz*=maxR/d;}
+  mm.fillStyle=color;mm.beginPath();mm.arc(C+rx,C+rz,r,0,7);mm.fill();};
+ for(const b of beacons)blip(b.x,b.z,'#fbbf24',5);
+ for(const car of cars)blip(car.g.position.x,car.g.position.z,'#a99fd1',2.5);
+ for(const u of patrol)blip(u.g.position.x,u.g.position.z,
+  Math.sin(t*10)>0?'#ef4444':'#3b82f6',5);
+ if(missionIdx===0)blip(0,-42,'#34d399',7); /* mission waypoint */
+ mm.fillStyle='#22d3ee';mm.beginPath();mm.moveTo(C,C-13);mm.lineTo(C+8,C+10);
+ mm.lineTo(C-8,C+10);mm.closePath();mm.fill(); /* heading-up arrow */
+ const nx=C+Math.sin(rot)*(C-22),nz=C-Math.cos(rot)*(C-22);
+ mm.fillStyle='#ece7ff';mm.font='bold 17px system-ui';mm.textAlign='center';
+ mm.fillText('N',nx,nz+6);}
 
 
 /* ---------- sound + voice (user-gesture only, no autoplay) ---------- */
@@ -1002,6 +1125,15 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   const wEl=document.getElementById('wanted');
   wEl.firstChild.textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted)+' ';
   wEl.style.color=wanted?'#f5c542':'#475569';
+  wEl.classList.toggle('flash',wanted>=2); /* wantedFlash */
+  document.getElementById('missionState').textContent='MISSION '+mission().id+' · '+
+   mission().title+(mission().reward?' · reward $'+mission().reward+' SIMULATED':'');
+  document.getElementById('cashState').textContent='$'+cash;
+  document.getElementById('hp').style.width=health+'%';
+  document.getElementById('hpv').textContent=health.toFixed(0);
+  document.getElementById('armor').style.width=armor+'%';
+  document.getElementById('armorv').textContent=armor.toFixed(0);
+  updateNetPanel();
   document.getElementById('heatState').textContent='WANTED '+wanted+
    (wanted?' · patrol '+patrol.length+' · evade: break 85 m for 6 s':' · heat clear')+' · SIMULATED';
   document.getElementById('loadoutState').textContent='Loadout: '+LOADOUTS[loadoutIdx].name+
@@ -1018,10 +1150,21 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   else{const nv=nearestVehicle();
    promptEl.style.display=nv?'block':'none';
    if(nv)promptEl.innerHTML='<b>F</b> / Y / 🚗 enter '+nv.name+' · SIMULATED vehicle';}}
- updateWanted(dt,t);updateBalance(dt,t);
- const targetFov=(input.aim&&!driving)?44:58; /* OTS aim FOV 44 (spring-arm) */
+ updateWanted(dt,t);updateBalance(dt,t);updateMission();
+ const targetFov=(input.aim&&!driving)?44:(window.__baseFov||58); /* OTS aim FOV 44 (spring-arm) */
  if(Math.abs(camera.fov-targetFov)>.1){camera.fov+=(targetFov-camera.fov)*Math.min(1,dt*9);
   camera.updateProjectionMatrix();}
  drawMinimap(t);renderer.render(scene,camera);}
+/* global gamer settings sync: console.html -> localStorage -> POV World */
+try{const gs=JSON.parse(localStorage.getItem('capsulecraft-gamer-settings')||'null');
+ if(gs){window.__gamerSettings=gs;
+  if(gs.cam)setCam(+gs.cam);
+  if(gs.fov){window.__baseFov=+gs.fov;camera.fov=+gs.fov;camera.updateProjectionMatrix();}
+  if(gs.minimap===false)document.getElementById('minimap').style.display='none';
+  if(gs.hud===false){document.getElementById('epsilon').style.display='none';
+   document.getElementById('right').style.display='none';}
+  if(gs.labels===false)beacons.forEach(b=>b.g.children.forEach(c=>{if(c.isSprite)c.visible=false;}));
+  log('Global gamer settings synced from console (localStorage, this browser)');
+ }}catch(e){}
 animate();
 </script></body></html>

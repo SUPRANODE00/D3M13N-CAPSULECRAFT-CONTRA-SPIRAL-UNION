@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Reality POV World — D3M13N 𖤐 CAPSULECRAFT · EPSILON Zero-Spoof</title>
+<meta name="description" content="GTA-style third-person humanoid POV in a simulated Houston / global server world. DS Daemon Radar × Avatar Cortex × Contra-Generative Spiral Union. SIMULATED, external_actions_enabled=false, human_approval_required=true, FreeBSD-first v1.1, OpenBSD Phase 2, EPSILON zero-spoof.">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070510;color:#ece7ff;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+#scene{position:fixed;inset:0}canvas{display:block}
+.hud{position:fixed;z-index:5;pointer-events:none}.hud button,.hud a{pointer-events:auto}
+#top{top:0;left:0;right:0;padding:10px 14px;background:linear-gradient(180deg,rgba(7,5,16,.88),transparent)}
+h1{font-size:clamp(17px,3vw,27px);margin:2px 0}.sub{color:#a99fd1;font-size:12.5px;max-width:900px}
+.badge{display:inline-block;border:1px solid #2e2260;border-radius:999px;padding:2px 9px;margin:2px;color:#f5c542;font-size:12px;background:rgba(18,12,38,.8)}
+.badge.sim{color:#22d3ee}.badge.warn{color:#fbbf24}
+.panel{background:rgba(18,12,38,.86);border:1px solid #2e2260;border-radius:14px;padding:11px 13px;backdrop-filter:blur(4px)}
+#epsilon{left:12px;top:150px;width:248px;max-height:52vh;overflow:auto}
+#right{right:12px;top:150px;width:248px;max-height:52vh;overflow:auto}
+#epsilon h2,#right h2{font-size:13px;letter-spacing:.08em;color:#22d3ee;margin:2px 0 7px}
+.svc{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #241a4d;font-size:12.5px}
+.unv{color:#fbbf24;font-weight:700}.pend{color:#f5c542;font-weight:700}.mut{color:#a99fd1;font-size:12px}
+.comp{border-left:4px solid #8b5cf6;padding:4px 8px;margin:5px 0;background:rgba(11,7,32,.7);font-size:12.5px}
+.comp b{color:#f5c542}.agent{display:flex;justify-content:space-between;font-size:12.5px;padding:2.5px 0;border-bottom:1px solid #241a4d}
+#bottom{left:0;right:0;bottom:0;padding:10px 14px;display:flex;gap:12px;align-items:flex-end;justify-content:space-between;background:linear-gradient(0deg,rgba(7,5,16,.9),transparent)}
+#stats{min-width:230px}.bar{height:9px;background:#241a4d;border-radius:99px;overflow:hidden;margin:3px 0 7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#22d3ee)}
+#stam i{background:linear-gradient(90deg,#f5c542,#f59e0b)}#charge i{background:linear-gradient(90deg,#8b5cf6,#ec4899)}
+#minimap{width:168px;height:168px;border:2px solid #2e2260;border-radius:50%;background:rgba(7,5,16,.85)}
+button{background:#8b5cf6;color:#fff;border:0;border-radius:10px;padding:9px 13px;font-weight:700;cursor:pointer;margin:3px}
+button.alt{background:rgba(18,12,38,.85);border:1px solid #22d3ee;color:#22d3ee}button.on{background:#22d3ee;color:#071018}
+a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidden}
+#visor{position:fixed;inset:0;z-index:4;pointer-events:none;display:none;background:radial-gradient(circle at 50% 50%,transparent 42%,rgba(7,5,16,.55) 78%);border:2px solid rgba(34,211,238,.25)}
+#visor:before,#visor:after{content:"";position:absolute;background:rgba(34,211,238,.7);left:50%;top:50%}
+#visor:before{width:26px;height:2px;transform:translate(-50%,-50%)}#visor:after{width:2px;height:26px;transform:translate(-50%,-50%)}
+#touch{display:none;gap:6px;flex-wrap:wrap;justify-content:center}
+#touch button{width:52px;height:52px;border-radius:50%;font-size:18px;padding:0}
+#worldmap{position:fixed;z-index:6;inset:8% 6%;display:none}
+#worldmap canvas{width:100%;height:calc(100% - 74px);background:#0b0720;border-radius:12px}
+@media(max-width:900px){#epsilon,#right{display:none}#epsilon.open,#right.open{display:block;top:132px}#right{right:12px}
+ #minimap{width:112px;height:112px}#stats{min-width:170px}#touch{display:flex}.sub{display:none}}
+</style></head><body>
+<div id="scene" aria-label="Simulated 3D Houston world with third-person humanoid avatar"></div>
+<div id="visor"></div>
+
+<header class="hud" id="top">
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span>
+<h1>Reality POV World — Humanoid Avatar × DS Daemon Radar</h1>
+<div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a></div>
+<div>
+<button data-cam="1" class="cam alt">[1] POV VISOR</button><button data-cam="2" class="cam on">[2] FOLLOW CAM</button><button data-cam="3" class="cam alt">[3] OMNI-LENS ORB</button>
+<button id="worldBtn" class="alt">🌍 Global server map</button><button id="epsBtn" class="alt">EPSILON</button><button id="agentsBtn" class="alt">Agents</button>
+</div></header>
+
+<aside class="hud panel" id="epsilon"><h2>EPSILON // REALITY ALIGNMENT</h2>
+<div class="mut">ALPHA Sensory · BETA Motor · GAMMA Memory · DELTA Spatial · <b>EPSILON</b> server state, evidence, verification. A simulated connection never displays as connected.</div>
+<div id="services"></div>
+<div class="mut" style="margin-top:7px">States: CONNECTED · DEGRADED · DISCONNECTED · <span class="unv">UNVERIFIED</span>. Classes: OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING / UNVERIFIED. Live states come from <code>GET /api/v1/reality/status</code> on a local/hosted server; this static page verifies nothing by itself.</div>
+<div class="mut">Config: BSD_DEPLOYMENT_TARGET=FREEBSD_COMPATIBLE · OPENBSD_SUPPORT=PHASE_2 · EVIDENCE_VAULT_BACKEND=ZFS · ADAPTER_ISOLATION=FREEBSD_JAILS · PRIVATE_MEMORY_PUBLICATION=false · TELEMETRY_CONSENT_REQUIRED=true</div>
+</aside>
+
+<aside class="hud panel" id="right"><h2>AVATAR CORTEX · COMPARTMENTS</h2><div id="comps"></div>
+<h2 style="margin-top:10px">CONTRA-GENERATIVE UNION</h2><div id="agents"></div>
+<div class="mut" style="margin-top:7px">GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERVE → DISTRIBUTE. Human approval queue: <span class="pend">PENDING</span> — nothing executes from this page.</div>
+</aside>
+
+<div class="hud" id="bottom">
+<div class="panel" id="stats">
+<b>LVL 01 · OPERATIVE</b> <span class="mut" id="xp">0 XP · SIMULATED</span>
+<div class="mut">HP <span id="hpv">100</span></div><div class="bar"><i id="hp" style="width:100%"></i></div>
+<div class="mut">STAMINA</div><div class="bar" id="stam"><i style="width:70%"></i></div>
+<div class="mut">CHARGE / -IR·SOLAR</div><div class="bar" id="charge"><i style="width:18%"></i></div>
+<div class="mut" id="telemetry">HDG 000° · Geofence INSIDE 152.4 m · Radar R=60 m</div>
+<div id="log" aria-live="polite"></div>
+</div>
+<div style="text-align:center">
+<div id="touch"><button data-k="KeyA">◀</button><button data-k="KeyW">▲</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button><button id="pulseBtn">◎</button></div>
+<div class="mut" style="background:rgba(7,5,16,.7);border-radius:8px;padding:4px 8px">WASD / arrows move · Shift sprint · drag look · wheel zoom · Space pulse · Q hover · B sweep · C day/-IR · 1/2/3 cameras</div>
+</div>
+<canvas id="minimap" width="336" height="336" aria-label="Simulated radar minimap"></canvas>
+</div>
+
+<div class="panel" id="worldmap"><h2 style="color:#22d3ee;margin:2px 0">🌍 Global server map — SIMULATED nodes, all UNVERIFIED</h2>
+<div class="mut">Houston origin (SELF-4179 sector HOME, simulated) plus architectural server targets. Dots are visualization, not live connections. <button id="worldClose" class="alt">Close</button></div>
+<canvas id="worldCanvas" width="1100" height="560"></canvas></div>
+
+<script>
+const SERVICES=[["rest-api","UNVERIFIED"],["soap-gateway","UNVERIFIED"],["ipfs-kubo","UNVERIFIED"],["mqtt-hivemq","UNVERIFIED"],["sdk-javascript","UNVERIFIED"],["sdk-python","UNVERIFIED"],["android-client","UNVERIFIED"],["database-sqlite","UNVERIFIED"],["evidence-vault-zfs","UNVERIFIED"],["freebsd-jail-gateway","UNVERIFIED"],["human-approval-queue","PENDING"]];
+document.getElementById('services').innerHTML=SERVICES.map(s=>`<div class="svc"><span>${s[0]}</span><span class="${s[1]==='PENDING'?'pend':'unv'}">${s[1]}</span></div>`).join('');
+const COMPS=[["ALPHA","Sensory — authorized inputs"],["BETA","Motor — approved interface actions"],["GAMMA","Memory — compartmentalized records"],["DELTA","Spatial — avatar & world rendering"],["EPSILON","Reality Alignment — verification authority"]];
+document.getElementById('comps').innerHTML=COMPS.map(c=>`<div class="comp"><b>${c[0]}</b> · ${c[1]}</div>`).join('');
+const AGENTS=[["Generator","SOLAR-02"],["Contrarian","ORACLE-05"],["Investigator","MANDALA-03"],["Validator","AXIS-04"],["Reconstructor","ATLAS-06"],["Archivist","EVIDENCE-07"]];
+document.getElementById('agents').innerHTML=AGENTS.map(a=>`<div class="agent"><span>${a[0]}</span><span class="mut">${a[1]} · SIMULATED</span></div>`).join('');
+const logEl=document.getElementById('log');const logs=[];
+function log(m){logs.unshift(new Date().toLocaleTimeString()+" "+m);logEl.innerHTML=logs.slice(0,3).join("<br>");}
+log("Daemon online · simulated world · BLE detached · EPSILON UNVERIFIED defaults");
+
+/* ---------- Three.js world (DS Daemon Radar city × Avatar Cortex) ---------- */
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0a0820);scene.fog=new THREE.Fog(0x0a0820,90,340);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,900);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.getElementById('scene').appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xcfc4ff,0x1a1238,.95));
+const sun=new THREE.DirectionalLight(0xffe9b0,1.15);sun.position.set(80,120,40);scene.add(sun);
+const M=(c,r=.75,m=.1)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(520,520),M(0x14102e,.95));ground.rotation.x=-Math.PI/2;scene.add(ground);
+/* street grid — Houston downtown flavour, improvised */
+const roadMat=M(0x1d1d2b,.9),lineMat=new THREE.MeshBasicMaterial({color:0xf5c542});
+for(let i=-5;i<=5;i++){for(const rot of[0,Math.PI/2]){
+ const r=new THREE.Mesh(new THREE.PlaneGeometry(520,11),roadMat);r.rotation.x=-Math.PI/2;r.rotation.z=rot;
+ r.position.set(rot?i*42:0,.02,rot?0:i*42);scene.add(r);
+ for(let d=-240;d<250;d+=16){const l=new THREE.Mesh(new THREE.PlaneGeometry(6,.35),lineMat);l.rotation.x=-Math.PI/2;l.rotation.z=rot;
+  l.position.set(rot?i*42:d,.04,rot?d:i*42);scene.add(l);}}}
+/* buildings with lit windows */
+function building(x,z,w,d,h,c){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,.6,.25));b.position.set(x,h/2,z);scene.add(b);
+ const win=new THREE.MeshBasicMaterial({color:0x9be7ff});
+ for(let y=4;y<h-2;y+=4)for(let k=-1;k<=1;k++)if(Math.random()>.45){
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2),win);p.position.set(x+k*w/3.4,y,z+d/2+.06);scene.add(p);}
+ const edge=new THREE.LineSegments(new THREE.EdgesGeometry(b.geometry),new THREE.LineBasicMaterial({color:0x8b5cf6,transparent:true,opacity:.35}));
+ edge.position.copy(b.position);scene.add(edge);return b;}
+const palette=[0x241a4d,0x1c2a52,0x2e1a52,0x16303a,0x33204d];
+for(let gx=-5;gx<5;gx++)for(let gz=-5;gz<5;gz++){if(Math.random()<.16)continue;
+ building(gx*42+21+(Math.random()*6-3),gz*42+21+(Math.random()*6-3),16+Math.random()*12,16+Math.random()*12,14+Math.random()*62,palette[(gx+gz+20)%5]);}
+/* bayou strip + geofence ring */
+const bayou=new THREE.Mesh(new THREE.PlaneGeometry(520,20),new THREE.MeshStandardMaterial({color:0x0e4a5a,roughness:.25,metalness:.5}));
+bayou.rotation.x=-Math.PI/2;bayou.position.set(0,.03,-168);scene.add(bayou);
+const fence=new THREE.Mesh(new THREE.RingGeometry(151.4,152.4,96),new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:.55,side:THREE.DoubleSide}));
+fence.rotation.x=-Math.PI/2;fence.position.y=.08;scene.add(fence);
+/* server node beacons — UNVERIFIED */
+const NODES=[["HOUSTON ORIGIN",0,-42,0x22d3ee],["REST API",84,42,0xfbbf24],["SOAP GW",-84,84,0xfbbf24],["IPFS KUBO",126,-84,0xfbbf24],["MQTT HIVEMQ",-126,-42,0xfbbf24],["FREEBSD JAIL",42,126,0x8b5cf6],["EVIDENCE ZFS",-42,168,0x8b5cf6],["OPENBSD PH2",168,84,0x64748b]];
+const beacons=[];
+function label(text,color){const c=document.createElement('canvas');c.width=512;c.height=96;const g=c.getContext('2d');
+ g.fillStyle='rgba(7,5,16,.82)';g.fillRect(0,0,512,96);g.strokeStyle=color;g.strokeRect(3,3,506,90);
+ g.fillStyle='#ece7ff';g.font='bold 34px system-ui';g.textAlign='center';g.fillText(text,256,42);
+ g.fillStyle='#fbbf24';g.font='bold 26px system-ui';g.fillText('UNVERIFIED · SIMULATED',256,78);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));s.scale.set(26,4.9,1);return s;}
+for(const [name,x,z,c] of NODES){const g=new THREE.Group();g.position.set(x,0,z);
+ const beam=new THREE.Mesh(new THREE.CylinderGeometry(.7,2.2,46,10,1,true),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.28,side:THREE.DoubleSide}));
+ beam.position.y=23;g.add(beam);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(2.1,20,16),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.75,transparent:true,opacity:.92}));
+ orb.position.y=17;g.add(orb);const lab=label(name,'#'+c.toString(16).padStart(6,'0'));lab.position.y=23;g.add(lab);
+ scene.add(g);beacons.push({g,orb,name,x,z});}
+/* traffic on lanes (spline-following, rule-based) */
+const cars=[];
+for(let i=0;i<26;i++){const g=new THREE.Group();const col=[0x22d3ee,0xf5c542,0xec4899,0xe2e8f0,0x8b5cf6][i%5];
+ const body=new THREE.Mesh(new THREE.BoxGeometry(2.1,.75,4.4),M(col,.35,.6));body.position.y=.65;g.add(body);
+ const cab=new THREE.Mesh(new THREE.BoxGeometry(1.8,.65,2.1),M(0x111827,.25,.6));cab.position.set(0,1.25,-.2);g.add(cab);
+ const hl=new THREE.Mesh(new THREE.SphereGeometry(.16,8,8),new THREE.MeshBasicMaterial({color:0xfff7cc}));
+ hl.position.set(.7,.65,2.25);g.add(hl);const hr=hl.clone();hr.position.x=-.7;g.add(hr);
+ const horiz=i%2===0,lane=(Math.floor(Math.random()*9)-4)*42+(Math.random()<.5?-3.5:3.5);
+ scene.add(g);cars.push({g,horiz,lane,pos:Math.random()*460-230,speed:(9+Math.random()*13)*(lane%84===3.5||lane%84===-38.5?1:-1)});}
+/* pedestrians — simulated NPC capsules */
+const peds=[];
+for(let i=0;i<18;i++){const g=new THREE.Group();
+ const b=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.8,10),M(palette[i%5],.7));
+ b.position.y=1.05;g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),M(0xd9b48f,.6));h.position.y=2.15;g.add(h);
+ g.position.set(Math.random()*360-180,0,Math.random()*360-180);scene.add(g);
+ peds.push({g,dir:Math.random()*Math.PI*2,speed:1.2+Math.random()*1.4,phase:Math.random()*9});}
+/* ---------- humanoid avatar (Avatar Cortex) ---------- */
+const avatar=new THREE.Group();
+const suit=M(0x1e1b4b,.5,.35),glowC=new THREE.MeshStandardMaterial({color:0x22d3ee,emissive:0x22d3ee,emissiveIntensity:1.1});
+function limb(x,y,len,r,mat){const p=new THREE.Group();p.position.set(x,y,0);
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.8,len,10),mat);m.position.y=-len/2;p.add(m);avatar.add(p);return p;}
+const torso=new THREE.Mesh(new THREE.CylinderGeometry(.52,.38,1.15,14),suit);torso.position.y=1.62;avatar.add(torso);
+const chest=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),glowC);chest.position.set(0,1.78,.42);avatar.add(chest);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.46,24,18),new THREE.MeshPhysicalMaterial({color:0x9be7ff,transparent:true,opacity:.42,roughness:.15,metalness:.1}));
+head.position.y=2.62;avatar.add(head);
+const cortex=new THREE.Mesh(new THREE.IcosahedronGeometry(.24,1),new THREE.MeshStandardMaterial({color:0xf5c542,emissive:0xf5c542,emissiveIntensity:1.2}));
+cortex.position.y=2.62;avatar.add(cortex);
+const rings=[];for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.62+i*.07,.022,8,48),
+ new THREE.MeshBasicMaterial({color:i%2?0x8b5cf6:0x22d3ee,transparent:true,opacity:.75}));
+ r.position.y=2.62;r.rotation.x=Math.PI/2.4+i*.22;avatar.add(r);rings.push(r);}
+const armL=limb(-.68,2.05,1.05,.15,suit),armR=limb(.68,2.05,1.05,.15,suit);
+const legL=limb(-.27,1.08,1.05,.18,M(0x111827,.6,.2)),legR=limb(.27,1.08,1.05,.18,M(0x111827,.6,.2));
+const orb=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),new THREE.MeshStandardMaterial({color:0xec4899,emissive:0xec4899,emissiveIntensity:.9,transparent:true,opacity:.9}));
+scene.add(orb);
+const sweep=new THREE.Mesh(new THREE.RingGeometry(58,60,64,1,0,.7),new THREE.MeshBasicMaterial({color:0x34d399,transparent:true,opacity:.4,side:THREE.DoubleSide}));
+sweep.rotation.x=-Math.PI/2;sweep.position.y=.12;scene.add(sweep);
+avatar.position.set(0,0,18);scene.add(avatar);
+
+/* ---------- movement / cameras ---------- */
+const keys={};let yaw=0,pitch=.32,dist=13,camMode=2,hover=false,ir=false,walkPhase=0,charge=18,stamina=70,xp=0,sweepOn=true;
+addEventListener('keydown',e=>{keys[e.code]=true;
+ if(e.code==='Digit1')setCam(1);if(e.code==='Digit2')setCam(2);if(e.code==='Digit3')setCam(3);
+ if(e.code==='KeyQ'){hover=!hover;log(hover?"Hover engaged · simulated":"Hover off");}
+ if(e.code==='KeyB'){sweepOn=!sweepOn;log("Radar sweep "+(sweepOn?"ON R=60m":"OFF"));}
+ if(e.code==='KeyC'){ir=!ir;scene.background.set(ir?0x160a24:0x0a0820);sun.intensity=ir?.35:1.15;log(ir?"-IR / night mode · simulated":"Day / solar mode");}
+ if(e.code==='Space'){e.preventDefault();pulse();}});
+addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('#touch button[data-k]').forEach(b=>{
+ const on=e=>{e.preventDefault();keys[b.dataset.k]=true;},off=()=>keys[b.dataset.k]=false;
+ b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);});
+document.getElementById('pulseBtn').onclick=pulse;
+function pulse(){charge=Math.min(100,charge+6);xp+=5;
+ const near=beacons.map(b=>({n:b.name,d:Math.hypot(b.x-avatar.position.x,b.z-avatar.position.z)})).sort((a,b)=>a.d-b.d)[0];
+ log(`Pulse ◎ nearest node ${near.n} ${near.d.toFixed(0)} m · still UNVERIFIED · +5 XP`);}
+function setCam(n){camMode=n;document.querySelectorAll('.cam').forEach(b=>b.classList.toggle('on',+b.dataset.cam===n));
+ document.querySelectorAll('.cam').forEach(b=>b.classList.toggle('alt',+b.dataset.cam!==n));
+ document.getElementById('visor').style.display=n===1?'block':'none';
+ log(["","POV VISOR","FOLLOW CAM","OMNI-LENS ORB FOLLOW"][n]+" · simulated");}
+document.querySelectorAll('.cam').forEach(b=>b.onclick=()=>setCam(+b.dataset.cam));
+let drag=null;renderer.domElement.addEventListener('pointerdown',e=>drag=[e.clientX,e.clientY]);
+addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(.05,Math.min(1.15,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];});
+addEventListener('wheel',e=>dist=Math.max(6,Math.min(30,dist+e.deltaY*.02)));
+document.getElementById('epsBtn').onclick=()=>document.getElementById('epsilon').classList.toggle('open');
+document.getElementById('agentsBtn').onclick=()=>document.getElementById('right').classList.toggle('open');
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+/* ---------- global server map ---------- */
+const wm=document.getElementById('worldmap');
+document.getElementById('worldBtn').onclick=()=>{wm.style.display='block';drawWorld();};
+document.getElementById('worldClose').onclick=()=>wm.style.display='none';
+function drawWorld(){const c=document.getElementById('worldCanvas'),g=c.getContext('2d');
+ g.fillStyle='#0b0720';g.fillRect(0,0,c.width,c.height);
+ g.strokeStyle='#241a4d';for(let x=0;x<c.width;x+=55){g.beginPath();g.moveTo(x,0);g.lineTo(x,c.height);g.stroke();}
+ for(let y=0;y<c.height;y+=55){g.beginPath();g.moveTo(0,y);g.lineTo(c.width,y);g.stroke();}
+ /* stylized continents */
+ g.fillStyle='#1c2a52';const blob=(x,y,w,h)=>{g.beginPath();g.ellipse(x,y,w,h,.3,0,7);g.fill();};
+ blob(220,190,150,95);blob(300,390,75,110);blob(560,170,120,70);blob(585,320,85,105);blob(790,200,190,95);blob(920,420,80,55);
+ const pts=[["HOUSTON ORIGIN",255,225,"#22d3ee"],["REST / SOAP GW",540,150,"#fbbf24"],["IPFS KUBO",800,190,"#fbbf24"],
+  ["MQTT HIVEMQ",620,300,"#fbbf24"],["FREEBSD JAIL",180,140,"#8b5cf6"],["EVIDENCE ZFS",900,400,"#8b5cf6"],["OPENBSD PH2",470,120,"#94a3b8"]];
+ g.strokeStyle='rgba(34,211,238,.45)';g.setLineDash([6,6]);
+ for(const p of pts.slice(1)){g.beginPath();g.moveTo(255,225);g.quadraticCurveTo((255+p[1])/2,Math.min(225,p[2])-90,p[1],p[2]);g.stroke();}
+ g.setLineDash([]);
+ for(const [n,x,y,col] of pts){g.fillStyle=col;g.beginPath();g.arc(x,y,9,0,7);g.fill();
+  g.strokeStyle=col;g.beginPath();g.arc(x,y,17,0,7);g.stroke();
+  g.fillStyle='#ece7ff';g.font='bold 17px system-ui';g.textAlign='center';g.fillText(n,x,y-26);
+  g.fillStyle='#fbbf24';g.font='bold 14px system-ui';g.fillText('UNVERIFIED',x,y+38);}}
+
+/* ---------- minimap ---------- */
+const mm=document.getElementById('minimap').getContext('2d');
+function drawMinimap(t){const S=336,C=S/2,scale=S/340;mm.clearRect(0,0,S,S);
+ mm.fillStyle='rgba(11,7,32,.92)';mm.beginPath();mm.arc(C,C,C-3,0,7);mm.fill();
+ mm.strokeStyle='#2e2260';for(const r of[50,100,150]){mm.beginPath();mm.arc(C,C,r*scale*1.7,0,7);mm.stroke();}
+ mm.strokeStyle='rgba(34,211,238,.6)';mm.beginPath();mm.arc(C,C,152.4*scale,0,7);mm.stroke();
+ if(sweepOn){const a=t*1.4;const gr=mm.createConicGradient?null:null;
+  mm.fillStyle='rgba(52,211,153,.20)';mm.beginPath();mm.moveTo(C,C);
+  mm.arc(C,C,60*scale*1.7,a,a+.7);mm.closePath();mm.fill();}
+ const px=x=>C+(x-avatar.position.x)*scale*1.7,pz=z=>C+(z-avatar.position.z)*scale*1.7;
+ for(const b of beacons){mm.fillStyle='#fbbf24';mm.beginPath();mm.arc(px(b.x),pz(b.z),5,0,7);mm.fill();}
+ mm.fillStyle='#a99fd1';for(const car of cars){mm.fillRect(px(car.g.position.x)-2,pz(car.g.position.z)-2,4,4);}
+ mm.save();mm.translate(C,C);mm.rotate(-avatar.rotation.y);
+ mm.fillStyle='#22d3ee';mm.beginPath();mm.moveTo(0,-13);mm.lineTo(8,10);mm.lineTo(-8,10);mm.closePath();mm.fill();mm.restore();
+ mm.fillStyle='#ece7ff';mm.font='bold 17px system-ui';mm.textAlign='center';mm.fillText('N',C,24);}
+
+/* ---------- main loop ---------- */
+const clock=new THREE.Clock();let hudTick=0;
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ const s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ const sprint=(keys.ShiftLeft||keys.ShiftRight)&&stamina>2;
+ const speed=sprint?17:8.5;
+ if(f||s){const ang=yaw+Math.atan2(-s,f); /* move relative to camera, GTA-style */
+  avatar.position.x+=Math.sin(ang)*speed*dt*(f||s?1:0)*((f&&s)?.78:1);
+  avatar.position.z+=Math.cos(ang)*speed*dt*((f&&s)?.78:1);
+  avatar.rotation.y+=(((ang-avatar.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*10);
+  walkPhase+=dt*(sprint?13:9);stamina=Math.max(0,stamina-dt*(sprint?9:-4));}
+ else stamina=Math.min(100,stamina+dt*7);
+ avatar.position.x=Math.max(-245,Math.min(245,avatar.position.x));
+ avatar.position.z=Math.max(-245,Math.min(245,avatar.position.z));
+ const moving=!!(f||s),sw=moving?Math.sin(walkPhase)*.75:Math.sin(t*1.6)*.06;
+ armL.rotation.x=sw;armR.rotation.x=-sw;legL.rotation.x=-sw;legR.rotation.x=sw;
+ avatar.position.y=(hover?2.6+Math.sin(t*2)*.25:Math.abs(Math.sin(walkPhase))*(moving?.14:.02));
+ cortex.rotation.y+=dt*1.6;cortex.rotation.x+=dt*.7;
+ rings.forEach((r,i)=>{r.rotation.z+=dt*(.5+i*.17)*(i%2?-1:1);});
+ orb.position.set(avatar.position.x+Math.sin(t*.9)*3.4,3.4+Math.sin(t*1.7)*.5,avatar.position.z+Math.cos(t*.9)*3.4);
+ for(const b of beacons){b.orb.position.y=17+Math.sin(t*1.4+b.x)*1.2;b.orb.rotation.y+=dt;}
+ for(const car of cars){car.pos+=car.speed*dt;if(car.pos>245)car.pos=-245;if(car.pos<-245)car.pos=245;
+  if(car.horiz){car.g.position.set(car.pos,0,car.lane);car.g.rotation.y=car.speed>0?Math.PI/2:-Math.PI/2;}
+  else{car.g.position.set(car.lane,0,car.pos);car.g.rotation.y=car.speed>0?0:Math.PI;}}
+ for(const p of peds){p.phase+=dt*7;p.g.position.x+=Math.sin(p.dir)*p.speed*dt;p.g.position.z+=Math.cos(p.dir)*p.speed*dt;
+  p.g.rotation.y=p.dir;p.g.position.y=Math.abs(Math.sin(p.phase))*.08;
+  if(Math.abs(p.g.position.x)>235||Math.abs(p.g.position.z)>235)p.dir+=Math.PI;
+  if(Math.random()<dt*.08)p.dir+=(Math.random()-.5)*1.4;}
+ sweep.visible=sweepOn;sweep.position.x=avatar.position.x;sweep.position.z=avatar.position.z;sweep.rotation.z=-t*1.4;
+ const target=new THREE.Vector3(avatar.position.x,avatar.position.y+2.4,avatar.position.z);
+ if(camMode===1){const eye=new THREE.Vector3(avatar.position.x+Math.sin(avatar.rotation.y)*.2,avatar.position.y+2.62,avatar.position.z+Math.cos(avatar.rotation.y)*.2);
+  camera.position.copy(eye);camera.lookAt(eye.x+Math.sin(yaw)*10,eye.y-Math.sin(pitch-.32)*6,eye.z+Math.cos(yaw)*10);}
+ else if(camMode===3){camera.position.set(orb.position.x,orb.position.y+1.2,orb.position.z);camera.lookAt(target);}
+ else{camera.position.set(target.x-Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,target.z-Math.cos(yaw)*Math.cos(pitch)*dist);
+  camera.lookAt(target);}
+ if(++hudTick%12===0){const hdg=((avatar.rotation.y*180/Math.PI)%360+360)%360;
+  const r=Math.hypot(avatar.position.x,avatar.position.z);
+  document.getElementById('telemetry').textContent=`HDG ${hdg.toFixed(0).padStart(3,'0')}° · Geofence ${r<=152.4?'INSIDE':'OUTSIDE'} 152.4 m · Radar R=60 m ${sweepOn?'SWEEP':'OFF'} · ${hover?'HOVER':'GROUND'} · pose ${avatar.position.x.toFixed(0)},${avatar.position.z.toFixed(0)}`;
+  document.querySelector('#stam i').style.width=stamina+'%';
+  charge=Math.max(0,Math.min(100,charge+dt*(ir?-1.2:2.2)));
+  document.querySelector('#charge i').style.width=charge+'%';
+  document.getElementById('xp').textContent=xp+' XP · SIMULATED';}
+ drawMinimap(t);renderer.render(scene,camera);}
+animate();
+</script></body></html>

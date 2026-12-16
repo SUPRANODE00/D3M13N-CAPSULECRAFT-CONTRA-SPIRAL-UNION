@@ -25,7 +25,7 @@ GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERV
 
 ## Reality Alignment Compartment-Window (Avatar Cortex)
 
-`avatar.html` unifies the Cubicle Matrix HD Avatar (transparent head, cortex
+`avatar.html` · `pov.html` (Reality POV World — GTA-style humanoid third-person simulated Houston/global server map, EPSILON zero-spoof)` unifies the Cubicle Matrix HD Avatar (transparent head, cortex
 core, memory rings, cubicles ALPHA–DELTA, orb; POV visor / follow / omni orb
 cameras) with the six reasoning roles. REST `/api/v1/*`, JS + Python SDKs,
 OpenAPI, SOAP WSDL adapter, HiveMQ MQTT topic spec, IPFS Kubo CID policy,

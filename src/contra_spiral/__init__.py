@@ -8,7 +8,7 @@ from .agents import AGENTS, AgentResult
 from .engine import SpiralEngine, CycleResult
 from .ledger import EvidenceLedger, LedgerEntry
 
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 EXTERNAL_ACTIONS_ENABLED = False
 __all__ = ["AGENTS", "AgentResult", "SpiralEngine", "CycleResult",
            "EvidenceLedger", "LedgerEntry", "__version__", "EXTERNAL_ACTIONS_ENABLED"]

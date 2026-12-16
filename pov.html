@@ -40,6 +40,31 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 @keyframes wflash{from{opacity:1;text-shadow:0 0 14px #f5c542}to{opacity:.35;text-shadow:none}}
 #worldmap{position:fixed;z-index:6;inset:8% 6%;display:none}
 #worldmap canvas{width:100%;height:calc(100% - 74px);background:#0b0720;border-radius:12px}
+
+/* launch / menu / pause / radio v1.1.5 */
+#launch{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#030208;overflow:hidden}
+#launch.hidden{display:none}
+.kb{position:absolute;inset:-8%;background:radial-gradient(circle at 72% 22%,rgba(245,197,66,.35),transparent 28%),radial-gradient(circle at 22% 78%,rgba(34,211,238,.4),transparent 34%),linear-gradient(160deg,#12082e,#070510 55%,#1c0b3d);animation:kenburns 9s ease-in-out infinite alternate}
+.kb:before{content:"";position:absolute;inset:auto 0 0;height:52%;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(34,211,238,.16) 46px 48px),linear-gradient(transparent,#030208);clip-path:polygon(0 62%,7% 62%,7% 38%,13% 38%,13% 55%,20% 55%,20% 25%,27% 25%,27% 48%,35% 48%,35% 32%,43% 32%,43% 58%,52% 58%,52% 20%,60% 20%,60% 44%,68% 44%,68% 30%,76% 30%,76% 56%,84% 56%,84% 36%,91% 36%,91% 52%,100% 52%,100% 100%,0 100%)}
+@keyframes kenburns{from{transform:scale(1) translate(-1.5%,1%)}to{transform:scale(1.13) translate(1.5%,-1.5%)}}
+.launchCard{position:relative;z-index:2;text-align:center;max-width:860px;width:min(94vw,860px);padding:26px}
+.bootLogo{font-size:clamp(38px,8vw,84px);font-weight:900;letter-spacing:.06em;color:#ece7ff;text-shadow:0 0 34px #8b5cf6}
+.bootSub{color:#f5c542;letter-spacing:.32em;font-weight:800;margin:6px}
+.legal{color:#a99fd1;font-size:12.5px;max-width:620px;margin:16px auto}
+.loadBar{height:12px;background:#241a4d;border:1px solid #2e2260;border-radius:99px;overflow:hidden;margin:16px auto;max-width:560px}
+.loadBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f5c542);transition:width .25s}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.tile{text-align:left;background:rgba(18,12,38,.88);border:1px solid #22d3ee;border-radius:16px;padding:18px;color:#ece7ff}
+.tile:hover{border-color:#f5c542;transform:translateY(-2px)}.tile b{font-size:21px;display:block}.tile span{color:#a99fd1;font-size:13px;font-weight:400}
+#pause{position:fixed;inset:4% 4%;z-index:18;display:none;pointer-events:auto;overflow:auto}
+#pause.open{display:block}
+#pauseMap{width:100%;height:min(58vh,560px);background:#0b0720;border:1px solid #2e2260;border-radius:12px;cursor:crosshair;touch-action:none}
+.tabOn{background:#22d3ee!important;color:#071018!important}
+#radioState{color:#f5c542}
+.bootImg{width:min(78vw,640px);border-radius:18px;animation:logoIn 2.6s ease-out both;box-shadow:0 0 60px rgba(34,211,238,.45),0 0 110px rgba(236,72,153,.3)}
+@keyframes logoIn{0%{opacity:0;transform:scale(.82);filter:brightness(.4) blur(6px)}55%{opacity:1;filter:brightness(1.35)}100%{opacity:1;transform:scale(1.04);filter:brightness(1)}}
+.menuImg{width:min(46vw,300px);border-radius:14px;box-shadow:0 0 34px rgba(139,92,246,.55);animation:logoIn 1.4s ease-out both}
+.headImg{height:54px;border-radius:10px;vertical-align:middle;margin-right:10px;box-shadow:0 0 18px rgba(34,211,238,.4)}
 @media(max-width:900px){#epsilon,#right{display:none}#epsilon.open,#right.open{display:block;top:132px}#right{right:12px}
  #minimap{width:112px;height:112px}#stats{min-width:170px}#touch{display:flex}.sub{display:none}}
 </style></head><body>
@@ -47,14 +72,14 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div id="visor"></div><div id="prompt"></div>
 
 <header class="hud" id="top">
-<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.4 GTA architecture</span>
-<h1>Reality POV World — Humanoid Avatar × DS Daemon Radar</h1>
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.5 launch · menu · pause map · radio</span>
+<h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World — Humanoid Avatar × DS Daemon Radar</h1>
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="console.html">Live Online Console</a></div>
 <div>
 <button data-cam="1" class="cam alt">[1] POV VISOR</button><button data-cam="2" class="cam on">[2] FOLLOW CAM</button><button data-cam="3" class="cam alt">[3] OMNI-LENS ORB</button>
 <button id="worldBtn" class="alt">🌍 Global server map</button>
 <button id="soundBtn" class="alt">🔊 Sound: OFF</button><button id="voiceBtn" class="alt">🗣 Voice: OFF</button>
-<button id="geoBtn" class="alt">📍 Live location (consent)</button><button id="bleBtn" class="alt">💍 Ring R01L 4179 BLE (consent)</button><button id="epsBtn" class="alt">EPSILON</button><button id="agentsBtn" class="alt">Agents</button><button id="vehBtn" class="alt">🚗 Enter vehicle [F]</button><button id="creatorBtn" class="alt">🎨 Character creator</button><span class="badge" id="padState">🎮 Gamepad: none — press any button</span>
+<button id="geoBtn" class="alt">📍 Live location (consent)</button><button id="bleBtn" class="alt">💍 Ring R01L 4179 BLE (consent)</button><button id="epsBtn" class="alt">EPSILON</button><button id="agentsBtn" class="alt">Agents</button><button id="vehBtn" class="alt">🚗 Enter vehicle [F]</button><button id="creatorBtn" class="alt">🎨 Character creator</button><button id="pauseBtn" class="alt">⏸ Pause map [Esc]</button><button id="radioBtn" class="alt">📻 Radio [T]: OFF</button><span class="badge" id="padState">🎮 Gamepad: none — press any button</span>
 </div></header>
 
 <aside class="hud panel" id="epsilon"><h2>EPSILON // REALITY ALIGNMENT</h2>
@@ -83,14 +108,14 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div class="mut" id="gridState">WorldGrid: cell 0,0 · sectors 0 loaded (streaming r=2)</div>
 <div id="wanted" style="font-size:20px;letter-spacing:3px;color:#475569">★★★★★ <span class="mut" id="heatState">WANTED 0 · SIMULATED</span></div>
 <div class="mut" id="loadoutState">Loadout: Pulse Pistol · ammo 12/12 · scroll switch · R reload · click/RT fire (pulse-only, no gore)</div>
-<div><span id="speedo"></span> <span class="mut" id="modeState">ON FOOT · input: keyboard/touch</span></div>
+<div class="mut" id="radioState">📻 Radio OFF · generated WebAudio stations (no copyrighted tracks) · T cycles in vehicle · pursuit score by wanted ★</div><div><span id="speedo"></span> <span class="mut" id="modeState">ON FOOT · input: keyboard/touch</span></div>
 <div id="log" aria-live="polite"></div>
 <div class="mut" id="liveState">Location: SIMULATED · Ring HR/RMSSD: SIMULATED 62 bpm / 45 ms · MAC: not read (browser cannot) </div>
 <div class="mut"><label>Local MAC label (optional, stays in this tab, masked): <input id="macIn" placeholder="··:··:··:··:··:··" style="width:150px;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:6px;padding:3px"></label> <span id="macOut"></span></div>
 </div>
 <div style="text-align:center">
 <div id="touch"><button data-k="KeyA">◀</button><button data-k="KeyW">▲</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button><button id="pulseBtn">◎</button><button id="vehTouch">🚗</button></div>
-<div class="mut" style="background:rgba(7,5,16,.7);border-radius:8px;padding:4px 8px">WASD/arrows or left stick move · Shift sprint · Ctrl/X crouch · <b>F enter/exit vehicle</b> · driving: W/S throttle/reverse, A/D steer, Space handbrake · gamepad: RT throttle, LT brake, Y enter/exit, B handbrake, right stick orbit camera · drag look · right-click/LT OTS aim (FOV 44) · wheel switch/zoom · click/RT fire pulse · scroll switch loadout · R reload · Q cover snap · H hover · Ctrl/X crouch · G impact/ragdoll · B sweep · C day/-IR · 1/2/3 cameras · [ ] zoom</div>
+<div class="mut" style="background:rgba(7,5,16,.7);border-radius:8px;padding:4px 8px">WASD/arrows or left stick move · Shift sprint · Ctrl/X crouch · <b>F enter/exit vehicle</b> · driving: W/S throttle/reverse, A/D steer, Space handbrake · gamepad: RT throttle, LT brake, Y enter/exit, B handbrake, right stick orbit camera · drag look · right-click/LT OTS aim (FOV 44) · wheel switch/zoom · click/RT fire pulse · scroll switch loadout · R reload · Q cover snap · H hover · Ctrl/X crouch · G impact/ragdoll · B sweep · C day/-IR · 1/2/3 cameras · [ ] zoom · Esc pause map · T radio in vehicle</div>
 </div>
 <canvas id="minimap" width="336" height="336" aria-label="Simulated radar minimap"></canvas>
 </div>
@@ -142,6 +167,59 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div><button id="saveExport" class="alt">Export JSON</button><button id="saveImport" class="alt">Import JSON</button></div>
 <textarea id="saveJson" rows="6" style="width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:8px" placeholder="Save-game JSON — Export fills this; paste and Import to restore"></textarea>
 <div class="mut" id="saveOut"></div>
+</div>
+
+<div id="launch" role="dialog" aria-label="Launch and main menu">
+<div class="kb"></div>
+<div class="launchCard" id="bootCard">
+<div class="bootSub">ERIK IVAN RIVERA · DBA D3M13N 𖤐 CAPSULECRAFT</div><img class="bootImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo">
+<div class="bootSub">CAPSULECRAFT · EPSILON ZERO-SPOOF</div>
+<p class="legal">SIMULATED WORLD — servers UNVERIFIED, external_actions_enabled=false, human_approval_required=true. No real tracking or live feed. Location/BLE only with your consent. Do not turn off while checkpoint saving (local browser storage).</p>
+<button id="bootSkip" class="alt">Skip boot ▸</button><div class="mut" id="bootHint">Boot sequence… skippable after 1.5 s (any key / tap)</div>
+</div>
+<div class="launchCard" id="loadingCard" style="display:none">
+<div class="bootSub">LOADING HOUSTON GRID</div><div class="bootLogo" style="font-size:clamp(28px,5vw,52px)">REALITY POV WORLD</div>
+<div class="loadBar"><i id="loadFill"></i></div><div id="loadPct">0%</div>
+<p class="legal" id="loadTip">Tip: EPSILON establishes what infrastructure can prove — simulated never displays as connected.</p>
+</div>
+<div class="launchCard" id="menuCard" style="display:none">
+<img class="menuImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><div class="bootSub">LIVE AERIAL MENU · SIMULATED CITY ORBIT</div>
+<div class="bootLogo" style="font-size:clamp(30px,6vw,62px)">REALITY POV WORLD</div>
+<div class="mut">Avatar Cortex × DS Daemon Radar × Contra-Generative Spiral Union · FreeBSD-first v1.1 · OpenBSD Phase 2</div>
+<div class="tiles">
+<button class="tile" id="menuStory"><b>▶ Story</b><span>Missions M01–M04, wanted/patrol, vehicles, creator. Sky-drop into your grid cell.</span></button>
+<button class="tile" id="menuOnline"><b>🌐 Online</b><span>Simulated shard · UNVERIFIED — no real multiplayer server, nothing transmitted.</span></button>
+<button class="tile" id="menuSettings"><b>⚙ Settings</b><span>Global gamer settings, sound/voice, camera. Syncs from the Live Online Console.</span></button>
+</div>
+<div id="menuSettingsPanel" style="display:none" class="panel">
+<button id="menuSound" class="alt">🔊 Sound toggle</button><button id="menuVoice" class="alt">🗣 Voice toggle</button>
+<button class="alt" data-menu-cam="1">POV visor</button><button class="alt" data-menu-cam="2">Follow cam</button><button class="alt" data-menu-cam="3">Omni-lens</button>
+<a href="console.html">Open global gamer console →</a>
+<div class="mut">Settings persist in this browser only (localStorage).</div></div>
+<button id="menuLoad" class="alt">💾 Load checkpoint / slots</button>
+<a href="console.html"><button class="alt">Live Online Console</button></a>
+<div class="mut">Enter = Story · Esc in game = pause map · T in vehicle = radio</div>
+</div></div>
+
+<div class="hud panel" id="pause" role="dialog" aria-label="Pause menu and city map">
+<h2 style="color:#22d3ee;margin:2px 0">⏸ PAUSED — CITY MAP · SIMULATED</h2>
+<div><button class="pauseTab tabOn" data-tab="map">🗺 Map</button><button class="pauseTab alt" data-tab="save">💾 Save / Load</button><button class="pauseTab alt" data-tab="settings">⚙ Settings</button>
+<button id="pauseResume">▶ Resume [Esc]</button><button id="pauseMenu" class="alt">Main menu</button></div>
+<div id="pauseMapTab">
+<canvas id="pauseMap" width="1100" height="560" aria-label="Zoomable city map, click to place waypoint pin"></canvas>
+<div class="mut">Drag pan · wheel/buttons zoom · <b>click = waypoint pin</b> · right-click clears · <span id="waypointState">No custom waypoint</span>
+<button id="mapZoomIn" class="alt">＋</button><button id="mapZoomOut" class="alt">－</button><button id="mapCenter" class="alt">Center avatar</button><button id="waypointClear" class="alt">Clear pin</button></div></div>
+<div id="pauseSaveTab" style="display:none"><p class="mut">Checkpoint + slots serialize cash/garage/weapons/missions/position locally. Simulated cash only.</p>
+<button id="pauseCheckpoint">💾 Checkpoint</button>
+<button class="pauseSlotSave" data-slot="1">Save 1</button><button class="pauseSlotLoad alt" data-slot="1">Load 1</button>
+<button class="pauseSlotSave" data-slot="2">Save 2</button><button class="pauseSlotLoad alt" data-slot="2">Load 2</button>
+<button class="pauseSlotSave" data-slot="3">Save 3</button><button class="pauseSlotLoad alt" data-slot="3">Load 3</button>
+<div class="mut" id="pauseSaveOut"></div></div>
+<div id="pauseSettingsTab" style="display:none"><p class="mut">Global gamer settings (this browser). Full editor in the Live Online Console.</p>
+<button id="pauseSound" class="alt">🔊 Sound toggle</button><button id="pauseVoice" class="alt">🗣 Voice toggle</button>
+<button class="alt" data-menu-cam="1">POV visor</button><button class="alt" data-menu-cam="2">Follow cam</button><button class="alt" data-menu-cam="3">Omni-lens</button>
+<label class="mut">Base FOV <input id="pauseFov" type="range" min="44" max="80" value="58"></label>
+<a href="console.html">Open global gamer console →</a></div>
 </div>
 
 <div class="panel" id="worldmap"><h2 style="color:#22d3ee;margin:2px 0">🌍 Global server map — SIMULATED nodes, all UNVERIFIED</h2>
@@ -516,7 +594,7 @@ document.getElementById('vehTouch').onclick=toggleVehicle;
 
 /* ---------- movement / cameras ---------- */
 const keys={};let yaw=0,pitch=.32,dist=13,camMode=2,hover=false,ir=false,walkPhase=0,charge=18,stamina=70,xp=0,sweepOn=true;
-addEventListener('keydown',e=>{keys[e.code]=true;
+addEventListener('keydown',e=>{if(window.__launchKey&&window.__launchKey(e))return;keys[e.code]=true;
  if(e.code==='Digit1')setCam(1);if(e.code==='Digit2')setCam(2);if(e.code==='Digit3')setCam(3);
  if(e.code==='KeyQ'&&!e.repeat)toggleCover();
  if(e.code==='KeyH'){hover=!hover;log(hover?"Hover engaged · simulated":"Hover off");}
@@ -724,7 +802,7 @@ function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
  if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
   log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
  else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
-function serializeSave(){return{version:'1.1.4',state:'SIMULATED',
+function serializeSave(){return{version:'1.1.5',state:'SIMULATED',
  external_actions_enabled:false,saved_at:new Date().toISOString(),
  cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
  missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,
@@ -876,6 +954,7 @@ function drawMinimap(t){const S=336,C=S/2,scale=S/340;mm.clearRect(0,0,S,S);
  for(const u of patrol)blip(u.g.position.x,u.g.position.z,
   Math.sin(t*10)>0?'#ef4444':'#3b82f6',5);
  if(missionIdx===0)blip(0,-42,'#34d399',7); /* mission waypoint */
+ if(waypoint)blip(waypoint.x,waypoint.z,'#ec4899',7); /* GPS pin, perimeter-clamped */
  mm.fillStyle='#22d3ee';mm.beginPath();mm.moveTo(C,C-13);mm.lineTo(C+8,C+10);
  mm.lineTo(C-8,C+10);mm.closePath();mm.fill(); /* heading-up arrow */
  const nx=C+Math.sin(rot)*(C-22),nz=C-Math.cos(rot)*(C-22);
@@ -958,9 +1037,229 @@ document.getElementById('macIn').addEventListener('input',e=>{
  document.getElementById('macOut').textContent=v?('label masked: ••:••:••:••:'+v.slice(-5)+' · EMULATED label, not read, not stored'):'';
 });
 
+/* ---------- v1.1.5 launch/menu, sky-drop, pause map, radio, pursuit score ----------
+   Boot splash (skippable after 1.5s) -> Ken Burns loading tips/progress ->
+   live aerial-orbit main menu (Story/Online/Settings) -> sky-drop
+   260 -> 95 -> 22 m -> shoulder blend, input locked until settle.
+   Pause (Esc) freezes simulation; map zoom/pan + waypoint pin; tabs
+   save/settings. Radio = generated WebAudio tones only (no copyrighted
+   tracks), stations advance on a shared timeline; dynamic pursuit score
+   stems fade by wanted stars and duck under in-vehicle radio.
+   Everything SIMULATED, EPSILON zero-spoof, external_actions_enabled=false. */
+let launchState='BOOT';window.__launchState=launchState;
+const launchEl=document.getElementById('launch');
+const bootStart=performance.now();let bootDone=false,loadingTimer=null,skyDrop=null,menuMode='STORY';
+let paused=false,waypoint=null,waypointPillar=null;
+const LOAD_TIPS=[
+ 'Tip: EPSILON establishes what infrastructure can prove — simulated never displays as connected.',
+ 'Tip: F enters a cruiser · Space handbrake drops rear grip for drift · T cycles radio.',
+ 'Tip: Esc opens the pause city map — click to drop a GPS waypoint pin.',
+ 'Tip: Break 85 m from patrol for 6 s to shed wanted stars.',
+ 'Tip: Q snaps to cover · scroll switches pulse loadouts · R reloads.',
+ 'Tip: FreeBSD-first v1.1 — Jails/ZFS are architectural targets, not deployed.'];
+function setLaunch(state){launchState=state;window.__launchState=state;}
+function showCard(id){for(const c of['bootCard','loadingCard','menuCard'])
+ document.getElementById(c).style.display=c===id?'block':'none';}
+function finishBoot(){if(bootDone)return;bootDone=true;setLaunch('MENU');
+ showCard('menuCard');log('Main menu · aerial orbit · Story / Online (SIMULATED · UNVERIFIED) / Settings');}
+setTimeout(()=>{if(launchState==='BOOT')finishBoot();},4200);
+document.getElementById('bootSkip').onclick=()=>{if(performance.now()-bootStart>=1500)finishBoot();};
+launchEl.addEventListener('pointerdown',e=>{if(launchState==='BOOT'&&performance.now()-bootStart>=1500
+ &&e.target.id==='launch')finishBoot();});
+function startLoading(mode){menuMode=mode;setLaunch('LOADING');showCard('loadingCard');
+ let pct=0,tip=0;const fill=document.getElementById('loadFill');
+ document.getElementById('loadTip').textContent=LOAD_TIPS[0];
+ worldGrid.update(avatar.position.x,avatar.position.z);
+ clearInterval(loadingTimer);
+ loadingTimer=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7);
+  fill.style.width=pct+'%';document.getElementById('loadPct').textContent=
+   pct.toFixed(0)+'% · streaming sectors '+worldGrid.loaded.size+' · '+(mode==='ONLINE'?'shard SIMULATED · UNVERIFIED':'story');
+  if(pct>tip*22&&tip<LOAD_TIPS.length-1){tip++;
+   document.getElementById('loadTip').textContent=LOAD_TIPS[tip];}
+  if(pct>=100){clearInterval(loadingTimer);startSkyDrop();}},170);}
+function startSkyDrop(){setLaunch('SKYDROP');launchEl.classList.add('hidden');
+ skyDrop={t:0,heights:[260,95,22],stage:-1,from:null};
+ log('Sky-drop 260 → 95 → 22 m · input locked until shoulder settle · '+
+  (menuMode==='ONLINE'?'Online shard SIMULATED · UNVERIFIED':'Story'));}
+function updateSkyDrop(dt){skyDrop.t+=dt;const step=.75,blend=.85;
+ const stage=Math.min(2,Math.floor(skyDrop.t/step));
+ if(skyDrop.t<step*3){if(stage!==skyDrop.stage){skyDrop.stage=stage;blip(220+stage*180,.22,'sawtooth',.035);
+   log('Sky-drop stage '+(stage+1)+' · '+skyDrop.heights[stage]+' m');}
+  camera.position.set(avatar.position.x,skyDrop.heights[stage],avatar.position.z+.01);
+  camera.lookAt(avatar.position.x,0,avatar.position.z);return;}
+ if(!skyDrop.from)skyDrop.from=camera.position.clone();
+ const k=Math.min(1,(skyDrop.t-step*3)/blend),e=k*k*(3-2*k);
+ const target=new THREE.Vector3(avatar.position.x-Math.sin(yaw)*Math.cos(pitch)*dist,
+  avatar.position.y+2.4+Math.sin(pitch)*dist,avatar.position.z-Math.cos(yaw)*Math.cos(pitch)*dist);
+ camera.position.lerpVectors(skyDrop.from,target,e);
+ camera.lookAt(avatar.position.x,avatar.position.y+2.4,avatar.position.z);
+ if(k>=1){skyDrop=null;setLaunch('PLAYING');setCam(camMode);
+  log('Sky-drop complete · controls live · '+mission().id+' · SIMULATED');blip(784,.18);}}
+document.getElementById('menuStory').onclick=()=>startLoading('STORY');
+document.getElementById('menuOnline').onclick=()=>startLoading('ONLINE');
+document.getElementById('menuSettings').onclick=()=>{const p=document.getElementById('menuSettingsPanel');
+ p.style.display=p.style.display==='none'?'block':'none';};
+document.getElementById('menuLoad').onclick=()=>{startLoading('STORY');
+ setTimeout(()=>document.getElementById('netBtn').click(),3400);};
+document.getElementById('menuSound').onclick=()=>document.getElementById('soundBtn').click();
+document.getElementById('menuVoice').onclick=()=>document.getElementById('voiceBtn').click();
+document.querySelectorAll('[data-menu-cam]').forEach(b=>b.onclick=()=>setCam(+b.dataset.cam));
+if(new URLSearchParams(location.search).has('skipboot')){bootDone=true;setLaunch('PLAYING');
+ launchEl.classList.add('hidden');}
+
+/* pause menu + interactive city map */
+const pauseEl=document.getElementById('pause'),pauseCanvas=document.getElementById('pauseMap');
+let mapZoom=1.6,mapPan={x:0,z:0},mapDrag=null;
+function setPaused(on){if(launchState!=='PLAYING'&&on)return;paused=on;
+ pauseEl.classList.toggle('open',on);for(const k in keys)keys[k]=false;
+ if(on){mapPan={x:avatar.position.x,z:avatar.position.z};drawPauseMap();
+  log('Paused · city map · simulation frozen · SIMULATED');}
+ else log('Resumed');}
+document.getElementById('pauseBtn').onclick=()=>setPaused(!paused);
+document.getElementById('pauseResume').onclick=()=>setPaused(false);
+document.getElementById('pauseMenu').onclick=()=>{setPaused(false);setLaunch('MENU');
+ launchEl.classList.remove('hidden');showCard('menuCard');};
+document.querySelectorAll('.pauseTab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.pauseTab').forEach(x=>{x.classList.toggle('tabOn',x===b);
+  x.classList.toggle('alt',x!==b);});
+ for(const t of['map','save','settings'])
+  document.getElementById('pause'+t[0].toUpperCase()+t.slice(1)+'Tab').style.display=
+   t===b.dataset.tab?'block':'none';
+ if(b.dataset.tab==='map')drawPauseMap();});
+document.getElementById('pauseCheckpoint').onclick=()=>{checkpointSave('manual');
+ document.getElementById('pauseSaveOut').textContent='Checkpoint saved · '+mission().id+' · $'+cash+' SIMULATED';};
+document.querySelectorAll('.pauseSlotSave').forEach(b=>b.onclick=()=>{
+ document.querySelector('.slotSave[data-slot="'+b.dataset.slot+'"]').click();
+ document.getElementById('pauseSaveOut').textContent=document.getElementById('saveOut').textContent;});
+document.querySelectorAll('.pauseSlotLoad').forEach(b=>b.onclick=()=>{
+ document.querySelector('.slotLoad[data-slot="'+b.dataset.slot+'"]').click();
+ document.getElementById('pauseSaveOut').textContent=document.getElementById('saveOut').textContent;drawPauseMap();});
+document.getElementById('pauseSound').onclick=()=>document.getElementById('soundBtn').click();
+document.getElementById('pauseVoice').onclick=()=>document.getElementById('voiceBtn').click();
+document.getElementById('pauseFov').oninput=e=>{window.__baseFov=+e.target.value;};
+function mapProject(x,z){const c=pauseCanvas;
+ return[c.width/2+(x-mapPan.x)*mapZoom,c.height/2+(z-mapPan.z)*mapZoom];}
+function mapUnproject(px,py){const c=pauseCanvas,r=c.getBoundingClientRect();
+ const x=(px-r.left)*c.width/r.width,y=(py-r.top)*c.height/r.height;
+ return{x:mapPan.x+(x-c.width/2)/mapZoom,z:mapPan.z+(y-c.height/2)/mapZoom};}
+function drawPauseMap(){const c=pauseCanvas,g=c.getContext('2d');
+ g.fillStyle='#0b0720';g.fillRect(0,0,c.width,c.height);
+ g.strokeStyle='#241a4d';g.lineWidth=1;
+ for(let w=-252;w<=252;w+=42){let a=mapProject(w,-252),b=mapProject(w,252);
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();
+  a=mapProject(-252,w);b=mapProject(252,w);
+  g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();}
+ g.strokeStyle='rgba(34,211,238,.5)';g.beginPath();
+ const ctr=mapProject(0,0);g.arc(ctr[0],ctr[1],152.4*mapZoom,0,7);g.stroke();
+ g.fillStyle='rgba(139,92,246,.18)';
+ for(const key of worldGrid.loaded){const[cx,cz]=key.split(',').map(Number);
+  const a=mapProject(cx*worldGrid.cellSize,cz*worldGrid.cellSize);
+  g.fillRect(a[0],a[1],worldGrid.cellSize*mapZoom,worldGrid.cellSize*mapZoom);}
+ const dot=(x,z,col,r,label)=>{const a=mapProject(x,z);g.fillStyle=col;
+  g.beginPath();g.arc(a[0],a[1],r,0,7);g.fill();
+  if(label){g.fillStyle='#ece7ff';g.font='bold 13px system-ui';g.textAlign='center';
+   g.fillText(label,a[0],a[1]-12);}};
+ for(const b of beacons)dot(b.x,b.z,'#fbbf24',5,b.name);
+ for(const v of vehicles)dot(v.g.position.x,v.g.position.z,'#38bdf8',5,v.name);
+ for(const u of patrol)dot(u.g.position.x,u.g.position.z,'#ef4444',6,'PATROL ★');
+ if(missionIdx===0)dot(0,-42,'#34d399',8,'M01 WAYPOINT');
+ if(waypoint)dot(waypoint.x,waypoint.z,'#ec4899',9,'◆ GPS PIN');
+ const a=mapProject(avatar.position.x,avatar.position.z);
+ g.fillStyle='#22d3ee';g.save();g.translate(a[0],a[1]);g.rotate(avatar.rotation.y);
+ g.beginPath();g.moveTo(0,-14);g.lineTo(9,11);g.lineTo(-9,11);g.closePath();g.fill();g.restore();
+ g.fillStyle='#ece7ff';g.font='bold 15px system-ui';g.textAlign='left';
+ g.fillText('HOUSTON GRID · SIMULATED · zoom '+mapZoom.toFixed(1)+'x · cell '+
+  worldGrid.currentCell.join(','),14,24);}
+function setWaypoint(x,z){waypoint={x:Math.max(-245,Math.min(245,x)),z:Math.max(-245,Math.min(245,z))};
+ if(waypointPillar)scene.remove(waypointPillar);
+ waypointPillar=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,60,12,1,true),
+  new THREE.MeshBasicMaterial({color:0xec4899,transparent:true,opacity:.4,side:THREE.DoubleSide}));
+ waypointPillar.position.set(waypoint.x,30,waypoint.z);scene.add(waypointPillar);
+ document.getElementById('waypointState').textContent='◆ GPS pin '+waypoint.x.toFixed(0)+','+
+  waypoint.z.toFixed(0)+' · '+Math.hypot(waypoint.x-avatar.position.x,
+  waypoint.z-avatar.position.z).toFixed(0)+' m · SIMULATED';
+ log('GPS waypoint pin set · '+waypoint.x.toFixed(0)+','+waypoint.z.toFixed(0)+' · SIMULATED');
+ drawPauseMap();}
+pauseCanvas.addEventListener('pointerdown',e=>{mapDrag={x:e.clientX,y:e.clientY,moved:false};});
+pauseCanvas.addEventListener('pointermove',e=>{if(!mapDrag)return;
+ const dx=e.clientX-mapDrag.x,dy=e.clientY-mapDrag.y;
+ if(Math.abs(dx)+Math.abs(dy)>4)mapDrag.moved=true;
+ if(mapDrag.moved){const r=pauseCanvas.getBoundingClientRect();
+  mapPan.x-=dx*pauseCanvas.width/r.width/mapZoom;
+  mapPan.z-=dy*pauseCanvas.height/r.height/mapZoom;
+  mapDrag.x=e.clientX;mapDrag.y=e.clientY;drawPauseMap();}});
+pauseCanvas.addEventListener('pointerup',e=>{if(mapDrag&&!mapDrag.moved&&e.button===0){
+  const w=mapUnproject(e.clientX,e.clientY);setWaypoint(w.x,w.z);}mapDrag=null;});
+pauseCanvas.addEventListener('contextmenu',e=>{e.preventDefault();clearWaypoint();});
+pauseCanvas.addEventListener('wheel',e=>{e.preventDefault();
+ mapZoom=Math.max(.7,Math.min(5,mapZoom*(e.deltaY<0?1.18:.85)));drawPauseMap();},{passive:false});
+function clearWaypoint(){waypoint=null;if(waypointPillar){scene.remove(waypointPillar);waypointPillar=null;}
+ document.getElementById('waypointState').textContent='No custom waypoint';drawPauseMap();}
+document.getElementById('waypointClear').onclick=clearWaypoint;
+document.getElementById('mapZoomIn').onclick=()=>{mapZoom=Math.min(5,mapZoom*1.25);drawPauseMap();};
+document.getElementById('mapZoomOut').onclick=()=>{mapZoom=Math.max(.7,mapZoom*.8);drawPauseMap();};
+document.getElementById('mapCenter').onclick=()=>{mapPan={x:avatar.position.x,z:avatar.position.z};drawPauseMap();};
+
+/* vehicle radio (generated tones) + dynamic pursuit score */
+const STATIONS=[
+ {name:'CAPSULE FM',genre:'synth pulse',root:220,scale:[0,3,7,10,12],tempo:420,type:'triangle'},
+ {name:'HOUSTON NIGHTS',genre:'slow neon',root:174,scale:[0,2,5,7,9,12],tempo:640,type:'sine'},
+ {name:'EPSILON TALK',genre:'verification tones',root:330,scale:[0,4,7],tempo:900,type:'square'},
+ {name:'GRID RUNNER',genre:'arcade drive',root:262,scale:[0,5,7,12,14],tempo:300,type:'sawtooth'}];
+let radioIdx=-1,radioStep=0;
+function radioLabel(){const driving=controlMode==='IN_VEHICLE';
+ const name=radioIdx<0?'OFF':STATIONS[radioIdx].name+' · '+STATIONS[radioIdx].genre;
+ document.getElementById('radioBtn').textContent='📻 Radio [T]: '+(radioIdx<0?'OFF':STATIONS[radioIdx].name);
+ document.getElementById('radioState').textContent='📻 Radio '+name+
+  (radioIdx>=0?(driving?' · playing in vehicle':' · tuned (enter vehicle to hear)'):'')+
+  ' · generated WebAudio, no copyrighted tracks · pursuit score ★'+wanted+
+  (wanted?(driving&&radioIdx>=0?' ducked under radio':' active'):' idle');}
+function staticBurst(){if(!soundOn||!audioCtx)return;
+ const len=Math.floor(audioCtx.sampleRate*.16),buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+ const d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+ const src=audioCtx.createBufferSource(),g=audioCtx.createGain();
+ src.buffer=buf;g.gain.value=.05;src.connect(g).connect(audioCtx.destination);src.start();}
+function cycleRadio(){if(!soundOn)document.getElementById('soundBtn').click();
+ radioIdx++;if(radioIdx>=STATIONS.length)radioIdx=-1;
+ if(radioIdx>=0)staticBurst();radioLabel();
+ log('📻 Radio '+(radioIdx<0?'OFF':STATIONS[radioIdx].name+' · '+STATIONS[radioIdx].genre+
+  ' · generated tones')+(controlMode!=='IN_VEHICLE'&&radioIdx>=0?' · enter a vehicle to hear it':''));}
+document.getElementById('radioBtn').onclick=cycleRadio;
+setInterval(()=>{
+ if(!soundOn||!audioCtx||paused||launchState!=='PLAYING')return;
+ const driving=controlMode==='IN_VEHICLE';
+ if(driving&&radioIdx>=0){const st=STATIONS[radioIdx];
+  if(!window.__radioNext||performance.now()>=window.__radioNext){
+   window.__radioNext=performance.now()+st.tempo;
+   const semi=st.scale[radioStep%st.scale.length]+(radioStep%16>=12?12:0);radioStep++;
+   blip(st.root*Math.pow(2,semi/12),st.tempo/1000*.92,st.type,.045);
+   if(radioStep%4===0)blip(st.root/2,.32,'sine',.05);}}
+ if(wanted>0&&!(driving&&radioIdx>=0)){
+  if(!window.__scoreNext||performance.now()>=window.__scoreNext){
+   window.__scoreNext=performance.now()+(wanted>=3?300:520);
+   blip(wanted>=3?98:73,.26,'sawtooth',.05);
+   blip(wanted>=3?147:110,.2,'triangle',.035);}}
+ radioLabel();},120);
+window.__launchKey=e=>{
+ if(launchState==='BOOT'){if(performance.now()-bootStart>=1500)finishBoot();return true;}
+ if(launchState==='MENU'){if(e.code==='Enter')startLoading('STORY');return true;}
+ if(launchState!=='PLAYING')return true;
+ if(e.code==='Escape'){setPaused(!paused);return true;}
+ if(paused)return true;
+ if(e.code==='KeyT'&&!e.repeat){cycleRadio();return true;}
+ return false;};
+radioLabel();
+
+
 /* ---------- main loop ---------- */
 const clock=new THREE.Clock();let hudTick=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(launchState==='BOOT'||launchState==='MENU'||launchState==='LOADING'){
+  const a=t*.07;camera.position.set(Math.sin(a)*150,86+Math.sin(t*.23)*10,Math.cos(a)*150);
+  camera.lookAt(0,8,0);cortex.rotation.y+=dt;rings.forEach((r,i)=>{r.rotation.z+=dt*(.5+i*.17);});
+  renderer.render(scene,camera);return;}
+ if(launchState==='SKYDROP'){updateSkyDrop(dt);renderer.render(scene,camera);return;}
+ if(paused){renderer.render(scene,camera);return;}
  pollInput(dt);
  fireCool=Math.max(0,fireCool-dt);
  if(reloadT>0){reloadT-=dt;if(reloadT<=0){ammo=LOADOUTS[loadoutIdx].mag;

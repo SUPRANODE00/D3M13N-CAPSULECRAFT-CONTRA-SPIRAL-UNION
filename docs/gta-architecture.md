@@ -159,6 +159,20 @@ concept so the architecture transfers. No Unreal assets or code are used.
 | Ragdoll balance states | Physics Asset ragdoll + `UPhysicalAnimationComponent`, get-up montage | Stumble → ragdoll → get-up state machine |
 | EPSILON zero-spoof HUD | — (project-specific) | No UE equivalent; authoritative-state layer |
 
+## Launch, pause map, radio (v1.1.5)
+
+Boot splash with the **D3MON REVOLUTIONS / D3M13N CAPSULECRAFT** logo
+(`assets/logo-d3mon-revolutions.jpg`, fade/zoom/glow, skippable after 1.5 s)
+→ Ken Burns loading slideshow with tips/progress while grid sectors
+pre-warm → live aerial-orbit main menu (Story / Online SIMULATED·UNVERIFIED /
+Settings) → sky-drop transition 260 → 95 → 22 m into the shoulder camera,
+input locked until settle. **Esc** pause menu freezes simulation: zoom/pan
+city map with click waypoint pin (3D pillar + minimap blip), save/load and
+settings tabs. Vehicle radio (**T**) cycles four generated-WebAudio stations
+(no copyrighted tracks, static tuning burst, shared timeline); dynamic
+pursuit score stems fade by wanted stars and duck under in-vehicle radio.
+All SIMULATED, EPSILON zero-spoof, `external_actions_enabled=false`.
+
 ## Folder structure
 
 ```text
@@ -168,6 +182,7 @@ D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/
 ├── pov.html              Reality POV World — GTA-architecture sandbox
 │                         (WorldGrid streaming, unified controller,
 │                          input router, loadouts/cover/wanted)
+├── assets/logo-d3mon-revolutions.jpg  D3MON REVOLUTIONS logo
 ├── console.html          Live Online Console — compartment injunction,
 │                         hosting-engine, global gamer settings
 ├── health.json           Static health record (SIMULATED)

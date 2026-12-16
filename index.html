@@ -20,10 +20,11 @@ button.alt{background:transparent;border:1px solid var(--acc2);color:var(--acc2)
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
 small,.mut{color:var(--mut)}code{color:var(--acc2)}a{color:var(--acc2)}
 @media(max-width:640px){header,main,footer{padding:14px}button{width:100%}}
+.headImg{width:min(72vw,420px);border-radius:16px;display:block;margin:10px 0;box-shadow:0 0 40px rgba(34,211,238,.4),0 0 80px rgba(236,72,153,.25);animation:logoIn 1.6s ease-out both}@keyframes logoIn{from{opacity:0;transform:scale(.92);filter:brightness(.5)}to{opacity:1;transform:scale(1)}}
 </style></head><body>
 <header>
 <span class="badge">v1.1.0</span><span class="badge">FreeBSD-first</span><span class="badge">OpenBSD Phase 2</span><span class="badge">EPSILON zero-spoof · UNVERIFIED defaults</span><span class="badge">SIMULATED demo agents</span><span class="badge">external_actions_enabled=false</span><span class="badge">human-supervised</span>
-<h1>D3M13N 𖤐 CAPSULECRAFT<br>Contra-Generative Spiral Union</h1>
+<img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><h1>D3M13N 𖤐 CAPSULECRAFT<br>Contra-Generative Spiral Union</h1>
 <p class="sub">By <b>Erik Ivan Rivera</b>, DBA D3M13N 𖤐 CAPSULECRAFT. A cooperative intelligence ecosystem: independent agents generate, challenge, verify, improve, and exchange knowledge. <i>Every generation creates a counter-generation. Every counter-generation produces refinement. Every refinement contributes to collective continuity.</i></p>
 <div class="flow">GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERVE → DISTRIBUTE</div>
 <p class="mut">Important distinction: GitHub Pages hosts this static website — a browser-side demonstration. The full Python API and SQLite history run locally or on a separately hosted backend (<code>python -m contra_spiral.server</code>). Nothing here is sent anywhere; the ledger lives in this tab until you export it.</p>

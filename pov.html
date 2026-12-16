@@ -5,7 +5,7 @@
 <meta name="description" content="GTA-style third-person humanoid POV in a simulated Houston / global server world. DS Daemon Radar × Avatar Cortex × Contra-Generative Spiral Union. SIMULATED, external_actions_enabled=false, human_approval_required=true, FreeBSD-first v1.1, OpenBSD Phase 2, EPSILON zero-spoof.">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pirata+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070510;color:#ece7ff;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
 #scene{position:fixed;inset:0}canvas{display:block}
@@ -83,6 +83,15 @@ h1{font-size:clamp(34px,5.2vw,58px)!important;line-height:1.12;background:linear
 button{font-family:'Rajdhani',system-ui,sans-serif;letter-spacing:.04em}
 .badge{background:rgba(5,3,15,.82);border-color:rgba(139,92,246,.55)}
 ::selection{background:#8b5cf6;color:#fff}
+
+/* v1.1.6b Violent Brave blackletter — font: Pirata One (Google Fonts spiky gothic closest to Erik's reference; reference image not published). Death script (Great Vibes) kept for subtitles/tagline. */
+h1,.bootLogo,.tile b,#wanted,#missionState .mission-title{font-family:'Pirata One','UnifrakturMaguntia',serif!important;font-weight:400!important;letter-spacing:.03em}
+h1{font-size:clamp(38px,5.6vw,64px)!important}
+.bootLogo{font-size:clamp(56px,9.5vw,112px)!important;text-transform:uppercase}
+.tile b{font-size:30px!important;text-transform:uppercase}
+#wanted{font-size:26px!important;text-shadow:0 0 16px rgba(245,197,66,.55)}
+#missionState .mission-title{font-size:30px;text-transform:uppercase;letter-spacing:.05em}
+.shadow-tagline{font-family:'Great Vibes',cursive!important}
 </style></head><body>
 <div id="scene" aria-label="Simulated 3D Houston world with third-person humanoid avatar"></div>
 <div id="visor"></div><div id="prompt"></div>

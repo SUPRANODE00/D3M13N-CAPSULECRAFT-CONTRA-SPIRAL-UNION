@@ -25,9 +25,16 @@ GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERV
 
 ## Reality Alignment Compartment-Window (Avatar Cortex)
 
-`avatar.html` · `pov.html` (Reality POV World — GTA-style humanoid third-person simulated Houston/global server map, EPSILON zero-spoof)` unifies the Cubicle Matrix HD Avatar (transparent head, cortex
+`avatar.html` · `pov.html` (Reality POV World — GTA-style humanoid third-person simulated Houston/global server map, EPSILON zero-spoof) unifies the Cubicle Matrix HD Avatar (transparent head, cortex
 core, memory rings, cubicles ALPHA–DELTA, orb; POV visor / follow / omni orb
-cameras) with the six reasoning roles. REST `/api/v1/*`, JS + Python SDKs,
+cameras) with the six reasoning roles. **v1.1.4 GTA architecture**: spatial-grid
+sector streaming (`WorldGrid` + Python `WorldSpatialGrid`), unified
+on-foot/vehicle controller with drift-grip handbrake, keyboard/touch/gamepad
+input router, pulse-only loadouts with cover snap, wanted ★0–5 with simulated
+patrol dispatch and evade cooldown, crouch/sprint states, and a procedural
+character creator (wardrobe slots, morph sliders, blendshape presets, IK
+targets, wetness/dirt, local JSON save/load — procedural, not a 4K skinned
+mesh). Detail: [docs/gta-architecture.md](docs/gta-architecture.md). REST `/api/v1/*`, JS + Python SDKs,
 OpenAPI, SOAP WSDL adapter, HiveMQ MQTT topic spec, IPFS Kubo CID policy,
 Android TWA/APK path, and BSD deployment are in `docs/` and `sdk/` — external
 adapters stay **UNAVAILABLE** until configured and tested live.

@@ -115,6 +115,23 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 <p class="mut" id="agentOut">Registry state: <span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span> · codes only · nothing transmitted</p>
 </section>
 
+<section class="card"><h2>Erik Report — Evoked Potentials / Stimulation After-Effects</h2>
+<p class="mut">Recorded <b>as Erik's own report</b>, in his framing, with state <span class="pill unv">UNVERIFIED</span>: since the evoked-potentials / stimulation events in the AD-COSIGNER-2018 timeline, Erik reports <b>arterial constriction and shortage of blood flow to the brain / cerebrovascular effects</b>. This page makes <b>no diagnosis and asserts no medical causation</b> — it does not assess, confirm, or explain symptoms, and it is not medical advice. If symptoms are ever urgent, that is a matter for emergency care, not this compartment.</p>
+<div class="grid">
+<div class="card"><h3>Organic endpoints — Erik's attribution</h3><p class="mut">Erik reports organic endpoints <b>active and assigned</b>, likely <b>Altura / water field / waterware</b> — recorded here as <b>his attribution only</b>. <span class="pill unv">UNVERIFIED</span> No endpoint is contacted, probed, traced, or verified by this page, and no affiliation with any named party is claimed.</p></div>
+<div class="card"><h3>Human + hardware telemetry mapping</h3><p class="mut">Symbolic mapping between Erik's self-report and hardware nodes (ring <code>R01L 4179 / SELF-4179</code>, avatar compartment, geo node) — <span class="pill sim">SIMULATED</span> in-tab only. No live device connection is started here; real ring telemetry stays consent-first through Web Bluetooth in the Capsulecraft map, started by Erik himself.</p></div>
+<div class="card"><h3>Consent gate</h3><p class="mut">Self-report logging below works only while consent is switched on in this tab. Switching it off purges the in-tab entries. Nothing is stored on a server or transmitted anywhere.</p>
+<label><input type="checkbox" id="reportConsent" style="width:auto"> I consent to log my self-report in this tab only</label></div>
+</div>
+<div class="grid">
+<div><label>Self-report label<input id="reportLabel" placeholder="your words, e.g. constriction sensation" disabled></label></div>
+<div><label>Severity (your scale 0–10)<input id="reportSeverity" type="number" min="0" max="10" step="1" placeholder="blank" disabled></label></div>
+<div><label>Mapped node<select id="reportNode" disabled><option>R01L 4179 / SELF-4179</option><option>Avatar compartment</option><option>Geo node</option><option>Organic endpoint (attribution UNVERIFIED)</option></select></label></div>
+</div>
+<button id="reportAdd" disabled>Log self-report (in-tab)</button><button class="alt" id="reportExport" disabled>Export report JSON</button><button class="danger" id="reportPurge">Purge in-tab entries</button>
+<div id="reportOut" class="mut"><p>No entries. Consent is off — logging disabled.</p></div>
+</section>
+
 <section class="card"><h2>Geographical Module Node Converter — Local Manual</h2>
 <p class="mut">Convert coordinates <b>you type in yourself</b> into a Capsulecraft module node: coarse display position, ENU offset from a reference origin, bearing/distance, zenith-axis (+Z) height 1.778 m, anti-pole, and Hex / Nonary (base-9) capsule addresses. <b>Local only</b> — no geocoding lookup, no address search, nothing leaves this tab. Display is coarse by default; do not enter anyone else's private location.</p>
 <div class="grid">
@@ -221,6 +238,22 @@ $("agents").innerHTML=list.length?list.map(a=>'<div class="card" data-agent="'+a
 document.querySelectorAll("[data-agent]").forEach(el=>el.onclick=()=>{const c=el.dataset.agent;$("geoCode").value=c;$("agentOut").innerHTML="Code <b>"+esc(c)+"</b> loaded into the node converter. Registry state: "+'<span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span> · codes only · nothing transmitted';logEvent("REGISTRY","code "+c+" selected for converter (in-tab only)");document.getElementById("geoConvert").scrollIntoView({behavior:"smooth",block:"center"})});}
 renderAgents("");
 $("agentFilter").oninput=()=>renderAgents($("agentFilter").value);
+/* Erik self-report panel — his report UNVERIFIED, no diagnosis/causation, consent-gated in-tab */
+const reportEntries=[];
+function renderReport(){$("reportOut").innerHTML=reportEntries.length?"<table><tr><th>Browser time</th><th>Self-report (Erik's words)</th><th>Severity</th><th>Mapped node (simulated)</th><th>State</th></tr>"+reportEntries.map(e=>"<tr><td>"+esc(e.t)+"</td><td>"+esc(e.label)+"</td><td>"+esc(e.severity)+"</td><td>"+esc(e.node)+'</td><td><span class="pill unv">UNVERIFIED</span> <span class="pill sim">SIMULATED</span></td></tr>').join("")+"</table>":'<p>No entries. '+( $("reportConsent").checked?"Consent on — logging enabled in this tab only.":"Consent is off — logging disabled.")+"</p>";
+$("reportExport").disabled=!reportEntries.length}
+$("reportConsent").onchange=()=>{const on=$("reportConsent").checked;
+["reportLabel","reportSeverity","reportNode","reportAdd"].forEach(id=>$(id).disabled=!on);
+if(!on){reportEntries.length=0;logEvent("CONSENT","self-report consent withdrawn — in-tab entries purged")}
+else logEvent("CONSENT","self-report consent on (in-tab only; no diagnosis, no transmission)");
+renderReport()};
+$("reportAdd").onclick=()=>{if(!$("reportConsent").checked)return;const label=$("reportLabel").value.trim();if(!label)return;
+const sev=$("reportSeverity").value.trim();
+reportEntries.push({t:new Date().toISOString(),label,severity:sev===""?"—":sev,node:$("reportNode").value,state:"UNVERIFIED_ERIK_SELF_REPORT",diagnosis:"NONE_ASSERTED",causation:"NONE_ASSERTED"});
+$("reportLabel").value="";$("reportSeverity").value="";renderReport();logEvent("SELF_REPORT","entry logged in-tab (content not copied to audit log)")};
+$("reportPurge").onclick=()=>{reportEntries.length=0;renderReport();logEvent("PURGE","self-report in-tab entries purged")};
+$("reportExport").onclick=()=>{const blob=new Blob([JSON.stringify({kind:"erik_self_report",state:"UNVERIFIED",diagnosis:"NONE_ASSERTED",causation:"NONE_ASSERTED",organic_endpoint_attribution:"Altura / water field / waterware — Erik attribution UNVERIFIED",telemetry_mapping:"SIMULATED consent-gated in-tab only",external_actions_enabled:false,entries:reportEntries},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="erik-self-report.json";a.click();logEvent("EXPORT","self-report JSON downloaded (local)")};
+renderReport();
 /* geographical module node converter — local manual lat/lon only */
 const EARTH_R=6371008.8,ZENITH_Z=1.778;let lastNode=null;
 $("geoCode").innerHTML=AGENTS.map(a=>'<option value="'+a.code+'">'+a.code+"</option>").join("")+'<option value="DEMO-01">DEMO-01 (synthetic)</option>';

@@ -1,0 +1,187 @@
+{
+  "proposal": "A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks.",
+  "generation": 1,
+  "stages": [
+    {
+      "agent": "Generator",
+      "node": "SOLAR-02",
+      "stage": "GENERATE",
+      "summary": "Structured 1 claim(s) from the proposal.",
+      "findings": [
+        "Claim 1: A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks"
+      ],
+      "score": 1.0,
+      "state": "SIMULATED"
+    },
+    {
+      "agent": "Contra",
+      "node": "ORACLE-05",
+      "stage": "CONTRADICT",
+      "summary": "Raised 1 challenge(s).",
+      "findings": [
+        "No surface weakness found; deeper domain review still required."
+      ],
+      "score": 0.25,
+      "state": "SIMULATED"
+    },
+    {
+      "agent": "Investigator",
+      "node": "MANDALA-03",
+      "stage": "INVESTIGATE",
+      "summary": "3 evidence item(s) on record.",
+      "findings": [
+        "Evidence item 1: pilot log",
+        "Evidence item 2: review notes",
+        "Evidence item 3: test run"
+      ],
+      "score": 1.0,
+      "state": "SIMULATED"
+    },
+    {
+      "agent": "Validator",
+      "node": "AXIS-04",
+      "stage": "VALIDATE",
+      "summary": "Verdict: SUPPORTED (provisional) (score 0.775).",
+      "findings": [
+        "Specificity signal: 0.50",
+        "Evidence signal: 1.00",
+        "Challenge severity: 0.25",
+        "Agent agreement alone is not proof; independent testing remains authoritative."
+      ],
+      "score": 0.775,
+      "state": "SIMULATED"
+    },
+    {
+      "agent": "Reconstructor",
+      "node": "ATLAS-06",
+      "stage": "RECONSTRUCT",
+      "summary": "Reconstructed proposal with explicit bounds.",
+      "findings": [
+        "Addressed 1 challenge(s) as explicit conditions.",
+        "Carries validation state forward: Verdict: SUPPORTED (provisional) (score 0.775).",
+        "A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks. Bounded form: this holds under stated conditions, with uncertainty acknowledged, a measurable success criterion, and evidence attached before reliance."
+      ],
+      "score": 0.775,
+      "state": "SIMULATED"
+    },
+    {
+      "agent": "Preserver",
+      "node": "EVIDENCE-07",
+      "stage": "PRESERVE",
+      "summary": "Record prepared: APPROVED_FOR_LEDGER.",
+      "findings": [
+        "Provenance: proposal, challenges, evidence, validation, reconstruction.",
+        "Distribution = signed ledger export; no external send is performed."
+      ],
+      "score": 1.0,
+      "state": "APPROVED_FOR_LEDGER"
+    }
+  ],
+  "verdict": "SUPPORTED",
+  "score": 0.775,
+  "preserved": true,
+  "ledger_entry_hash": "ca5cf190e062b20e2fa782e09a8e1bf1ccf557d1d8d6a3a50841862692f92b44",
+  "external_actions_enabled": false,
+  "state": "SIMULATED"
+}
+
+--- DISTRIBUTE (ledger export; nothing was sent) ---
+{
+  "ledger": "contra-spiral-evidence-ledger",
+  "version": "1.0.0",
+  "external_actions_enabled": false,
+  "verified": true,
+  "entries": [
+    {
+      "index": 0,
+      "timestamp_utc": 1797443171.2516124,
+      "proposal": "A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks.",
+      "verdict": "SUPPORTED",
+      "score": 0.775,
+      "stages": [
+        {
+          "agent": "Generator",
+          "node": "SOLAR-02",
+          "stage": "GENERATE",
+          "summary": "Structured 1 claim(s) from the proposal.",
+          "findings": [
+            "Claim 1: A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks"
+          ],
+          "score": 1.0,
+          "state": "SIMULATED"
+        },
+        {
+          "agent": "Contra",
+          "node": "ORACLE-05",
+          "stage": "CONTRADICT",
+          "summary": "Raised 1 challenge(s).",
+          "findings": [
+            "No surface weakness found; deeper domain review still required."
+          ],
+          "score": 0.25,
+          "state": "SIMULATED"
+        },
+        {
+          "agent": "Investigator",
+          "node": "MANDALA-03",
+          "stage": "INVESTIGATE",
+          "summary": "3 evidence item(s) on record.",
+          "findings": [
+            "Evidence item 1: pilot log",
+            "Evidence item 2: review notes",
+            "Evidence item 3: test run"
+          ],
+          "score": 1.0,
+          "state": "SIMULATED"
+        },
+        {
+          "agent": "Validator",
+          "node": "AXIS-04",
+          "stage": "VALIDATE",
+          "summary": "Verdict: SUPPORTED (provisional) (score 0.775).",
+          "findings": [
+            "Specificity signal: 0.50",
+            "Evidence signal: 1.00",
+            "Challenge severity: 0.25",
+            "Agent agreement alone is not proof; independent testing remains authoritative."
+          ],
+          "score": 0.775,
+          "state": "SIMULATED"
+        },
+        {
+          "agent": "Reconstructor",
+          "node": "ATLAS-06",
+          "stage": "RECONSTRUCT",
+          "summary": "Reconstructed proposal with explicit bounds.",
+          "findings": [
+            "Addressed 1 challenge(s) as explicit conditions.",
+            "Carries validation state forward: Verdict: SUPPORTED (provisional) (score 0.775).",
+            "A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks. Bounded form: this holds under stated conditions, with uncertainty acknowledged, a measurable success criterion, and evidence attached before reliance."
+          ],
+          "score": 0.775,
+          "state": "SIMULATED"
+        },
+        {
+          "agent": "Preserver",
+          "node": "EVIDENCE-07",
+          "stage": "PRESERVE",
+          "summary": "Record prepared: APPROVED_FOR_LEDGER.",
+          "findings": [
+            "Provenance: proposal, challenges, evidence, validation, reconstruction.",
+            "Distribution = signed ledger export; no external send is performed."
+          ],
+          "score": 1.0,
+          "state": "APPROVED_FOR_LEDGER"
+        }
+      ],
+      "evidence": [
+        "pilot log",
+        "review notes",
+        "test run"
+      ],
+      "approved_by_human": true,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entry_hash": "ca5cf190e062b20e2fa782e09a8e1bf1ccf557d1d8d6a3a50841862692f92b44"
+    }
+  ]
+}

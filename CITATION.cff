@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this project as below."
+title: "D3M13N CAPSULECRAFT — Contra-Generative Spiral Union"
+version: 1.0.0
+date-released: 2026-12-16
+authors:
+  - family-names: Rivera
+    given-names: Erik Ivan
+    email: EIRivera@student.fullsail.edu
+    affiliation: "D3M13N 𖤐 CAPSULECRAFT"
+license: MIT
+repository-code: "https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION"

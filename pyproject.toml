@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contra-spiral-union"
+version = "1.0.0"
+description = "D3M13N CAPSULECRAFT Contra-Generative Spiral Union v1.0 — six-agent human-supervised prototype with hash-chained evidence ledger (simulated agents, no external actions)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Erik Ivan Rivera", email = "EIRivera@student.fullsail.edu" }]
+keywords = ["multi-agent", "contra-generative", "evidence-ledger", "capsulecraft", "d3m13n"]
+
+[project.scripts]
+contra-spiral = "contra_spiral.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,12 @@
+name: Contribution / challenge
+description: Propose a module, dataset, or evidence-backed challenge to a preserved conclusion
+title: "[Contribution] "
+labels: [contribution]
+body:
+  - type: textarea
+    id: proposal
+    attributes: { label: Proposal or challenge }
+    validations: { required: true }
+  - type: textarea
+    id: evidence
+    attributes: { label: Evidence (links or reproducible results) }

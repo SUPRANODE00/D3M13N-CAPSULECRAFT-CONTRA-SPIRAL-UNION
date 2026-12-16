@@ -1,0 +1,90 @@
+# D3M13N 𖤐 CAPSULECRAFT — Contra-Generative Spiral Union v1.0
+
+**By Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT** · Open source (MIT)
+
+> Every generation creates a counter-generation. Every counter-generation
+> produces refinement. Every refinement contributes to collective continuity.
+
+A cooperative intelligence ecosystem prototype: six independently functioning
+agents continuously **generate, challenge, verify, improve, and exchange**
+knowledge — an intelligence organism of specialized nodes, not one centralized AI.
+
+```
+GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERVE → DISTRIBUTE
+```
+
+**Live dashboard (GitHub Pages):** https://supranode00.github.io/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/
+
+> **Important distinction:** GitHub Pages hosts the static website — a
+> browser-side demonstration. The full Python API and SQLite history run
+> locally or require a separately hosted backend. The prototype agents are
+> deterministic rule-based functions labelled **SIMULATED** (no LLM, no
+> network). `external_actions_enabled=false`; preservation requires explicit
+> human approval; DISTRIBUTE is a ledger export the human chooses to share —
+> nothing is sent anywhere.
+
+## The six agents
+
+| Stage | Agent | Node | Function |
+|---|---|---|---|
+| GENERATE | Generator | SOLAR-02 | Produce an initial structured solution |
+| CONTRADICT | Contra | ORACLE-05 | Challenge assumptions, identify weaknesses |
+| INVESTIGATE | Investigator | MANDALA-03 | Assess supplied evidence |
+| VALIDATE | Validator | AXIS-04 | Test accuracy/reliability signals (never certifies truth) |
+| RECONSTRUCT | Reconstructor | ATLAS-06 | Produce an improved, bounded solution |
+| PRESERVE | Preserver | EVIDENCE-07 | Prepare result + provenance for the ledger (human-approved) |
+
+ZENITH-01 is the human-supervised coordination role (the engine). DISTRIBUTE
+exports the hash-chained evidence ledger.
+
+## Run it
+
+```bash
+pip install .            # or: PYTHONPATH=src
+python -m contra_spiral "A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks." \
+  --evidence "pilot log" --evidence "review notes" --approve
+python -m contra_spiral.server --port 8765   # local API + SQLite history
+python -m unittest discover -s tests -v       # automated tests
+```
+
+Local API: `GET /health`, `GET /history`, `GET /ledger`, `POST /cycle`
+`{"proposal": "...", "evidence": [...], "human_approved": true}` — binds to
+127.0.0.1 by default.
+
+## The seven potentials
+
+1. **Collective intelligence** — specialized agents collaborate; compare multiple independent approaches instead of one answer.
+2. **Contra-generative intelligence** — constructive opposition; disagreement made productive.
+3. **Spiral-learning engine** — revisit prior conclusions; detect outdated knowledge; track why decisions change.
+4. **Distributed AI union** — independent nodes (ZENITH-01 … EVIDENCE-07), authenticated permission-based communication, no central surrender.
+5. **Planetary resource intelligence** — renewable forecasting, water/agriculture optimization, disaster preparedness, resilience and carbon accounting.
+6. **Developer & educational ecosystem** — build agents, publish modules, challenge outputs, earn recognition (Observer → Student → Contributor → Architect → Validator → Steward).
+7. **Continuity & institutional memory** — knowledge compartments, versioned records, decision provenance, revocable sharing; connects to MANDALA CORTEX and Capsulecraft continuity.
+
+Full founding specification: [docs/vision.md](docs/vision.md) ·
+Architecture: [docs/architecture.md](docs/architecture.md) ·
+Roadmap V1.0→V5.0: [docs/roadmap.md](docs/roadmap.md) ·
+Safeguards: [docs/safeguards.md](docs/safeguards.md) · [SECURITY.md](SECURITY.md)
+
+## Safeguards (non-negotiable)
+
+Human authorization for consequential actions · independent verification ·
+transparent attribution and audit trails · data compartmentalization ·
+consent-based participation · revocable permissions · protection against
+malicious agents · no unauthorized surveillance, interception, or
+interference. **Multiple agents agreeing does not make an answer true** —
+evidence and independent testing remain authoritative. This is not a claim of
+consciousness or independent physical capability.
+
+## Sponsors & collaborators
+
+Sponsorships, grants, educational memberships, research partnerships, and
+commercial licensing are invited — see [SPONSOR.md](SPONSOR.md) and open a
+sponsor-inquiry issue. Named recognition only with written sponsor confirmation.
+
+Divisions: Capsulecraft Intelligence · Academy · Infrastructure ·
+Regeneration · Research · Exchange · Continuity.
+
+## Attribution
+
+Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. Cite via [CITATION.cff](CITATION.cff).

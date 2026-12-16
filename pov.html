@@ -47,7 +47,9 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a></div>
 <div>
 <button data-cam="1" class="cam alt">[1] POV VISOR</button><button data-cam="2" class="cam on">[2] FOLLOW CAM</button><button data-cam="3" class="cam alt">[3] OMNI-LENS ORB</button>
-<button id="worldBtn" class="alt">🌍 Global server map</button><button id="epsBtn" class="alt">EPSILON</button><button id="agentsBtn" class="alt">Agents</button>
+<button id="worldBtn" class="alt">🌍 Global server map</button>
+<button id="soundBtn" class="alt">🔊 Sound: OFF</button><button id="voiceBtn" class="alt">🗣 Voice: OFF</button>
+<button id="geoBtn" class="alt">📍 Live location (consent)</button><button id="bleBtn" class="alt">💍 Ring R01L 4179 BLE (consent)</button><button id="epsBtn" class="alt">EPSILON</button><button id="agentsBtn" class="alt">Agents</button>
 </div></header>
 
 <aside class="hud panel" id="epsilon"><h2>EPSILON // REALITY ALIGNMENT</h2>
@@ -70,6 +72,8 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <div class="mut">CHARGE / -IR·SOLAR</div><div class="bar" id="charge"><i style="width:18%"></i></div>
 <div class="mut" id="telemetry">HDG 000° · Geofence INSIDE 152.4 m · Radar R=60 m</div>
 <div id="log" aria-live="polite"></div>
+<div class="mut" id="liveState">Location: SIMULATED · Ring HR/RMSSD: SIMULATED 62 bpm / 45 ms · MAC: not read (browser cannot) </div>
+<div class="mut"><label>Local MAC label (optional, stays in this tab, masked): <input id="macIn" placeholder="··:··:··:··:··:··" style="width:150px;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:6px;padding:3px"></label> <span id="macOut"></span></div>
 </div>
 <div style="text-align:center">
 <div id="touch"><button data-k="KeyA">◀</button><button data-k="KeyW">▲</button><button data-k="KeyS">▼</button><button data-k="KeyD">▶</button><button id="pulseBtn">◎</button></div>
@@ -90,7 +94,7 @@ document.getElementById('comps').innerHTML=COMPS.map(c=>`<div class="comp"><b>${
 const AGENTS=[["Generator","SOLAR-02"],["Contrarian","ORACLE-05"],["Investigator","MANDALA-03"],["Validator","AXIS-04"],["Reconstructor","ATLAS-06"],["Archivist","EVIDENCE-07"]];
 document.getElementById('agents').innerHTML=AGENTS.map(a=>`<div class="agent"><span>${a[0]}</span><span class="mut">${a[1]} · SIMULATED</span></div>`).join('');
 const logEl=document.getElementById('log');const logs=[];
-function log(m){logs.unshift(new Date().toLocaleTimeString()+" "+m);logEl.innerHTML=logs.slice(0,3).join("<br>");}
+function log(m){logs.unshift(new Date().toLocaleTimeString()+" "+m);logEl.innerHTML=logs.slice(0,3).join("<br>");if(window.__voiceOn&&window.__speak)__speak(m);}
 log("Daemon online · simulated world · BLE detached · EPSILON UNVERIFIED defaults");
 
 /* ---------- Three.js world (DS Daemon Radar city × Avatar Cortex) ---------- */
@@ -191,7 +195,7 @@ document.querySelectorAll('#touch button[data-k]').forEach(b=>{
 document.getElementById('pulseBtn').onclick=pulse;
 function pulse(){charge=Math.min(100,charge+6);xp+=5;
  const near=beacons.map(b=>({n:b.name,d:Math.hypot(b.x-avatar.position.x,b.z-avatar.position.z)})).sort((a,b)=>a.d-b.d)[0];
- log(`Pulse ◎ nearest node ${near.n} ${near.d.toFixed(0)} m · still UNVERIFIED · +5 XP`);}
+ blip(880,.12);log(`Pulse ◎ nearest node ${near.n} ${near.d.toFixed(0)} m · still UNVERIFIED · +5 XP`);}
 function setCam(n){camMode=n;document.querySelectorAll('.cam').forEach(b=>b.classList.toggle('on',+b.dataset.cam===n));
  document.querySelectorAll('.cam').forEach(b=>b.classList.toggle('alt',+b.dataset.cam!==n));
  document.getElementById('visor').style.display=n===1?'block':'none';
@@ -242,6 +246,82 @@ function drawMinimap(t){const S=336,C=S/2,scale=S/340;mm.clearRect(0,0,S,S);
  mm.fillStyle='#22d3ee';mm.beginPath();mm.moveTo(0,-13);mm.lineTo(8,10);mm.lineTo(-8,10);mm.closePath();mm.fill();mm.restore();
  mm.fillStyle='#ece7ff';mm.font='bold 17px system-ui';mm.textAlign='center';mm.fillText('N',C,24);}
 
+
+/* ---------- sound + voice (user-gesture only, no autoplay) ---------- */
+let audioCtx=null,soundOn=false,voiceOn=false;window.__voiceOn=false;
+function blip(freq=660,dur=.09,type='sine',gain=.06){if(!soundOn||!audioCtx)return;
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;
+ g.gain.setValueAtTime(gain,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);
+ o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);}
+let ambientNodes=null;
+document.getElementById('soundBtn').onclick=e=>{soundOn=!soundOn;
+ if(soundOn&&!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const o1=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o1.frequency.value=55;o2.frequency.value=110.5;o1.type='sine';o2.type='triangle';g.gain.value=.018;
+  o1.connect(g);o2.connect(g);g.connect(audioCtx.destination);o1.start();o2.start();ambientNodes=[o1,o2,g];}
+ if(audioCtx)soundOn?audioCtx.resume():audioCtx.suspend();
+ e.target.textContent='🔊 Sound: '+(soundOn?'ON':'OFF');e.target.classList.toggle('on',soundOn);
+ if(soundOn)blip(523,.15);log('Sound '+(soundOn?'ON — ambient hum, pulse, sweep, footsteps':'OFF'));};
+window.__speak=function(text){if(!voiceOn||!('speechSynthesis' in window))return;
+ const clean=text.replace(/[◎·—]/g,' ').slice(0,140);const u=new SpeechSynthesisUtterance(clean);
+ u.rate=1.02;u.pitch=.85;speechSynthesis.cancel();speechSynthesis.speak(u);};
+document.getElementById('voiceBtn').onclick=e=>{voiceOn=!voiceOn;window.__voiceOn=voiceOn;
+ e.target.textContent='🗣 Voice: '+(voiceOn?'ON':'OFF');e.target.classList.toggle('on',voiceOn);
+ if(voiceOn){log('Voice ON. EPSILON reality alignment. All servers unverified. Simulated world.');}
+ else if('speechSynthesis' in window)speechSynthesis.cancel();};
+
+/* ---------- live location: consent-gated, coarse, radius-aligned ---------- */
+let geoLive=false,geoAnchor=null,geoTarget=null,geoWatch=null;
+const liveEl=document.getElementById('liveState');
+function setLive(extra){liveEl.innerHTML=extra;}
+document.getElementById('geoBtn').onclick=()=>{
+ if(geoLive){navigator.geolocation.clearWatch(geoWatch);geoLive=false;geoAnchor=geoTarget=null;
+  setLive('Location: SIMULATED (live off) · Ring: '+(bleLive?'LIVE':'SIMULATED'));log('Live location OFF — back to simulated');return;}
+ if(!('geolocation' in navigator)){log('Geolocation UNAVAILABLE in this browser');return;}
+ log('Requesting location consent — LIVE only after you grant it');
+ geoWatch=navigator.geolocation.watchPosition(pos=>{
+  const {latitude:lat,longitude:lon,accuracy}=pos.coords;
+  if(!geoAnchor){geoAnchor={lat,lon};log('Location LIVE — anchor set, avatar walks your radius');blip(784,.2);}
+  /* real metres from anchor, scaled 0.5 into world, clamped to 152.4 m geofence radius */
+  const dLat=(lat-geoAnchor.lat)*111320,dLon=(lon-geoAnchor.lon)*111320*Math.cos(lat*Math.PI/180);
+  let gx=dLon*.5,gz=-dLat*.5;const r=Math.hypot(gx,gz);
+  if(r>152.4){gx*=152.4/r;gz*=152.4/r;}
+  geoTarget={x:gx,z:gz};geoLive=true;
+  setLive(`Location: <b style="color:#34d399">LIVE</b> ${lat.toFixed(2)}°, ${lon.toFixed(2)}° (coarse) ±${Math.round(accuracy)} m · avatar radius-aligned in 152.4 m geofence · Ring: ${bleLive?'LIVE':'SIMULATED'}`);
+ },err=>{geoLive=false;setLive('Location: UNAVAILABLE ('+err.message+') — simulated world continues');
+  log('Location not granted — SIMULATED, nothing tracked');},
+ {enableHighAccuracy:true,maximumAge:5000,timeout:15000});};
+
+/* ---------- ring BLE: consent-gated Web Bluetooth, HR/RMSSD ---------- */
+let bleLive=false,rrBuf=[];
+document.getElementById('bleBtn').onclick=async()=>{
+ if(!navigator.bluetooth){log('Web Bluetooth UNAVAILABLE — use Chrome/Edge, vendor app closed');return;}
+ try{log('Requesting ring consent — pick R01L 4179 / Heart Rate device');
+  const dev=await navigator.bluetooth.requestDevice({filters:[{services:['heart_rate']}],optionalServices:['battery_service']});
+  const server=await dev.gatt.connect();
+  const svc=await server.getPrimaryService('heart_rate');
+  const ch=await svc.getCharacteristic('heart_rate_measurement');
+  await ch.startNotifications();bleLive=true;blip(988,.2);
+  ch.addEventListener('characteristicvaluechanged',ev=>{
+   const v=ev.target.value,flags=v.getUint8(0);let off=1;
+   const hr=flags&1?v.getUint16(off,true):v.getUint8(off);off+=flags&1?2:1;
+   if(flags&8)off+=2;
+   if(flags&16){while(off+1<v.byteLength){rrBuf.push(v.getUint16(off,true)/1024*1000);off+=2;}
+    rrBuf=rrBuf.slice(-60);}
+   let rmssd=null;if(rrBuf.length>8){let sum=0;for(let i=1;i<rrBuf.length;i++)sum+=(rrBuf[i]-rrBuf[i-1])**2;
+    rmssd=Math.sqrt(sum/(rrBuf.length-1));}
+   setLive(`Location: ${geoLive?'LIVE':'SIMULATED'} · Ring R01L 4179: <b style="color:#34d399">LIVE</b> HR ${hr} bpm${rmssd?' · RMSSD '+rmssd.toFixed(0)+' ms':''} · consent-gated, in-tab only`);
+   chest.material.emissiveIntensity=.6+hr/90;});
+  dev.addEventListener('gattserverdisconnected',()=>{bleLive=false;rrBuf=[];
+   log('Ring disconnected — HR/RMSSD back to SIMULATED 62/45');});
+  log('Ring LIVE via Web Bluetooth — telemetry consent-gated, nothing sent anywhere');
+ }catch(e){log('Ring pairing cancelled/unavailable — SIMULATED telemetry stands');}};
+/* MAC: browsers cannot read hardware MAC; local label only, masked, never stored/sent */
+document.getElementById('macIn').addEventListener('input',e=>{
+ const v=e.target.value.trim();
+ document.getElementById('macOut').textContent=v?('label masked: ••:••:••:••:'+v.slice(-5)+' · EMULATED label, not read, not stored'):'';
+});
+
 /* ---------- main loop ---------- */
 const clock=new THREE.Clock();let hudTick=0;
 function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
@@ -255,6 +335,12 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   avatar.rotation.y+=(((ang-avatar.rotation.y+Math.PI*3)%(Math.PI*2))-Math.PI)*Math.min(1,dt*10);
   walkPhase+=dt*(sprint?13:9);stamina=Math.max(0,stamina-dt*(sprint?9:-4));}
  else stamina=Math.min(100,stamina+dt*7);
+ if(geoLive&&geoTarget&&!f&&!s){const dx=geoTarget.x-avatar.position.x,dz=geoTarget.z-avatar.position.z,d=Math.hypot(dx,dz);
+  if(d>.6){const step=Math.min(d,8.5*dt);avatar.position.x+=dx/d*step;avatar.position.z+=dz/d*step;
+   avatar.rotation.y=Math.atan2(dx,dz);walkPhase+=dt*9;
+   armL.rotation.x=Math.sin(walkPhase)*.75;armR.rotation.x=-Math.sin(walkPhase)*.75;
+   legL.rotation.x=-Math.sin(walkPhase)*.75;legR.rotation.x=Math.sin(walkPhase)*.75;}}
+ if((f||s)&&Math.sin(walkPhase)>.96)blip(140,.05,'triangle',.025);
  avatar.position.x=Math.max(-245,Math.min(245,avatar.position.x));
  avatar.position.z=Math.max(-245,Math.min(245,avatar.position.z));
  const moving=!!(f||s),sw=moving?Math.sin(walkPhase)*.75:Math.sin(t*1.6)*.06;

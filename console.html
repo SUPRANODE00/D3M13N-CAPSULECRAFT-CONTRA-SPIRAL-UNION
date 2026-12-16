@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D3M13N 𖤐 CAPSULECRAFT — Live Online Console · Compartment-Source Injunction Hosting-Engine</title>
+<meta name="description" content="Reality POV World live online console: compartment-source injunction ALPHA–EPSILON, FreeBSD-first hosting-engine status, global gamer settings. Simulated servers UNVERIFIED, EPSILON zero-spoof, external_actions_enabled=false. By Erik Ivan Rivera.">
+<style>
+:root{--bg:#070510;--panel:#120c26;--panel2:#1a1238;--ink:#ece7ff;--mut:#a99fd1;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#f5c542;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--line:#2e2260}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#2a1660,transparent),var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:20px}
+h1{font-size:clamp(24px,5vw,40px);margin:.2em 0}h2{color:var(--acc2);margin-top:1.4em}h3{color:var(--gold)}
+.sub,.mut{color:var(--mut)}.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px;color:var(--gold);font-size:13px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:transparent;border:1px solid var(--acc2);color:var(--acc2)}
+button.danger{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+input,select{width:100%;background:#0b0720;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;margin:6px 0}
+input[type=range]{padding:0}input[type=checkbox]{width:auto}
+label{display:block;margin:10px 0 2px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+code{color:var(--acc2)}a{color:var(--acc2)}
+.pill{font-size:12px;font-weight:800;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.unv{color:var(--warn)}.sealed{color:var(--ok)}.open{color:var(--acc2)}.quar{color:var(--bad)}.pend{color:var(--gold)}
+#log{background:#05030f;border:1px solid var(--line);border-radius:10px;padding:12px;height:220px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+#cmdrow{display:flex;gap:8px}#cmdrow input{flex:1}
+.kbd{background:#0b0720;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:ui-monospace,monospace;font-size:13px}
+.bar{height:10px;background:#0b0720;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+@media(max-width:640px){header,main,footer{padding:14px}}
+</style></head><body>
+<header>
+<span class="badge">v1.1.3</span><span class="badge">LIVE ONLINE CONSOLE · in-tab</span><span class="badge">SIMULATED servers · UNVERIFIED</span><span class="badge">EPSILON zero-spoof</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
+<h1>D3M13N 𖤐 CAPSULECRAFT<br>Live Online Console</h1>
+<p class="sub">Compartment-Source Console-Injunction Hosting-Engine for the Reality POV World, by <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b>. This console runs entirely in your tab: every server is <b>SIMULATED · UNVERIFIED</b>, nothing is sent anywhere, and no external action executes without human approval.</p>
+<p><a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="pov.html"><b>Reality POV World →</b></a></p>
+</header>
+<main>
+
+<section class="card"><h2>🎮 Player session</h2>
+<div class="grid">
+<div><label>Player name<input id="player" value="SELF-4179" maxlength="32"></label>
+<p class="mut">Ring <b>R01L 4179</b> · sector HOME · resting 62 bpm · baseline RMSSD 45 ms. Identity label only — no account, no login, nothing transmitted.</p></div>
+<div><label>Region / server (SIMULATED)
+<select id="region">
+<option>US-Central · Houston (SIMULATED · UNVERIFIED)</option>
+<option>US-East (SIMULATED · UNVERIFIED)</option>
+<option>US-West (SIMULATED · UNVERIFIED)</option>
+<option>EU-West (SIMULATED · UNVERIFIED)</option>
+<option>APAC (SIMULATED · UNVERIFIED)</option>
+<option>FreeBSD Jail shard (architectural target · not deployed)</option>
+</select></label>
+<p class="mut">Region select is a local preference. No server is contacted; ping/players below are simulated demo values, never a live connection.</p></div>
+<div><h3>Session status</h3>
+<p>State: <span class="pill unv" id="sessState">UNVERIFIED · SIMULATED</span></p>
+<p class="mut">Simulated ping <b id="ping">—</b> ms · simulated players in shard <b id="players">—</b> · uptime this tab <b id="uptime">0s</b></p>
+<button id="join">Join simulated shard</button><button class="alt" id="leave">Leave</button></div>
+</div></section>
+
+<section class="card"><h2>⌨️ Live online console</h2>
+<div id="log" aria-live="polite"></div>
+<div id="cmdrow"><input id="cmd" placeholder="Type a command — try: help · status · compartments · seal EPSILON · settings · whoami" aria-label="Console command"><button id="runCmd">Run</button></div>
+<p class="mut">Commands act only inside this tab. External actions are refused and queued for human approval — they never execute from this page.</p>
+</section>
+
+<section class="card"><h2>🛡️ Compartment-source injunction</h2>
+<p class="mut">Source compartments ALPHA–EPSILON under injunction: intelligence and behavior models stay reserved inside their compartment. Seal / open / quarantine change local state only and are hash-logged in-tab. EPSILON is authoritative: a simulated connection never displays as connected.</p>
+<div class="grid" id="comps"></div>
+<p><button class="alt" id="verifyChain">Verify injunction log chain</button> <span id="chainOut" class="mut"></span></p>
+</section>
+
+<section class="card"><h2>🖥️ Hosting-engine status</h2>
+<table><tr><th>Engine / service</th><th>State</th><th>Note</th></tr>
+<tr><td>GitHub Pages static host</td><td><span class="pill open">OBSERVED</span></td><td>This page itself — static files only, no server code.</td></tr>
+<tr><td>REST API <code>/api/v1/reality/*</code></td><td><span class="pill unv">UNVERIFIED</span></td><td>Local/hosted server in repo; this static page verifies nothing.</td></tr>
+<tr><td>SOAP gateway</td><td><span class="pill unv">UNAVAILABLE</span></td><td>Adapter specified; independently testable target, not deployed.</td></tr>
+<tr><td>HiveMQ Cloud MQTT</td><td><span class="pill unv">UNAVAILABLE</span></td><td>Broker credentials supplied by Erik via secure entry only.</td></tr>
+<tr><td>IPFS Kubo / Evidence Vault</td><td><span class="pill unv">UNAVAILABLE</span></td><td>ZFS-backed target; approved public CIDs only; private memory publication prohibited.</td></tr>
+<tr><td>FreeBSD Jails / rc.d gateway</td><td><span class="pill pend">ARCHITECTURAL TARGET</span></td><td>FreeBSD-first v1.1 — documented, not deployed or tested on FreeBSD yet.</td></tr>
+<tr><td>OpenBSD hardening</td><td><span class="pill pend">PHASE 2</span></td><td>Separate security-hardening phase; POSIX-oriented core.</td></tr>
+<tr><td>Human approval queue</td><td><span class="pill pend">PENDING</span></td><td id="queueNote">Empty. External actions queue here and never auto-execute.</td></tr>
+</table>
+<p class="mut">States: CONNECTED (responded) · DEGRADED (responded with problem) · DISCONNECTED (unreachable) · UNVERIFIED (no successful verification). Classifications: OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING / UNVERIFIED. All external services initialize UNVERIFIED.</p>
+</section>
+
+<section class="card"><h2>⚙️ Global gamer settings</h2>
+<p class="mut">Saved in this browser only (<code>localStorage</code>), applied to the Reality POV World on next load. Nothing is uploaded.</p>
+<div class="grid">
+<div>
+<label>Graphics quality<select id="gfx"><option>Low</option><option selected>Medium</option><option>High</option><option>Ultra</option></select></label>
+<label>Field of view (FOV): <b id="fovVal">75</b>°<input type="range" id="fov" min="55" max="110" value="75"></label>
+<label>Mouse / touch sensitivity: <b id="sensVal">1.0</b><input type="range" id="sens" min="0.2" max="3" step="0.1" value="1"></label>
+<label>Render distance / radius: <b id="radVal">152.4</b> m<input type="range" id="radius" min="60" max="500" step="0.1" value="152.4"></label>
+</div>
+<div>
+<label>Sound volume: <b id="sndVal">70</b>%<input type="range" id="snd" min="0" max="100" value="70"></label>
+<label>Voice volume: <b id="voxVal">80</b>%<input type="range" id="vox" min="0" max="100" value="80"></label>
+<label><input type="checkbox" id="soundOn"> Sound on (starts on tap in POV World)</label>
+<label><input type="checkbox" id="voiceOn"> Voice on (speech, events only)</label>
+<label><input type="checkbox" id="musicOn"> Ambient hum</label>
+</div>
+<div>
+<label><input type="checkbox" id="minimap" checked> Minimap / radar</label>
+<label><input type="checkbox" id="crosshair" checked> Crosshair</label>
+<label><input type="checkbox" id="hud" checked> EPSILON HUD</label>
+<label><input type="checkbox" id="labels" checked> Server labels</label>
+<label>Camera default<select id="cam"><option value="1">1 · POV visor</option><option value="2" selected>2 · Follow cam</option><option value="3">3 · Omni-lens orb</option></select></label>
+<label>Day / -IR default<select id="dayir"><option>Day</option><option>Dusk</option><option>-IR / Solar</option></select></label>
+</div>
+</div>
+<p><button id="save">Save settings</button><button class="alt" id="reset">Reset defaults</button> <span id="saveOut" class="mut"></span></p>
+<h3>Keybinds (POV World)</h3>
+<table>
+<tr><td><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> / arrows</td><td>Walk</td><td><span class="kbd">Shift</span></td><td>Sprint</td></tr>
+<tr><td><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span></td><td>POV / follow / omni-lens camera</td><td><span class="kbd">Space</span></td><td>Pulse</td></tr>
+<tr><td><span class="kbd">Q</span></td><td>Hover</td><td><span class="kbd">B</span></td><td>Radar sweep</td></tr>
+<tr><td><span class="kbd">C</span></td><td>Day / -IR</td><td>Drag / wheel / touch joystick</td><td>Look / zoom / move</td></tr>
+</table>
+</section>
+
+<section class="card"><h2>🌐 Global server map (SIMULATED)</h2>
+<div class="grid" id="servers"></div>
+<p class="mut">Every node initializes UNVERIFIED under the EPSILON zero-spoof protocol. VERIFIED only after its actual verification procedure succeeds against a real service — never from this page's animation.</p>
+</section>
+
+</main>
+<footer class="mut">D3M13N 𖤐 CAPSULECRAFT · Erik Ivan Rivera · SIMULATED in-tab console · external_actions_enabled=false · human_approval_required=true · private memory publication prohibited · telemetry consent required.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const t0=Date.now();
+const logEl=$('log');let chain='GENESIS';const chainLog=[];
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function log(msg,cls){
+  const line='['+new Date().toLocaleTimeString()+'] '+msg;
+  logEl.textContent+=line+'\n';logEl.scrollTop=logEl.scrollHeight;
+  chain=await sha(chain+'|'+line);chainLog.push({line,hash:chain});
+}
+const COMPS=[
+ ['ALPHA','Sensory','Authorized inputs and event reception','SEALED'],
+ ['BETA','Motor','Approved interface actions','SEALED'],
+ ['GAMMA','Memory','Persistent, compartmentalized records','SEALED'],
+ ['DELTA','Spatial','Avatar, environment, node visualization','OPEN'],
+ ['EPSILON','Reality Alignment','Actual server state, evidence, service verification','SEALED']];
+const compState={};COMPS.forEach(c=>compState[c[0]]=c[3]);
+function renderComps(){
+  $('comps').innerHTML=COMPS.map(([n,t,d])=>{
+    const s=compState[n],cls=s==='SEALED'?'sealed':s==='OPEN'?'open':'quar';
+    return `<div class="card" style="margin:0"><h3>${n} — ${t}</h3><p class="mut">${d}</p>
+    <p>Injunction: <span class="pill ${cls}">${s}</span></p>
+    <button data-act="SEALED" data-comp="${n}">Seal</button>
+    <button class="alt" data-act="OPEN" data-comp="${n}">Open</button>
+    <button class="danger" data-act="QUARANTINED" data-comp="${n}">Quarantine</button></div>`}).join('');
+  document.querySelectorAll('[data-comp]').forEach(b=>b.onclick=async()=>{
+    compState[b.dataset.comp]=b.dataset.act;renderComps();
+    await log(`INJUNCTION ${b.dataset.comp} -> ${b.dataset.act} (local state only, hash-logged)`);
+  });
+}
+renderComps();
+$('verifyChain').onclick=async()=>{
+  let prev='GENESIS',ok=true;
+  for(const e of chainLog){const h=await sha(prev+'|'+e.line);if(h!==e.hash){ok=false;break}prev=h}
+  $('chainOut').textContent=ok?`Chain OK — ${chainLog.length} entries, head ${chain.slice(0,16)}…`:'Chain BROKEN';
+  await log('Injunction log verification: '+(ok?'OK':'BROKEN')+` (${chainLog.length} entries)`);
+};
+const SERVERS=['REST API','SOAP gateway','IPFS Kubo','HiveMQ MQTT','JS SDK','Python SDK','Android client','SQLite database','Evidence Vault (ZFS target)','FreeBSD Jail shard','OpenBSD Phase 2 node','Houston origin'];
+$('servers').innerHTML=SERVERS.map(s=>`<div class="card" style="margin:0"><h3>${s}</h3><p><span class="pill unv">UNVERIFIED · SIMULATED</span></p><p class="mut">No successful verification has occurred.</p></div>`).join('');
+let joined=false;
+$('join').onclick=async()=>{joined=true;$('sessState').textContent='IN SHARD · SIMULATED · UNVERIFIED';
+  $('ping').textContent=18+Math.floor(Math.random()*40);$('players').textContent=1+Math.floor(Math.random()*24);
+  await log(`Joined simulated shard as ${$('player').value||'SELF-4179'} · ${$('region').value} — SIMULATED, no server contacted`);};
+$('leave').onclick=async()=>{joined=false;$('sessState').textContent='UNVERIFIED · SIMULATED';$('ping').textContent='—';$('players').textContent='—';await log('Left simulated shard')};
+setInterval(()=>{$('uptime').textContent=Math.floor((Date.now()-t0)/1000)+'s';
+  if(joined){$('ping').textContent=18+Math.floor(Math.random()*40)}},1000);
+const FIELDS=['player','region','gfx','fov','sens','radius','snd','vox','soundOn','voiceOn','musicOn','minimap','crosshair','hud','labels','cam','dayir'];
+function collect(){const o={};FIELDS.forEach(f=>{const e=$(f);o[f]=e.type==='checkbox'?e.checked:e.value});return o}
+function apply(o){FIELDS.forEach(f=>{if(!(f in o))return;const e=$(f);if(e.type==='checkbox')e.checked=!!o[f];else e.value=o[f]});syncLabels()}
+function syncLabels(){$('fovVal').textContent=$('fov').value;$('sensVal').textContent=(+$('sens').value).toFixed(1);
+  $('radVal').textContent=$('radius').value;$('sndVal').textContent=$('snd').value;$('voxVal').textContent=$('vox').value}
+FIELDS.forEach(f=>$(f).addEventListener('input',syncLabels));
+try{const saved=JSON.parse(localStorage.getItem('capsulecraft-gamer-settings')||'null');if(saved)apply(saved)}catch(e){}
+syncLabels();
+$('save').onclick=async()=>{localStorage.setItem('capsulecraft-gamer-settings',JSON.stringify(collect()));
+  $('saveOut').textContent='Saved in this browser — POV World applies on next load.';
+  await log('Gamer settings saved to localStorage (this browser only)')};
+$('reset').onclick=async()=>{localStorage.removeItem('capsulecraft-gamer-settings');location.reload()};
+let queue=0;
+async function runCommand(raw){
+  const c=(raw||'').trim();if(!c)return;await log('> '+c);
+  const [verb,arg]=c.toLowerCase().split(/\s+/,2);
+  if(verb==='help')await log('Commands: help · status · compartments · seal|open|quarantine <ALPHA..EPSILON> · settings · whoami · servers · queue');
+  else if(verb==='status')await log(`Session ${joined?'IN SHARD':'not joined'} · SIMULATED · UNVERIFIED · external_actions_enabled=false · human_approval_required=true · FreeBSD-first v1.1, OpenBSD Phase 2`);
+  else if(verb==='compartments')await log(COMPS.map(x=>x[0]+'='+compState[x[0]]).join(' · '));
+  else if(['seal','open','quarantine'].includes(verb)){
+    const name=(arg||'').toUpperCase();
+    if(compState[name]){compState[name]=verb==='seal'?'SEALED':verb==='open'?'OPEN':'QUARANTINED';renderComps();
+      await log(`INJUNCTION ${name} -> ${compState[name]} (local only)`)}
+    else await log('Unknown compartment — ALPHA BETA GAMMA DELTA EPSILON');}
+  else if(verb==='settings')await log(JSON.stringify(collect()));
+  else if(verb==='whoami')await log(`${$('player').value||'SELF-4179'} · ring R01L 4179 · sector HOME · label only, no account`);
+  else if(verb==='servers')await log(SERVERS.map(s=>s+'=UNVERIFIED').join(' · '));
+  else if(verb==='queue')await log(`Human approval queue: ${queue} pending — nothing executes from this page`);
+  else{queue++;$('queueNote').textContent=queue+' external-action request(s) PENDING human approval — never auto-executed.';
+    await log(`REFUSED as external action: "${c}" queued for human approval (#${queue}). external_actions_enabled=false.`)}
+}
+$('runCmd').onclick=()=>{runCommand($('cmd').value);$('cmd').value=''};
+$('cmd').addEventListener('keydown',e=>{if(e.key==='Enter')$('runCmd').click()});
+(async()=>{await log('D3M13N CAPSULECRAFT live online console — in-tab, SIMULATED servers UNVERIFIED');
+await log('EPSILON zero-spoof active · compartment injunction sealed · FreeBSD-first hosting-engine targets not deployed');
+await log('Type "help" for commands. Settings persist in this browser only.');})();
+</script></body></html>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SOAP compatibility gateway WSDL (adapter only; UNAVAILABLE until deployed and tested).
+     The Avatar's primary API is REST; SOAP exists for legacy enterprise services. -->
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:cap="urn:d3m13n:capsulecraft:spiral:v1"
+  targetNamespace="urn:d3m13n:capsulecraft:spiral:v1" name="CapsulecraftSpiralService">
+  <message name="RunSpiralRequest"><part name="payload" type="cap:Payload"/></message>
+  <message name="RunSpiralResponse"><part name="payload" type="cap:Payload"/></message>
+  <types>
+    <schema xmlns="http://www.w3.org/2001/XMLSchema"
+      targetNamespace="urn:d3m13n:capsulecraft:spiral:v1" elementFormDefault="qualified">
+      <complexType name="Payload"><sequence>
+        <element name="payload" type="string"/>
+      </sequence></complexType>
+    </schema>
+  </types>
+  <portType name="CapsulecraftSpiralPort">
+    <operation name="RunSpiral">
+      <input message="cap:RunSpiralRequest"/><output message="cap:RunSpiralResponse"/>
+    </operation>
+  </portType>
+  <binding name="CapsulecraftSpiralBinding" type="cap:CapsulecraftSpiralPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="RunSpiral"><soap:operation soapAction="urn:RunSpiral"/></operation>
+  </binding>
+  <!-- No service endpoint is published: Erik supplies the gateway address when deployed. -->
+</definitions>

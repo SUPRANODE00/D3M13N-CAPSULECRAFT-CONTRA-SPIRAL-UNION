@@ -97,3 +97,21 @@ class TestServerHistory(unittest.TestCase):
             rows = h.list()
             self.assertEqual(rows[0]["id"], hid)
             self.assertTrue(rows[0]["preserved"])
+
+class TestCompartment(unittest.TestCase):
+    def test_avatar_state_safeguards_and_adapters(self):
+        from contra_spiral.compartment import avatar_state, SAFEGUARDS
+        st = avatar_state()
+        self.assertEqual(st["avatar"]["cubicles"], ["ALPHA", "BETA", "GAMMA", "DELTA"])
+        self.assertEqual(len(st["reasoning_roles"]), 6)
+        self.assertFalse(SAFEGUARDS["external_actions_enabled"])
+        self.assertTrue(SAFEGUARDS["human_approval_required"])
+        # Unconfigured external adapters are UNAVAILABLE, never claimed live.
+        ext = [a for a in st["adapters"] if a["kind"] in ("mqtt", "ipfs", "soap")]
+        self.assertTrue(all(a["state"] == "UNAVAILABLE" for a in ext))
+
+    def test_soap_envelope_escapes_payload(self):
+        from contra_spiral.compartment import soap_envelope
+        env = soap_envelope("RunSpiral", {"x": "<script>"})
+        self.assertIn("RunSpiral", env)
+        self.assertNotIn("<script>", env)

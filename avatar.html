@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar Cortex — Reality Alignment Compartment-Window · D3M13N 𖤐 CAPSULECRAFT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+body{margin:0;background:#070510;color:#ece7ff;font:15px/1.5 system-ui,sans-serif}
+#scene{position:fixed;inset:0}header,section{position:relative;z-index:2;max-width:1080px;margin:auto;padding:16px}
+.card{background:rgba(18,12,38,.88);border:1px solid #2e2260;border-radius:16px;padding:16px;margin:12px 0}
+.badge{display:inline-block;border:1px solid #2e2260;border-radius:999px;padding:2px 10px;margin:2px;color:#f5c542;font-size:13px}
+button{background:#8b5cf6;color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.alt{background:transparent;border:1px solid #22d3ee;color:#22d3ee}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mut{color:#a99fd1}code{color:#22d3ee}a{color:#22d3ee}
+textarea{width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:10px;padding:10px}
+</style></head><body>
+<div id="scene"></div>
+<header><span class="badge">SIMULATED</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
+<h1>Avatar Cortex — Reality Alignment Server Compartment-Window</h1>
+<p class="mut">Cubicle Matrix HD Avatar × Contra-Generative Spiral Union, by Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. Transparent illuminated head, cortex core, six memory/reasoning rings, cubicles ALPHA–DELTA, distributed orb. <a href="index.html">← Spiral dashboard</a></p>
+<button onclick="setMode(1)">[1] POV VISOR</button><button onclick="setMode(2)">[2] FOLLOW CAM</button><button onclick="setMode(3)">[3] OMNI-LENS ORB</button>
+<span id="mode" class="badge">FOLLOW</span></header>
+<section>
+<div class="card"><h2>Contra-generative engine (in-tab demo)</h2>
+<textarea id="proposal" rows="2">A cooperative agent union may improve research quality because independent challenge exposes weak assumptions in 3 of 4 pilot tasks.</textarea>
+<button id="run">Run spiral turn through the Cortex</button><div id="out" aria-live="polite"></div></div>
+<div class="grid" id="roles"></div>
+<div class="card"><h2>Integration adapters — honest state</h2><div id="adapters"></div>
+<p class="mut">Real-time APIs, MQTT (HiveMQ Cloud), SOAP, and IPFS Kubo must be tested against actual services before being described as operational. A visual simulation is not evidence of a live connection. Private memory publication is prohibited; telemetry requires consent; unauthorized device control is prohibited.</p></div>
+</section>
+<script>
+const ROLES=[["Generator","SOLAR-02"],["Contrarian","ORACLE-05"],["Investigator","MANDALA-03"],["Validator","AXIS-04"],["Reconstructor","ATLAS-06"],["Archivist","EVIDENCE-07"]];
+document.getElementById('roles').innerHTML=ROLES.map(r=>`<div class="card"><b>${r[0]}</b><div class="mut">${r[1]} · SIMULATED</div></div>`).join('');
+const AD=[["REST API (local)","CONFIGURED — local server in repo"],["SOAP gateway","UNAVAILABLE"],["HiveMQ Cloud MQTT","UNAVAILABLE — broker supplied by Erik via secure entry"],["IPFS Kubo","UNAVAILABLE — approved public CIDs only"],["Android APK (TWA)","Build path documented"],["BSD deployment","FreeBSD/OpenBSD docs; license MIT unless Erik chooses BSD"]];
+document.getElementById('adapters').innerHTML=AD.map(a=>`<div>${a[0]} — <code>${a[1]}</code></div>`).join('');
+// Three.js Avatar Cortex
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
+const ren=new THREE.WebGLRenderer({alpha:true,antialias:true});ren.setSize(innerWidth,innerHeight);
+document.getElementById('scene').appendChild(ren.domElement);
+const head=new THREE.Group();scene.add(head);
+const skull=new THREE.Mesh(new THREE.SphereGeometry(1.15,32,32),
+ new THREE.MeshBasicMaterial({color:0x8b5cf6,wireframe:true,transparent:true,opacity:.5}));head.add(skull);
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),
+ new THREE.MeshBasicMaterial({color:0xf5c542,wireframe:true}));head.add(core);
+const rings=ROLES.map((r,i)=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(1.35+i*.16,.015,8,80),
+ new THREE.MeshBasicMaterial({color:[0x22d3ee,0xff007f,0x8b5cf6,0x34d399,0xf5c542,0xffffff][i]}));
+ ring.rotation.x=Math.PI/2+i*.35;head.add(ring);return ring;});
+const cubicles=["ALPHA","BETA","GAMMA","DELTA"].map((n,i)=>{
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),
+  new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.55}));
+ b.position.set(Math.cos(i*Math.PI/2)*3.4,Math.sin(i*1.7)*.6,Math.sin(i*Math.PI/2)*3.4);scene.add(b);return b;});
+const orb=new THREE.Mesh(new THREE.SphereGeometry(.3,20,20),
+ new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true}));scene.add(orb);
+let mode=2;window.setMode=m=>{mode=m;document.getElementById('mode').textContent=["","POV VISOR","FOLLOW","OMNI ORB"][m];};
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+let t=0;(function anim(){requestAnimationFrame(anim);t+=.01;
+ head.rotation.y=t*.35;core.rotation.x=t*.8;core.rotation.y=t*1.1;
+ rings.forEach((r,i)=>{r.rotation.z=t*(.3+i*.12);});
+ cubicles.forEach((b,i)=>{b.rotation.y=t*.4+i;});
+ orb.position.set(Math.cos(t*.7)*2.6,1.4+Math.sin(t*1.3)*.35,Math.sin(t*.7)*2.6);
+ if(mode===1){cam.position.set(0,.15,1.2);cam.lookAt(0,0,-5);}
+ else if(mode===2){cam.position.set(Math.sin(t*.2)*5.2,1.6,Math.cos(t*.2)*5.2);cam.lookAt(0,0,0);}
+ else{cam.position.copy(orb.position);cam.lookAt(0,0,0);}
+ ren.render(scene,cam);})();
+document.getElementById('run').onclick=()=>{
+ const p=document.getElementById('proposal').value.trim();if(!p)return;
+ core.scale.setScalar(1.6);setTimeout(()=>core.scale.setScalar(1),900);
+ document.getElementById('out').innerHTML=
+ `<p><b>GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERVE → DISTRIBUTE</b></p>
+  <p class="mut">Proposal entered the Cortex. Full six-role scoring, evidence ledger, and human-approved preservation run on the <a href="index.html">spiral dashboard</a> and the local API (<code>POST /api/v1/spiral/run</code>). State: SIMULATED.</p>`;};
+</script></body></html>

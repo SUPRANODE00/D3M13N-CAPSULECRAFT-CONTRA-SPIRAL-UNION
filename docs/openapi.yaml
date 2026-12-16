@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Capsulecraft Contra-Generative Spiral Union API
+  version: 1.0.0
+  description: Local-first API. external_actions_enabled=false; human approval required for preservation.
+servers:
+  - url: http://127.0.0.1:8765
+    description: Local server (python -m contra_spiral.server)
+paths:
+  /api/v1/avatar/state:
+    get: { summary: Avatar Cortex compartment state, responses: { '200': { description: OK } } }
+  /api/v1/nodes:
+    get: { summary: Distributed node registry, responses: { '200': { description: OK } } }
+  /api/v1/spiral/run:
+    post:
+      summary: Run one spiral turn
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [proposal]
+              properties:
+                proposal: { type: string }
+                evidence: { type: array, items: { type: string } }
+                human_approved: { type: boolean, default: false }
+      responses: { '200': { description: Cycle result } }
+  /api/v1/memory/record:
+    post:
+      summary: Preserve a memory record (human approval required, else 403)
+      responses: { '200': { description: Preserved }, '403': { description: Human approval required } }
+  /api/v1/evidence/{id}:
+    get:
+      summary: Evidence ledger entry by index or hash
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { '200': { description: Entry }, '404': { description: Not found } }

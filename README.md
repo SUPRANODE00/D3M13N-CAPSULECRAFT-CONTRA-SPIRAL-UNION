@@ -23,6 +23,16 @@ GENERATE → CONTRADICT → INVESTIGATE → VALIDATE → RECONSTRUCT → PRESERV
 > human approval; DISTRIBUTE is a ledger export the human chooses to share —
 > nothing is sent anywhere.
 
+## Reality Alignment Compartment-Window (Avatar Cortex)
+
+`avatar.html` unifies the Cubicle Matrix HD Avatar (transparent head, cortex
+core, memory rings, cubicles ALPHA–DELTA, orb; POV visor / follow / omni orb
+cameras) with the six reasoning roles. REST `/api/v1/*`, JS + Python SDKs,
+OpenAPI, SOAP WSDL adapter, HiveMQ MQTT topic spec, IPFS Kubo CID policy,
+Android TWA/APK path, and BSD deployment are in `docs/` and `sdk/` — external
+adapters stay **UNAVAILABLE** until configured and tested live.
+Detail: [docs/reality-alignment-compartment.md](docs/reality-alignment-compartment.md).
+
 ## The six agents
 
 | Stage | Agent | Node | Function |

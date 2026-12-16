@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Parallel Reality Compartment Injunction — Shared-Host Server · D3M13N CAPSULECRAFT</title>
-<meta name="description" content="Parallel reality compartment injunction shared-host server: bot-head multi-AI architecture, CW/CCW avatar generator, Digital/Physical/Third-World compartments. Original CSS/SVG recreation, SIMULATED, EPSILON zero-spoof, external UNVERIFIED, external_actions_enabled=false. By Erik Ivan Rivera.">
+<meta name="description" content="Parallel reality compartment injunction shared-host server: bot-head multi-AI architecture, CW/CCW avatar generator, Digital/Physical/Third-World compartments, agent model registry (symbolic codes only), local geographical node converter, API transmission gate UNVERIFIED. Original CSS/SVG recreation, SIMULATED, EPSILON zero-spoof, external UNVERIFIED, external_actions_enabled=false. By Erik Ivan Rivera.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pirata+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 </style></head><body>
 <header>
 <div class="uv" aria-hidden="true"></div>
-<span class="badge">v1.1.9</span><span class="badge">PARALLEL REALITY COMPARTMENT</span><span class="badge">SHARED-HOST SERVER · SIMULATED</span><span class="badge">EPSILON zero-spoof</span><span class="badge">external UNVERIFIED</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
+<span class="badge">v1.2.0</span><span class="badge">PARALLEL REALITY COMPARTMENT</span><span class="badge">SHARED-HOST SERVER · SIMULATED</span><span class="badge">EPSILON zero-spoof</span><span class="badge">external UNVERIFIED</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
 <img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo">
 <h1>Parallel Reality Compartment Injunction</h1>
 <div class="script">Death in the Shadow</div>
@@ -108,6 +108,36 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 <tbody id="tenants"></tbody></table>
 </section>
 
+<section class="card"><h2>Agent Model Registry — Symbolic Codes Only</h2>
+<p class="mut">Geographical module-agent models as <b>symbolic codes only</b> — no personal addresses, phone numbers, or names beyond the codes are stored or shown on this page. Associated organisation labels are recorded <b>as Erik stated them</b>; <b>no affiliation, employment, or endorsement is claimed or verified</b> for any label. Timelines are Erik's statements, labelled as such, not independently verified findings. Click a card to load its code into the node converter below.</p>
+<label>Filter registry<input id="agentFilter" placeholder="type a code, e.g. GNH"></label>
+<div class="grid" id="agents"></div>
+<p class="mut" id="agentOut">Registry state: <span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span> · codes only · nothing transmitted</p>
+</section>
+
+<section class="card"><h2>Geographical Module Node Converter — Local Manual</h2>
+<p class="mut">Convert coordinates <b>you type in yourself</b> into a Capsulecraft module node: coarse display position, ENU offset from a reference origin, bearing/distance, zenith-axis (+Z) height 1.778 m, anti-pole, and Hex / Nonary (base-9) capsule addresses. <b>Local only</b> — no geocoding lookup, no address search, nothing leaves this tab. Display is coarse by default; do not enter anyone else's private location.</p>
+<div class="grid">
+<div><label>Module code<select id="geoCode"></select></label></div>
+<div><label>Latitude (manual)<input id="geoLat" inputmode="decimal" placeholder="blank — enter your own"></label></div>
+<div><label>Longitude (manual)<input id="geoLon" inputmode="decimal" placeholder="blank — enter your own"></label></div>
+<div><label>Reference latitude<input id="geoRefLat" inputmode="decimal" value="29.76"></label></div>
+<div><label>Reference longitude<input id="geoRefLon" inputmode="decimal" value="-95.37"></label></div>
+<div><label>Display precision<select id="geoPrec"><option value="2">Coarse · 2 decimals (~1 km)</option><option value="4">4 decimals (your own authorised work)</option></select></label></div>
+</div>
+<button id="geoConvert">Convert node (local)</button><button class="alt" id="geoDemo">Load synthetic demo (29.76, -95.37)</button><button class="alt" id="geoDownload" disabled>Download node JSON</button>
+<div id="geoOut" class="mut"><p>No node converted yet. Reference origin defaults to a coarse Houston reference (29.76, -95.37) — a synthetic example point, not a person's location.</p></div>
+</section>
+
+<section class="card"><h2>API Services — Transmission Gate</h2>
+<p class="mut">Relevant API services for transmitting compartment payloads to site-server agents/systems are registered below — and every one is <span class="pill unv">UNVERIFIED</span> with transmission <b>disabled</b>. <code>external_actions_enabled=false</code>: this page sends <b>nothing</b> to any server, mailbox, broker, or API. A service only leaves UNVERIFIED after Erik supplies its endpoint and credentials through secure entry (never in chat or in this page), explicitly approves that exact transmission, and EPSILON live-verifies it. Until then you can build the payload locally, preview it, download it, and queue a transmission <i>request</i> for approval — queueing sends nothing.</p>
+<table><tr><th>Service</th><th>Role in this compartment</th><th>Endpoint</th><th>State</th><th>Transmission</th></tr>
+<tbody id="apis"></tbody></table>
+<h3>Local payload envelope (preview only)</h3>
+<button id="payloadBuild">Build payload from registry + last node</button><button class="alt" id="payloadDownload" disabled>Download payload JSON</button><button class="alt" id="payloadQueue">Queue transmission request (sends nothing)</button>
+<textarea id="payloadOut" rows="10" readonly placeholder="Payload preview appears here. It is generated in this tab and transmitted nowhere."></textarea>
+</section>
+
 <section class="card"><h2>Compartment Injunction — Rules &amp; Approval Queue</h2>
 <div class="grid">
 <div><h3>Injunction rules</h3><ul class="mut">
@@ -118,7 +148,7 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 <li>STOP revokes supervised autonomy immediately.</li></ul></div>
 <div><h3>Request an action</h3>
 <label>Action label<input id="actLabel" placeholder="e.g. publish compartment snapshot"></label>
-<label>Compartment<select id="actComp"><option>Digital</option><option>Physical</option><option>Third-World</option><option>Bot Head</option><option>Avatar CW/CCW</option></select></label>
+<label>Compartment<select id="actComp"><option>Digital</option><option>Physical</option><option>Third-World</option><option>Bot Head</option><option>Avatar CW/CCW</option><option>Agent Registry</option><option>Geo Node</option><option>API Gate</option></select></label>
 <button id="actQueue">Queue for approval</button>
 <p class="mut">Queued actions do <b>not</b> execute. Approving here only records the decision in the audit log.</p></div>
 </div>
@@ -128,7 +158,7 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 </section>
 
 </main>
-<footer><p class="mut">D3M13N 𖤐 CAPSULECRAFT · Erik Ivan Rivera · Parallel Reality Compartment Injunction v1.1.9 · Original CSS/SVG/canvas recreation — supplied reference images not published · SIMULATED · EPSILON zero-spoof · external UNVERIFIED · external_actions_enabled=false · human_approval_required=true</p></footer>
+<footer><p class="mut">D3M13N 𖤐 CAPSULECRAFT · Erik Ivan Rivera · Parallel Reality Compartment Injunction v1.2.0 · Original CSS/SVG/canvas recreation — supplied reference images not published · SIMULATED · EPSILON zero-spoof · external UNVERIFIED · external_actions_enabled=false · human_approval_required=true</p></footer>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -174,12 +204,90 @@ logEvent("CSLI_MANUAL","label registered (in-tab only)")};
 /* tenants */
 const TENANTS=[["bot-head","Third-World",62],["avatar-cw-ccw","Third-World",48],["digital-console","Digital",35],["physical-houston","Physical",18],["third-world-blackcorp","Third-World",54],["epsilon-gate","Digital",12]];
 $("tenants").innerHTML=TENANTS.map(t=>"<tr><td><code>"+t[0]+"</code></td><td>"+t[1]+'</td><td><div class="bar"><i style="width:'+t[2]+'%"></i></div>'+t[2]+'% of simulated quota</td><td>namespace + injunction gate</td><td><span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span></td></tr>').join("");
+/* agent model registry — symbolic codes only, no addresses/phones/names beyond codes */
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const AGENTS=[
+{code:"GNH",role:"Module agent · origin October 2015",lines:["Compartment information retained from backing representative (as Erik stated).","Associated labels: FINRA · Brightspeed · The Wheelhouse — labels only; no affiliation, employment, or endorsement claimed or verified.","Polarity −1 (negative/minus): compartment injection enabling the civilian pillar, symbolic.","Origin link: WHEELHOUSE-ORIGIN."]},
+{code:"WHEELHOUSE-ORIGIN",role:"Decentralized origin · routing-number stations · zenith axis",lines:["Station identifiers are manual/local only, never guessed; no bank routing numbers stored.","Zenith axis +Z at 1.778 m; union of opposites — negative/minus injection enables the civilian pillar (symbolic).","Linked agent model: GNH. Symbolic model node as Erik defined it."]},
+{code:"AMBB-KATY-2018",role:"Feb–Apr 2018 · agent models LS / TS",lines:["Third-party telecom RF / network strategy — simulated / training / liaison only.","No peace-officer, private-investigator, bail-apprehension, or task-force authority is claimed or granted by this module."]},
+{code:"AD-COSIGNER-2018",role:"Mother / cosigner timeline · 2018, as Erik stated",lines:["Second interview with mother/cosigner in 2018; a runner accompanied both to Ben Taub; X-ray performed; evoked-potentials / dose requested for the radiologist.","Communications-forensics retention was requested; communications were not supplied — unverified.","Feb 2018, before bonding out: taken in transit to Ben Taub under X-ray potentials; vertigo effects reported by Erik on return to Harris County Sheriff's Office. This is Erik's report — no medical causation or diagnosis is asserted.","Circuit origin C01: integrated light into circuit origin (symbolic). No address or phone number stored."]},
+{code:"ZOOM-SKIN-MESH",role:"Consent-based digital-makeup / skin-mesh production",lines:["Production work only with documented consent; no impersonation of a real person without that person's consent."]},
+{code:"JCP",role:"Agent model · code only",lines:["Symbolic code entry; no personal details stored."]},
+{code:"MDN",role:"Agent model · field-engineer communications label",lines:["Symbolic code entry; no personal details stored."]},
+{code:"LAROSE-3007",role:"Module agent · incomplete — flagged",lines:["Entry flagged incomplete; nothing guessed or completed on this page."]}];
+function renderAgents(filter){const f=(filter||"").trim().toUpperCase();
+const list=AGENTS.filter(a=>!f||a.code.includes(f)||a.role.toUpperCase().includes(f));
+$("agents").innerHTML=list.length?list.map(a=>'<div class="card" data-agent="'+a.code+'" style="cursor:pointer" title="Load code into converter"><h3>'+esc(a.code)+"</h3><p><b>"+esc(a.role)+'</b></p>'+a.lines.map(l=>'<p class="mut">'+esc(l)+"</p>").join("")+'<span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span></div>').join(""):'<p class="mut">No code matches that filter.</p>';
+document.querySelectorAll("[data-agent]").forEach(el=>el.onclick=()=>{const c=el.dataset.agent;$("geoCode").value=c;$("agentOut").innerHTML="Code <b>"+esc(c)+"</b> loaded into the node converter. Registry state: "+'<span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span> · codes only · nothing transmitted';logEvent("REGISTRY","code "+c+" selected for converter (in-tab only)");document.getElementById("geoConvert").scrollIntoView({behavior:"smooth",block:"center"})});}
+renderAgents("");
+$("agentFilter").oninput=()=>renderAgents($("agentFilter").value);
+/* geographical module node converter — local manual lat/lon only */
+const EARTH_R=6371008.8,ZENITH_Z=1.778;let lastNode=null;
+$("geoCode").innerHTML=AGENTS.map(a=>'<option value="'+a.code+'">'+a.code+"</option>").join("")+'<option value="DEMO-01">DEMO-01 (synthetic)</option>';
+const rad=d=>d*Math.PI/180;
+function haversineM(la1,lo1,la2,lo2){const dp=rad(la2-la1),dl=rad(lo2-lo1);const a=Math.sin(dp/2)**2+Math.cos(rad(la1))*Math.cos(rad(la2))*Math.sin(dl/2)**2;return 2*EARTH_R*Math.asin(Math.sqrt(a))}
+function bearingDeg(la1,lo1,la2,lo2){const dl=rad(lo2-lo1);const y=Math.sin(dl)*Math.cos(rad(la2));const x=Math.cos(rad(la1))*Math.sin(rad(la2))-Math.sin(rad(la1))*Math.cos(rad(la2))*Math.cos(dl);return (Math.atan2(y,x)*180/Math.PI+360)%360}
+const COMPASS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+async function capsuleAddresses(lat,lon,code){const seed=code+"|"+lat.toFixed(4)+"|"+lon.toFixed(4);let hex;
+if(window.crypto&&crypto.subtle){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(seed));hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase()}
+else{let h1=0x811c9dc5,h2=0x01000193;for(let i=0;i<seed.length;i++){h1=Math.imul(h1^seed.charCodeAt(i),0x01000193)>>>0;h2=Math.imul(h2+seed.charCodeAt(i),0x85ebca6b)>>>0}hex=(h1.toString(16).padStart(8,"0")+h2.toString(16).padStart(8,"0")).toUpperCase()}
+const hexAddr=[0,4,8,12].map(i=>hex.slice(i,i+4)).join("-");
+let n=BigInt("0x"+hex.slice(0,12));const digits=[];for(let i=0;i<12;i++){digits.push(String(n%9n));n/=9n}
+const nonaryStr=digits.reverse().join("");const nonary=[0,4,8].map(i=>nonaryStr.slice(i,i+4)).join("-");
+return{hex:hexAddr,nonary_base9:nonary}}
+async function convertNode(){const code=$("geoCode").value,lat=parseFloat($("geoLat").value),lon=parseFloat($("geoLon").value);
+const rLat=parseFloat($("geoRefLat").value),rLon=parseFloat($("geoRefLon").value),prec=+$("geoPrec").value;
+const bad=(v,lo,hi)=>isNaN(v)||v<lo||v>hi;
+if(bad(lat,-90,90)||bad(lon,-180,180)||bad(rLat,-90,90)||bad(rLon,-180,180)){$("geoOut").innerHTML='<p class="bad">Enter valid manual coordinates first (lat −90…90, lon −180…180). Nothing is guessed or looked up.</p>';return}
+const east=rad(lon-rLon)*EARTH_R*Math.cos(rad(rLat)),north=rad(lat-rLat)*EARTH_R;
+const dist=haversineM(rLat,rLon,lat,lon),brg=bearingDeg(rLat,rLon,lat,lon);
+const anti={lat:+(-lat).toFixed(6),lon:+(((lon+180+540)%360)-180).toFixed(6)};
+const addr=await capsuleAddresses(lat,lon,code);
+lastNode={module_code:code,source:"MANUAL_LOCAL",display_coarse:{lat:+lat.toFixed(prec),lon:+lon.toFixed(prec),precision_decimals:prec},
+reference_origin:{lat:rLat,lon:rLon},enu_from_reference:{east_m:+east.toFixed(2),north_m:+north.toFixed(2),up_zenith_z_m:ZENITH_Z},
+distance_from_reference_m:+dist.toFixed(2),bearing_from_reference_deg:+brg.toFixed(2),bearing_compass:COMPASS[Math.round(brg/22.5)%16],
+anti_pole:anti,capsule_address:addr,zenith_axis:"+Z",state:"SIMULATED",external:"UNVERIFIED",external_actions_enabled:false};
+const r=lastNode;
+$("geoOut").innerHTML="<table>"+
+"<tr><th>Module code</th><td><code>"+esc(r.module_code)+"</code> · MANUAL_LOCAL</td></tr>"+
+"<tr><th>Coarse display</th><td>"+r.display_coarse.lat+", "+r.display_coarse.lon+" ("+prec+" decimals)</td></tr>"+
+"<tr><th>ENU from reference</th><td>East "+r.enu_from_reference.east_m+" m · North "+r.enu_from_reference.north_m+" m · Up (zenith +Z) "+ZENITH_Z+" m</td></tr>"+
+"<tr><th>Distance / bearing</th><td>"+r.distance_from_reference_m+" m · "+r.bearing_from_reference_deg+"° "+r.bearing_compass+"</td></tr>"+
+"<tr><th>Anti-pole</th><td>"+anti.lat+", "+anti.lon+"</td></tr>"+
+"<tr><th>Hex capsule address</th><td><code>"+addr.hex+"</code></td></tr>"+
+"<tr><th>Nonary (base-9) address</th><td><code>"+addr.nonary_base9+"</code></td></tr></table>"+
+'<p>State: <span class="pill sim">SIMULATED</span> <span class="pill unv">UNVERIFIED</span> · computed in this tab · transmitted nowhere</p>';
+$("geoDownload").disabled=false;logEvent("GEO_CONVERT",code+" node converted locally (coarse "+prec+"dp; coordinates not logged)")}
+$("geoConvert").onclick=convertNode;
+$("geoDemo").onclick=()=>{$("geoCode").value="DEMO-01";$("geoLat").value="29.76";$("geoLon").value="-95.37";convertNode()};
+$("geoDownload").onclick=()=>{if(!lastNode)return;const blob=new Blob([JSON.stringify(lastNode,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="geo-node-"+lastNode.module_code+".json";a.click();logEvent("EXPORT","node JSON downloaded (local)")};
+/* API services transmission gate — UNVERIFIED, no transmission */
+const APIS=[
+["GitHub Pages","Hosts this compartment page (static, read-only for visitors)"],
+["GitHub API","Repository / release publishing for the compartment source"],
+["IONOS shared-host","HoustonSatanicCouncil.com site-server agents (Erik's hosting; deploy is Erik's step)"],
+["HiveMQ MQTT","Compartment event topics to site-server agents"],
+["IPFS / Kubo","Content-addressed evidence/compartment snapshots"],
+["SOAP gateway","Legacy service envelope to compartment systems"],
+["Nominatim geocoding","Optional address→coordinate conversion (off; converter here is manual/local)"],
+["FCCID.io","RF device lookup objective (needs Erik's own API key via secure entry)"]];
+$("apis").innerHTML=APIS.map(s=>"<tr><td><b>"+esc(s[0])+"</b></td><td>"+esc(s[1])+'</td><td class="mut">blank — Erik supplies via secure entry</td><td><span class="pill unv">UNVERIFIED</span></td><td><span class="pill bad">DISABLED</span> external_actions_enabled=false</td></tr>').join("");
+let lastPayload=null;
+$("payloadBuild").onclick=()=>{lastPayload={version:"1.2.0",kind:"parallel_reality_compartment_payload",state:"SIMULATED",external:"UNVERIFIED",
+external_actions_enabled:false,human_approval_required:true,transmission:"DISABLED — preview only, sent nowhere",
+agent_registry_codes:AGENTS.map(a=>a.code),node:lastNode,
+api_services:APIS.map(s=>({service:s[0],state:"UNVERIFIED",transmission:"DISABLED"})),
+built_at_browser_time:new Date().toISOString()};
+$("payloadOut").value=JSON.stringify(lastPayload,null,2);$("payloadDownload").disabled=false;
+logEvent("PAYLOAD","local payload envelope built (preview only; no transmission)")};
+$("payloadDownload").onclick=()=>{if(!lastPayload)return;const blob=new Blob([JSON.stringify(lastPayload,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="compartment-payload.json";a.click();logEvent("EXPORT","payload JSON downloaded (local)")};
+$("payloadQueue").onclick=()=>{queue.push({label:"API transmission request — compartment payload to site-server agents (UNVERIFIED services; approval records decision only, sends nothing)",comp:"Digital",state:"PENDING"});logEvent("QUEUED","API transmission request queued for approval (no transmission; external_actions_enabled=false)");renderQueue();document.getElementById("queue").scrollIntoView({behavior:"smooth",block:"center"})};
 /* approval queue */
 const queue=[];
 function renderQueue(){$("queue").innerHTML=queue.length?queue.map((q,i)=>"<p>#"+(i+1)+" <b>"+q.label.replace(/</g,"&lt;")+"</b> · "+q.comp+' · <span class="pill '+(q.state==="PENDING"?"pend":q.state==="APPROVED"?"ok":"bad")+'">'+q.state+"</span> "+(q.state==="PENDING"?'<button data-a="'+i+'">Approve (log only)</button><button class="danger" data-r="'+i+'">Reject</button>':"")+"</p>").join(""):"Queue empty.";
 document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{queue[+b.dataset.a].state="APPROVED";logEvent("APPROVED",queue[+b.dataset.a].label+" (decision logged; no external action executed)");renderQueue()});
 document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{queue[+b.dataset.r].state="REJECTED";logEvent("REJECTED",queue[+b.dataset.r].label);renderQueue()})}
 $("actQueue").onclick=()=>{const label=$("actLabel").value.trim();if(!label)return;queue.push({label,comp:$("actComp").value,state:"PENDING"});logEvent("QUEUED",label+" ["+$("actComp").value+"]");$("actLabel").value="";renderQueue()};
-$("exportLog").onclick=()=>{const blob=new Blob([JSON.stringify({version:"1.1.9",state:"SIMULATED",external:"UNVERIFIED",external_actions_enabled:false,audit},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="compartment-audit.json";a.click();logEvent("EXPORT","audit JSON downloaded")};
-logEvent("BOOT","parallel reality compartment injunction shared-host server v1.1.9 — SIMULATED, external UNVERIFIED, external_actions_enabled=false");
+$("exportLog").onclick=()=>{const blob=new Blob([JSON.stringify({version:"1.2.0",state:"SIMULATED",external:"UNVERIFIED",external_actions_enabled:false,audit},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="compartment-audit.json";a.click();logEvent("EXPORT","audit JSON downloaded")};
+logEvent("BOOT","parallel reality compartment injunction shared-host server v1.2.0 — SIMULATED, external UNVERIFIED, external_actions_enabled=false");
 </script></body></html>

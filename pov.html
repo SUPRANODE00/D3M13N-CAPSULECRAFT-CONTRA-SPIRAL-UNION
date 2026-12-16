@@ -5,6 +5,7 @@
 <meta name="description" content="GTA-style third-person humanoid POV in a simulated Houston / global server world. DS Daemon Radar × Avatar Cortex × Contra-Generative Spiral Union. SIMULATED, external_actions_enabled=false, human_approval_required=true, FreeBSD-first v1.1, OpenBSD Phase 2, EPSILON zero-spoof.">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070510;color:#ece7ff;font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
 #scene{position:fixed;inset:0}canvas{display:block}
@@ -67,13 +68,28 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 .headImg{height:54px;border-radius:10px;vertical-align:middle;margin-right:10px;box-shadow:0 0 18px rgba(34,211,238,.4)}
 @media(max-width:900px){#epsilon,#right{display:none}#epsilon.open,#right.open{display:block;top:132px}#right{right:12px}
  #minimap{width:112px;height:112px}#stats{min-width:170px}#touch{display:flex}.sub{display:none}}
+
+/* v1.1.6 Death in the Shadow script + dark theme — font: Great Vibes (Google Fonts, closest elegant brush script to Erik's reference; reference image not published) */
+:root{--shadow-bg:#030208;--shadow-violet:#8b5cf6;--shadow-cyan:#22d3ee;--shadow-ink:#f2ecff}
+body{background-color:var(--shadow-bg)}
+h1,.bootLogo,.tile b,.shadow-script{font-family:'Great Vibes','Alex Brush',cursive!important;font-weight:400!important;letter-spacing:.01em}
+h1{font-size:clamp(34px,5.2vw,58px)!important;line-height:1.12;background:linear-gradient(100deg,#fff 8%,#c4b5fd 38%,#22d3ee 68%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(139,92,246,.55))}
+.shadow-tagline{font-family:'Great Vibes',cursive;font-size:clamp(30px,4.6vw,52px);line-height:1.15;margin:.05em 0 .25em;background:linear-gradient(100deg,#fff,#a78bfa 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(34,211,238,.45))}
+.bootLogo{font-size:clamp(52px,9vw,104px)!important;background:linear-gradient(100deg,#fff,#c4b5fd 42%,#22d3ee 75%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(139,92,246,.7))}
+.tile b{font-size:34px!important;line-height:1.1;color:#f2ecff;text-shadow:0 0 14px rgba(139,92,246,.65)}
+#missionState{font-size:15px;color:#e9d5ff!important}
+#missionState .mission-title{font-family:'Great Vibes',cursive;font-size:27px;color:#fff;text-shadow:0 0 12px rgba(34,211,238,.6)}
+.panel,.card{background:linear-gradient(165deg,rgba(26,16,54,.94),rgba(5,3,15,.96))!important;border-color:rgba(139,92,246,.5)!important;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 18px 50px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.06)}
+button{font-family:'Rajdhani',system-ui,sans-serif;letter-spacing:.04em}
+.badge{background:rgba(5,3,15,.82);border-color:rgba(139,92,246,.55)}
+::selection{background:#8b5cf6;color:#fff}
 </style></head><body>
 <div id="scene" aria-label="Simulated 3D Houston world with third-person humanoid avatar"></div>
 <div id="visor"></div><div id="prompt"></div>
 
 <header class="hud" id="top">
-<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.5 launch · menu · pause map · radio</span>
-<h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World — Humanoid Avatar × DS Daemon Radar</h1>
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.6 Death in the Shadow script · dark theme</span>
+<h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World</h1><div class="shadow-tagline" style="font-size:clamp(26px,3.4vw,40px)">Death in the Shadow — Humanoid Avatar × DS Daemon Radar</div>
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="console.html">Live Online Console</a></div>
 <div>
 <button data-cam="1" class="cam alt">[1] POV VISOR</button><button data-cam="2" class="cam on">[2] FOLLOW CAM</button><button data-cam="3" class="cam alt">[3] OMNI-LENS ORB</button>
@@ -178,13 +194,13 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 <button id="bootSkip" class="alt">Skip boot ▸</button><div class="mut" id="bootHint">Boot sequence… skippable after 1.5 s (any key / tap)</div>
 </div>
 <div class="launchCard" id="loadingCard" style="display:none">
-<div class="bootSub">LOADING HOUSTON GRID</div><div class="bootLogo" style="font-size:clamp(28px,5vw,52px)">REALITY POV WORLD</div>
+<div class="bootSub">LOADING HOUSTON GRID</div><div class="bootLogo" style="font-size:clamp(44px,7vw,76px)">Reality POV World</div>
 <div class="loadBar"><i id="loadFill"></i></div><div id="loadPct">0%</div>
 <p class="legal" id="loadTip">Tip: EPSILON establishes what infrastructure can prove — simulated never displays as connected.</p>
 </div>
 <div class="launchCard" id="menuCard" style="display:none">
 <img class="menuImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><div class="bootSub">LIVE AERIAL MENU · SIMULATED CITY ORBIT</div>
-<div class="bootLogo" style="font-size:clamp(30px,6vw,62px)">REALITY POV WORLD</div>
+<div class="bootLogo">Reality POV World</div><div class="shadow-tagline">Death in the Shadow</div>
 <div class="mut">Avatar Cortex × DS Daemon Radar × Contra-Generative Spiral Union · FreeBSD-first v1.1 · OpenBSD Phase 2</div>
 <div class="tiles">
 <button class="tile" id="menuStory"><b>▶ Story</b><span>Missions M01–M04, wanted/patrol, vehicles, creator. Sky-drop into your grid cell.</span></button>
@@ -802,7 +818,7 @@ function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
  if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
   log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
  else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
-function serializeSave(){return{version:'1.1.5',state:'SIMULATED',
+function serializeSave(){return{version:'1.1.6',state:'SIMULATED',
  external_actions_enabled:false,saved_at:new Date().toISOString(),
  cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
  missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,
@@ -1425,7 +1441,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
   wEl.firstChild.textContent='★'.repeat(wanted)+'☆'.repeat(5-wanted)+' ';
   wEl.style.color=wanted?'#f5c542':'#475569';
   wEl.classList.toggle('flash',wanted>=2); /* wantedFlash */
-  document.getElementById('missionState').textContent='MISSION '+mission().id+' · '+
+  document.getElementById('missionState').innerHTML='<span class="mission-title">Mission '+mission().id+'</span> · '+
    mission().title+(mission().reward?' · reward $'+mission().reward+' SIMULATED':'');
   document.getElementById('cashState').textContent='$'+cash;
   document.getElementById('hp').style.width=health+'%';

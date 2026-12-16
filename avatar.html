@@ -16,7 +16,7 @@ button.alt{background:transparent;border:1px solid #22d3ee;color:#22d3ee}
 textarea{width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;border-radius:10px;padding:10px}
 </style></head><body>
 <div id="scene"></div>
-<header><span class="badge">SIMULATED</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span>
+<header><span class="badge">SIMULATED</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge">EPSILON zero-spoof</span>
 <h1>Avatar Cortex — Reality Alignment Server Compartment-Window</h1>
 <p class="mut">Cubicle Matrix HD Avatar × Contra-Generative Spiral Union, by Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT. Transparent illuminated head, cortex core, six memory/reasoning rings, cubicles ALPHA–DELTA, distributed orb. <a href="index.html">← Spiral dashboard</a></p>
 <button onclick="setMode(1)">[1] POV VISOR</button><button onclick="setMode(2)">[2] FOLLOW CAM</button><button onclick="setMode(3)">[3] OMNI-LENS ORB</button>
@@ -29,7 +29,11 @@ textarea{width:100%;background:#0b0720;color:#ece7ff;border:1px solid #2e2260;bo
 <div class="card"><h2>EPSILON // REALITY ALIGNMENT</h2>
 <p class="mut">ALPHA Sensory · BETA Motor · GAMMA Memory · DELTA Spatial · <b>EPSILON Reality Alignment</b> — actual server state, evidence, service verification. The Avatar visualizes, the Cortex reasons, EPSILON establishes what infrastructure can prove.</p>
 <div id="epsilon"></div>
-<p class="mut">States: CONNECTED (responded) · DEGRADED (responded with problem) · DISCONNECTED (unreachable) · UNVERIFIED (no successful verification). A simulated connection never displays as connected. Classifications: OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING.</p></div>
+<p class="mut">States: CONNECTED (responded) · DEGRADED (responded with problem) · DISCONNECTED (unreachable) · UNVERIFIED (no successful verification). A simulated connection never displays as connected. Classifications: OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING / UNVERIFIED. All external services initialize UNVERIFIED; VERIFIED only after its actual verification procedure succeeds.</p>
+<h3>Configuration baseline v1.1.0</h3><pre id="config" style="overflow:auto;background:#0b0720;padding:12px;border-radius:10px"></pre>
+<h3>Acceptance checklist</h3><div id="acceptance"></div>
+<h3>Human approval queue</h3><div id="queue"></div>
+<p class="mut">Provenance: baseline adopted 2026-12-16, superseding simultaneous FreeBSD+OpenBSD. Source: <a href="docs/reality-alignment-v1.1-baseline.md">docs/reality-alignment-v1.1-baseline.md</a> · <a href="docs/bsd-deployment.md">docs/bsd-deployment.md</a>. FreeBSD Jails / ZFS Evidence Vault / rc.d are architectural targets, not deployed. Private memory publication prohibited; telemetry consent required.</p></div>
 <div class="card"><h2>Integration adapters — honest state</h2><div id="adapters"></div>
 <p class="mut">Real-time APIs, MQTT (HiveMQ Cloud), SOAP, and IPFS Kubo must be tested against actual services before being described as operational. A visual simulation is not evidence of a live connection. Private memory publication is prohibited; telemetry requires consent; unauthorized device control is prohibited.</p></div>
 </section>
@@ -38,8 +42,15 @@ const ROLES=[["Generator","SOLAR-02"],["Contrarian","ORACLE-05"],["Investigator"
 document.getElementById('roles').innerHTML=ROLES.map(r=>`<div class="card"><b>${r[0]}</b><div class="mut">${r[1]} · SIMULATED</div></div>`).join('');
 const EPS=[["rest-api","UNVERIFIED"],["soap-gateway","UNVERIFIED"],["ipfs-kubo","UNVERIFIED"],["mqtt-hivemq","UNVERIFIED"],["sdk-javascript","UNVERIFIED"],["sdk-python","UNVERIFIED"],["android-client","UNVERIFIED"],["database-sqlite","UNVERIFIED"],["evidence-vault","UNVERIFIED"],["human approval queue","PENDING"]];
 document.getElementById('epsilon').innerHTML=EPS.map(e=>`<div>${e[0]} — <code>${e[1]}</code></div>`).join('')+'<p class="mut">Live states come from GET /api/v1/reality/status on the local/hosted server; this static page verifies nothing by itself.</p>';
-const AD=[["REST API (local)","CONFIGURED — local server in repo"],["SOAP gateway","UNAVAILABLE"],["HiveMQ Cloud MQTT","UNAVAILABLE — broker supplied by Erik via secure entry"],["IPFS Kubo","UNAVAILABLE — approved public CIDs only"],["Android APK (TWA)","Build path documented"],["BSD deployment","FreeBSD/OpenBSD docs; license MIT unless Erik chooses BSD"]];
+const AD=[["REST API (local)","CONFIGURED — local server in repo"],["SOAP gateway","UNAVAILABLE"],["HiveMQ Cloud MQTT","UNAVAILABLE — broker supplied by Erik via secure entry"],["IPFS Kubo","UNAVAILABLE — approved public CIDs only"],["Android APK (TWA)","Build path documented"],["BSD deployment","FreeBSD-first v1.1 (Jails/ZFS/rc.d targets, not deployed); OpenBSD Phase 2 hardening"]];
 document.getElementById('adapters').innerHTML=AD.map(a=>`<div>${a[0]} — <code>${a[1]}</code></div>`).join('');
+
+const CFG={PROJECT_NAME:"D3M13N_CAPSULECRAFT",PROJECT_VERSION:"1.1.0",BSD_DEPLOYMENT_TARGET:"FREEBSD_COMPATIBLE",OPENBSD_SUPPORT:"PHASE_2",AVATAR_CORTEX_ENABLED:true,REALITY_ALIGNMENT_ENABLED:true,REALITY_ALIGNMENT_COMPARTMENT:"EPSILON",REST_API_ENABLED:true,SOAP_GATEWAY_ENABLED:true,IPFS_KUBO_ENABLED:true,HIVEMQ_MQTT_ENABLED:true,EVIDENCE_VAULT_BACKEND:"ZFS",ADAPTER_ISOLATION:"FREEBSD_JAILS",HUMAN_APPROVAL_REQUIRED:true,EXTERNAL_ACTIONS_ENABLED:false,PRIVATE_MEMORY_PUBLICATION:false,TELEMETRY_CONSENT_REQUIRED:true};
+document.getElementById('config').textContent=Object.entries(CFG).map(([k,v])=>k+"="+v).join("\n");
+const ACC=[["EPSILON displays service states without fabricated connections",true],["REST endpoints return validated JSON (local server)",true],["MQTT provenance + timestamps",false],["SOAP independently testable",false],["Kubo connectivity + CID integrity verified",false],["Evidence SHA-256 hashes",true],["FreeBSD Jail isolation documented and tested",false],["Avatar distinguishes simulated from verified",true],["Human approval required for external actions",true],["Automated tests pass (18+)",true]];
+const done=ACC.filter(a=>a[1]).length;
+document.getElementById('acceptance').innerHTML=`<p><b>${done}/${ACC.length}</b> met · ${Math.round(done/ACC.length*100)}%</p><div style="height:10px;background:#241a4d;border-radius:99px"><div style="height:10px;width:${done/ACC.length*100}%;background:#f5c542;border-radius:99px"></div></div>`+ACC.map(a=>`<div>${a[1]?"☑":"☐"} ${a[0]} <code>${a[1]?"MET":"PENDING"}</code></div>`).join('');
+document.getElementById('queue').innerHTML='<div>External actions — <code>PENDING human approval</code> · queue empty in static page; approvals recorded via POST /api/v1/reality/approval on local server. Nothing executes from this page.</div>';
 // Three.js Avatar Cortex
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);
 const ren=new THREE.WebGLRenderer({alpha:true,antialias:true});ren.setSize(innerWidth,innerHeight);

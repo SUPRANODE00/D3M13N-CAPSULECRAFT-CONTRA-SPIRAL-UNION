@@ -92,12 +92,42 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 #wanted{font-size:26px!important;text-shadow:0 0 16px rgba(245,197,66,.55)}
 #missionState .mission-title{font-size:30px;text-transform:uppercase;letter-spacing:.05em}
 .shadow-tagline{font-family:'Great Vibes',cursive!important}
+
+/* v1.1.7 blacklight death-metal poster wall — original fictional bands, CSS/SVG only.
+   Erik's supplied album art was a style reference only and is NOT published/copied.
+   Dark teal/green horror + UV violet/cyan/magenta; no gore/nudity detail. */
+.posterWall{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.16;transition:opacity .9s ease;
+ background:radial-gradient(ellipse at 50% -10%,rgba(124,58,237,.42),transparent 55%),radial-gradient(ellipse at 8% 90%,rgba(0,255,170,.16),transparent 42%),radial-gradient(ellipse at 94% 82%,rgba(236,72,153,.18),transparent 42%),repeating-linear-gradient(0deg,rgba(45,212,191,.055) 0 2px,transparent 2px 54px),repeating-linear-gradient(90deg,rgba(139,92,246,.06) 0 2px,transparent 2px 92px),linear-gradient(180deg,#05030f,#020108 70%,#000)}
+#launch.menuMode .posterWall{opacity:1}
+#launch.menuMode .kb{opacity:.28}
+.uvTube{position:absolute;top:14px;left:7%;right:7%;height:7px;border-radius:99px;background:linear-gradient(90deg,transparent,#a78bfa 12%,#e9d5ff 50%,#22d3ee 88%,transparent);box-shadow:0 0 18px #8b5cf6,0 0 46px rgba(139,92,246,.85),0 22px 70px rgba(34,211,238,.35);animation:uvFlicker 7s linear infinite}
+@keyframes uvFlicker{0%,91%,94%,100%{opacity:1}92%{opacity:.68}93%{opacity:.92}96%{opacity:.82}97%{opacity:1}}
+.poster{position:absolute;width:clamp(118px,16.5vw,228px);aspect-ratio:2/3;padding:14px 12px 12px;text-align:center;color:#d9fff4;
+ background:linear-gradient(165deg,rgba(4,47,46,.96),rgba(2,10,18,.97) 58%,rgba(24,4,38,.97));border:1px solid rgba(45,212,191,.65);
+ clip-path:polygon(2% 1%,96% 0,100% 7%,98% 93%,91% 100%,4% 99%,0 94%,1% 12%);box-shadow:0 0 24px rgba(45,212,191,.42),0 0 58px rgba(139,92,246,.34),inset 0 0 34px rgba(0,0,0,.82)}
+.poster:before{content:"";position:absolute;inset:7px;border:1px solid currentColor;opacity:.38;clip-path:inherit}
+.poster svg{width:72%;height:auto;margin:2px auto 0;display:block;filter:drop-shadow(0 0 9px currentColor)}
+.poster b{display:block;font-family:'Pirata One',serif;font-weight:400;font-size:clamp(24px,3.1vw,42px);line-height:.92;letter-spacing:.03em;color:#ecfeff;text-shadow:0 0 7px currentColor,0 0 20px currentColor,2px 2px 0 rgba(236,72,153,.55)}
+.poster span{display:block;margin-top:7px;font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:.24em;font-size:clamp(9px,1.05vw,13px);color:#a7f3d0;text-shadow:0 0 12px rgba(52,211,153,.9)}
+.poster i{display:block;margin-top:5px;font-style:normal;font-family:'Great Vibes',cursive;font-size:clamp(17px,2vw,26px);color:#f0abfc;text-shadow:0 0 14px rgba(236,72,153,.95)}
+.poster.p1{left:2.2%;top:7%;transform:rotate(-6deg);color:#2dd4bf}
+.poster.p2{left:4.5%;bottom:-4%;transform:rotate(4deg);color:#a78bfa;background:linear-gradient(165deg,rgba(46,16,101,.96),rgba(3,7,18,.97) 60%,rgba(2,44,34,.96))}
+.poster.p3{right:2.2%;top:6%;transform:rotate(5deg);color:#22d3ee}
+.poster.p4{right:4.8%;bottom:-5%;transform:rotate(-4deg);color:#f472b6;background:linear-gradient(165deg,rgba(80,7,36,.94),rgba(5,3,18,.97) 58%,rgba(4,47,46,.95))}
+.poster.p5{left:19%;top:-7%;transform:rotate(3deg) scale(.82);color:#34d399;opacity:.72}
+.poster.p6{right:19%;top:-8%;transform:rotate(-3deg) scale(.82);color:#c084fc;opacity:.72}
+.posterShade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(2,1,8,.78) 0,rgba(2,1,8,.58) 38%,transparent 68%),linear-gradient(180deg,rgba(124,58,237,.14),transparent 28%,rgba(0,0,0,.55))}
+#menuCard{background:radial-gradient(ellipse at 50% 42%,rgba(10,6,28,.66),rgba(3,2,10,.42) 68%,transparent);border:1px solid rgba(139,92,246,.28);border-radius:24px;box-shadow:0 0 70px rgba(124,58,237,.28),inset 0 0 50px rgba(0,0,0,.45);backdrop-filter:blur(2px)}
+#menuCard .tile{background:rgba(5,8,24,.92);box-shadow:0 0 22px rgba(34,211,238,.16)}
+@media(max-width:900px){.poster{width:clamp(92px,29vw,150px);opacity:.78}.poster.p5,.poster.p6{display:none}.poster.p1{left:-4%}.poster.p3{right:-4%}.poster.p2{left:-5%}.poster.p4{right:-5%}#menuCard{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){.uvTube{animation:none}.kb{animation:none}}
+
 </style></head><body>
 <div id="scene" aria-label="Simulated 3D Houston world with third-person humanoid avatar"></div>
 <div id="visor"></div><div id="prompt"></div>
 
 <header class="hud" id="top">
-<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.6 Death in the Shadow script · dark theme</span>
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.1.7 blacklight poster menu · Death in the Shadow script</span>
 <h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World</h1><div class="shadow-tagline" style="font-size:clamp(26px,3.4vw,40px)">Death in the Shadow — Humanoid Avatar × DS Daemon Radar</div>
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="console.html">Live Online Console</a></div>
 <div>
@@ -196,6 +226,15 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 
 <div id="launch" role="dialog" aria-label="Launch and main menu">
 <div class="kb"></div>
+<div class="posterWall" aria-hidden="true"><div class="uvTube"></div>
+<article class="poster p1"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M34 58C14 62 10 82 22 96c8 9 20 2 16-7"/><path d="M86 58c20 4 24 24 12 38-8 9-20 2-16-7"/><path d="M44 72c-8 12-4 24 5 29"/><path d="M76 72c8 12 4 24-5 29"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>ABYSSAL<br>CHOIR</b><span>TIDE OF TEETH</span><i>blacklight tour</i></article>
+<article class="poster p2"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M16 22h24l8 10M104 22H80l-8 10M18 90h28l8-10M102 90H74l-8-10"/><circle cx="16" cy="22" r="3"/><circle cx="104" cy="22" r="3"/><circle cx="18" cy="90" r="3"/><circle cx="102" cy="90" r="3"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>GRAVE<br>CIRCUIT</b><span>NEON NECROPOLIS</span><i>live in the grid</i></article>
+<article class="poster p3"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M88 12a34 34 0 1 0 18 52A40 40 0 0 1 88 12z"/><path d="M20 92c18-14 30 4 44-6 12 9 24-5 36 3"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>VOID<br>HARVEST</b><span>BLACKLIGHT REQUIEM</span><i>death in the shadow</i></article>
+<article class="poster p4"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M22 30l18 12M98 30L80 42M60 2v18M30 12l13 16M90 12L77 28"/><path d="M24 88c14-12 24 6 36-4 12 10 22-8 36 4"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>CARRION<br>SAINTS</b><span>UV FUNERAL RITES</span><i>one night only</i></article>
+<article class="poster p5"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M8 78c14-16 24 8 38-6s24 8 38-4 20 2 28-6"/><path d="M14 94c16-12 26 6 40-4s26 6 40-4"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>THRONE<br>OF TIDES</b><span>ABYSSAL SERMON</span><i>houston underground</i></article>
+<article class="poster p6"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><circle cx="60" cy="48" r="43" stroke-dasharray="5 7"/><path d="M18 94l18-18M102 94L84 76"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>SEPULCHRE<br>SIGNAL</b><span>STATIC FROM BELOW</span><i>epsilon transmission</i></article>
+<div class="posterShade"></div></div>
+
 <div class="launchCard" id="bootCard">
 <div class="bootSub">ERIK IVAN RIVERA · DBA D3M13N 𖤐 CAPSULECRAFT</div><img class="bootImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo">
 <div class="bootSub">CAPSULECRAFT · EPSILON ZERO-SPOOF</div>
@@ -208,7 +247,7 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 <p class="legal" id="loadTip">Tip: EPSILON establishes what infrastructure can prove — simulated never displays as connected.</p>
 </div>
 <div class="launchCard" id="menuCard" style="display:none">
-<img class="menuImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><div class="bootSub">LIVE AERIAL MENU · SIMULATED CITY ORBIT</div>
+<img class="menuImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><div class="bootSub">BLACKLIGHT MENU · SIMULATED CITY ORBIT</div>
 <div class="bootLogo">Reality POV World</div><div class="shadow-tagline">Death in the Shadow</div>
 <div class="mut">Avatar Cortex × DS Daemon Radar × Contra-Generative Spiral Union · FreeBSD-first v1.1 · OpenBSD Phase 2</div>
 <div class="tiles">
@@ -827,7 +866,7 @@ function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
  if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
   log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
  else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
-function serializeSave(){return{version:'1.1.6',state:'SIMULATED',
+function serializeSave(){return{version:'1.1.7',state:'SIMULATED',
  external_actions_enabled:false,saved_at:new Date().toISOString(),
  cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
  missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,
@@ -1084,7 +1123,8 @@ const LOAD_TIPS=[
  'Tip: FreeBSD-first v1.1 — Jails/ZFS are architectural targets, not deployed.'];
 function setLaunch(state){launchState=state;window.__launchState=state;}
 function showCard(id){for(const c of['bootCard','loadingCard','menuCard'])
- document.getElementById(c).style.display=c===id?'block':'none';}
+ document.getElementById(c).style.display=c===id?'block':'none';
+ launchEl.classList.toggle('menuMode',id==='menuCard');}
 function finishBoot(){if(bootDone)return;bootDone=true;setLaunch('MENU');
  showCard('menuCard');log('Main menu · aerial orbit · Story / Online (SIMULATED · UNVERIFIED) / Settings');}
 setTimeout(()=>{if(launchState==='BOOT')finishBoot();},4200);

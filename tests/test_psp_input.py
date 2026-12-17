@@ -71,6 +71,15 @@ class TestPspInput(unittest.TestCase):
         for tok in ("vfpu_sincosf","vfpu_length2f"): self.assertIn(tok,v)
         for tok in ("PSP3DVfpuFull","swizzle_texture","sceKernelDcacheWritebackAll","draw_2d_stick_hud","sceRtcGetCurrentTick","pspvfpu_initcontext","FRAME_SIZE"):
             self.assertIn(tok,m)
+    def test_android_touch_sticks(self):
+        h=(ROOT/"android/touch_sticks.h").read_text(); c=(ROOT/"android/touch_sticks.c").read_text()
+        r=(ROOT/"android/README.md").read_text(); b=(ROOT/"psp.html").read_text()
+        for tok in ("DualTouchController","VirtualStick","floatingOrigin","rawX","pointerId"):
+            self.assertIn(tok,h)
+        for tok in ("AMOTION_EVENT_ACTION_CANCEL","AINPUT_SOURCE_JOYSTICK","AMOTION_EVENT_AXIS_RZ","0.16f","0.20f"):
+            self.assertIn(tok,c)
+        for tok in ("UNVERIFIED","libtouch_sticks.so","0.18","0.16"): self.assertIn(tok,r)
+        for tok in ("touchSticks","floating-origin movement stick","drawTouchSticks"): self.assertIn(tok,b)
     def test_browser_mirror_constants(self):
         h = (ROOT/"psp.html").read_text()
         for tok in ("SIMULATED","external_actions_enabled=false","0.18","2.2","PITCH_MIN=0.08","PITCH_MAX=1.25","camX*0.045","camY*0.035"):

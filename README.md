@@ -58,6 +58,7 @@ camera). One-line Docker build:
 open `EBOOT.PBP` in PPSSPP or copy to `/PSP/GAME/NUBDEMO/`.
 Browser mirror with the same math — avatar on a floating island in the ethereal matrix inside a root complex, hologram gateways at Zenith-axis portals, no vehicles (SIMULATED, `external_actions_enabled=false`):
 https://supranode00.github.io/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/psp.html
+Android conversion (dual touch sticks, PSP attributes → Android, UNVERIFIED on device): [`android/`](android/README.md)
 
 ## The six agents
 

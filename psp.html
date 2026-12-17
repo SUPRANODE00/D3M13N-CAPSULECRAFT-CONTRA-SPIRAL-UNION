@@ -47,7 +47,7 @@ A connected browser gamepad, if you use one, is your own device only and nothing
 <canvas id="scene" width="960" height="540" aria-label="Floating island in ethereal matrix with avatar and Zenith hologram gateways, chase camera"></canvas>
 <div id="hud" aria-live="polite">starting…</div>
 <p class="mut">Scene (Erik direction): your <b>avatar</b> on a flat test plane as a <b>floating island in the ethereal matrix inside a root complex</b> — island disc with underside taper, starfield/matrix backdrop, root-complex rings beneath, and <b>hologram gateways at organized Zenith-axis portals</b> around the edge. No cars, no vehicles. Walk near a portal to highlight it in the HUD (simulated only — no teleport, no external action).</p>
-<p class="mut">Move: drag the nub, WASD, or gamepad left stick · Camera: face buttons / IJKL / arrow keys · L/R or Q/E also yaw · pitch clamp 0.08–1.25 rad</p>
+<p class="mut"><b>Phone:</b> touch the scene — left half = floating-origin movement stick, right half = camera stick, simultaneous multi-touch. Or move: drag the nub, WASD, or gamepad left stick · Camera: face buttons / IJKL / arrow keys · L/R or Q/E also yaw · pitch clamp 0.08–1.25 rad</p>
 <button id="reset" class="alt">Reset position / camera</button>
 <button id="trailBtn" class="alt">Clear trail</button>
 <button id="audioBtn" class="alt">▶ Enable movement audio (WebAudio, your gesture)</button>
@@ -271,6 +271,47 @@ function draw(cam,t){
   box(cam,posX,1.66,posZ,0.17,0.19,0.17,playerYaw,"#e7c9a9");                     /* head ~1.85 top */
   q=off(0,0.20); box(cam,q[0],1.12,q[1],0.10,0.10,0.03,playerYaw,"#22d3ee");      /* chest core */
 }
+/* Dual virtual touch sticks (Android conversion mirror): left half move,
+   right half camera, floating origin, Pointer Events pointerId tracking.
+   Defaults in android/touch_sticks.c: deadzone 0.16 / curve 2.0; here the
+   sliders apply to both sticks. */
+const touchSticks={left:null,right:null};
+function scenePos(e){const r=cv.getBoundingClientRect();
+  return{x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height};}
+cv.addEventListener("pointerdown",e=>{
+  const p=scenePos(e), side=p.x<cv.width/2?"left":"right";
+  if(touchSticks[side])return;
+  touchSticks[side]={id:e.pointerId,ax:p.x,ay:p.y,x:p.x,y:p.y};
+  cv.setPointerCapture(e.pointerId); e.preventDefault();
+});
+cv.addEventListener("pointermove",e=>{
+  for(const side of["left","right"]){const st=touchSticks[side];
+    if(st&&st.id===e.pointerId){const p=scenePos(e);st.x=p.x;st.y=p.y;}}
+});
+const touchEnd=e=>{for(const side of["left","right"])
+  if(touchSticks[side]&&touchSticks[side].id===e.pointerId)touchSticks[side]=null;};
+cv.addEventListener("pointerup",touchEnd); cv.addEventListener("pointercancel",touchEnd);
+function touchRaw(st){
+  if(!st)return null;
+  const maxR=cv.height*0.20;
+  let dx=(st.x-st.ax)/maxR, dy=(st.y-st.ay)/maxR;
+  const m=Math.hypot(dx,dy); if(m>1){dx/=m;dy/=m;}
+  return{rawX:Math.max(0,Math.min(255,Math.round(128+dx*127))),
+         rawY:Math.max(0,Math.min(255,Math.round(128+dy*127)))};
+}
+function drawTouchSticks(){
+  const maxR=cv.height*0.20;
+  for(const side of["left","right"]){const st=touchSticks[side]; if(!st)continue;
+    ctx.strokeStyle=side==="left"?"rgba(34,211,238,.9)":"rgba(217,70,239,.9)"; ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(st.ax,st.ay,maxR,0,7);ctx.stroke();
+    ctx.beginPath();ctx.arc(st.ax,st.ay,maxR*parseFloat($("dz").value),0,7);ctx.stroke();
+    let dx=st.x-st.ax,dy=st.y-st.ay; const m=Math.hypot(dx,dy);
+    if(m>maxR){dx*=maxR/m;dy*=maxR/m;}
+    ctx.fillStyle=side==="left"?"rgba(34,211,238,.55)":"rgba(217,70,239,.55)";
+    ctx.beginPath();ctx.arc(st.ax+dx,st.ay+dy,26,0,7);ctx.fill();
+    ctx.fillStyle="#fff";ctx.font="bold 13px Rajdhani,sans-serif";ctx.textAlign="center";
+    ctx.fillText(side==="left"?"MOVE":"CAM",st.ax,st.ay-maxR-8);}
+}
 function frame(){
   const dz=parseFloat($("dz").value), curve=parseFloat($("cv").value);
   let rawX=128, rawY=128;
@@ -281,6 +322,8 @@ function frame(){
     if(gp&&(Math.abs(gp.axes[0])>0.02||Math.abs(gp.axes[1])>0.02)){kx=gp.axes[0];ky=gp.axes[1];}
     rawX=Math.round(128+kx*127); rawY=Math.round(128+ky*127);
   }
+  const tLeft=touchRaw(touchSticks.left), tRight=touchRaw(touchSticks.right);
+  if(tLeft){rawX=tLeft.rawX;rawY=tLeft.rawY;}
   rawX=Math.max(0,Math.min(255,rawX)); rawY=Math.max(0,Math.min(255,rawY));
   const {moveX,moveY}=filterNub(rawX,rawY,dz,curve);
   let camX=0,camY=0;
@@ -294,6 +337,10 @@ function frame(){
       camX=Math.max(-1,Math.min(1,camX)); camY=Math.max(-1,Math.min(1,camY));
     }
   }
+  let tRightF={moveX:0,moveY:0};
+  if(tRight){tRightF=filterNub(tRight.rawX,tRight.rawY,dz,curve);
+    camX=Math.max(-1,Math.min(1,camX+tRightF.moveX));
+    camY=Math.max(-1,Math.min(1,camY+tRightF.moveY));}
   camYaw+=camX*0.045;
   const gp2=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;
   if(faceHeld.L||keys["q"]||(gp2&&gp2.buttons[4]&&gp2.buttons[4].pressed))camYaw-=0.04;
@@ -315,12 +362,14 @@ function frame(){
              1+Math.sin(camPitch)*CAM_DIST,
              posZ-Math.cos(camYaw)*Math.cos(camPitch)*CAM_DIST];
   if(velX||velZ)walkPhase+=Math.hypot(velX,velZ)*2.4;
-  draw(cam,performance.now());
+  draw(cam,performance.now()); drawTouchSticks();
   $("hud").textContent=
     "Raw Nub : ("+String(rawX).padStart(3)+", "+String(rawY).padStart(3)+")   deadzone "+dz.toFixed(2)+"  curve "+curve.toFixed(1)+"\n"+
     "Filtered: ("+(moveX>=0?"+":"")+moveX.toFixed(3)+", "+(moveY>=0?"+":"")+moveY.toFixed(3)+")   Cam: ("+(camX>=0?"+":"")+camX+", "+(camY>=0?"+":"")+camY+")\n"+
     "Vel XZ  : ("+(velX>=0?"+":"")+velX.toFixed(3)+", "+(velZ>=0?"+":"")+velZ.toFixed(3)+")   Pos XZ: ("+(posX>=0?"+":"")+posX.toFixed(2)+", "+(posZ>=0?"+":"")+posZ.toFixed(2)+")\n"+
     "CamYaw  : "+camYaw.toFixed(2)+" rad   CamPitch: "+camPitch.toFixed(2)+" rad (clamp 0.08–1.25)   PlayerYaw: "+playerYaw.toFixed(2)+"\n"+
+    "Touch   : L "+(tLeft?("("+tLeft.rawX+","+tLeft.rawY+") f("+(moveX>=0?"+":"")+moveX.toFixed(2)+","+(moveY>=0?"+":"")+moveY.toFixed(2)+")"):"—")+
+      "  R "+(tRight?("("+tRight.rawX+","+tRight.rawY+") f("+(tRightF.moveX>=0?"+":"")+tRightF.moveX.toFixed(2)+","+(tRightF.moveY>=0?"+":"")+tRightF.moveY.toFixed(2)+")"):"—")+"\n"+
     "Gateway : "+(nearestPortal?nearestPortal.name+"  "+nearestPortal.d.toFixed(2)+" m"+(nearestPortal.d<2.2?"  ◈ NEAR (simulated, no teleport)":""):"—")+"\n"+
     "SIMULATED · external_actions_enabled=false";
   requestAnimationFrame(frame);

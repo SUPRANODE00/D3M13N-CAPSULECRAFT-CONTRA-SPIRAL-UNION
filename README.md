@@ -56,7 +56,7 @@ GTA LCS/VCS style), PSP GU scene (480×272, grid ±10, 36-vert cube, chase
 camera). One-line Docker build:
 `docker run --rm -v "$(pwd):/src" -w /src pspdev/pspdev make` in `psp/`, then
 open `EBOOT.PBP` in PPSSPP or copy to `/PSP/GAME/NUBDEMO/`.
-Browser mirror with the same math (SIMULATED, `external_actions_enabled=false`):
+Browser mirror with the same math — avatar on a floating island in the ethereal matrix inside a root complex, hologram gateways at Zenith-axis portals, no vehicles (SIMULATED, `external_actions_enabled=false`):
 https://supranode00.github.io/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/psp.html
 
 ## The six agents

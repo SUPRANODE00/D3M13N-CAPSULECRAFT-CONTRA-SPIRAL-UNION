@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PSP 3D Nub Simulator — D3M13N 𖤐 CAPSULECRAFT Contra Spiral Union</title>
-<meta name="description" content="Browser mirror of the native PSPSDK PSP analog-nub module: radial deadzone 0.18, response curve 2.2, face-button virtual right-stick camera, chase-camera 3D grid + cube. SIMULATED, external_actions_enabled=false. By Erik Ivan Rivera.">
+<meta name="description" content="Browser mirror of the native PSPSDK PSP analog-nub module: radial deadzone 0.18, response curve 2.2, face-button virtual right-stick camera, floating-island ethereal matrix, avatar, Zenith hologram gateways. SIMULATED, external_actions_enabled=false. By Erik Ivan Rivera.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pirata+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -44,8 +44,9 @@ A connected browser gamepad, if you use one, is your own device only and nothing
 </header>
 <main>
 <section class="card">
-<canvas id="scene" width="960" height="540" aria-label="3D ground grid and player cube with chase camera"></canvas>
+<canvas id="scene" width="960" height="540" aria-label="Floating island in ethereal matrix with avatar and Zenith hologram gateways, chase camera"></canvas>
 <div id="hud" aria-live="polite">starting…</div>
+<p class="mut">Scene (Erik direction): your <b>avatar</b> on a flat test plane as a <b>floating island in the ethereal matrix inside a root complex</b> — island disc with underside taper, starfield/matrix backdrop, root-complex rings beneath, and <b>hologram gateways at organized Zenith-axis portals</b> around the edge. No cars, no vehicles. Walk near a portal to highlight it in the HUD (simulated only — no teleport, no external action).</p>
 <p class="mut">Move: drag the nub, WASD, or gamepad left stick · Camera: face buttons / IJKL / arrow keys · L/R or Q/E also yaw · pitch clamp 0.08–1.25 rad</p>
 <button id="reset" class="alt">Reset position / camera</button>
 <button id="trailBtn" class="alt">Clear trail</button>
@@ -74,7 +75,7 @@ A connected browser gamepad, if you use one, is your own device only and nothing
 </div>
 <section class="card"><h2>Native build</h2>
 <p>Source in repo <code>psp/</code>: <code>psp_input.h/.c</code>, <code>main.c</code> (PSP GU scene, 480×272,
-grid ±10, 36-vert cube, chase camera dist 6), <code>Makefile</code>
+grid ±10, avatar-proxy cube, chase camera dist 6), <code>Makefile</code>
 (<code>TARGET=psp_3d_nub</code>, <code>-lpspgum -lpspgu -lpspctrl -lpspdisplay -lpspge -lm</code>).</p>
 <p>One-line Docker build: <code>docker run --rm -v "$(pwd):/src" -w /src pspdev/pspdev make</code> —
 then open <code>EBOOT.PBP</code> in PPSSPP, or copy to <code>/PSP/GAME/NUBDEMO/</code> on a CFW PSP.
@@ -154,33 +155,91 @@ function project(p,cam){
   const f=(cv.height/2)/Math.tan(Math.PI/6); /* 60deg vertical */
   return [cv.width/2+x*f/z, cv.height/2-y*f/z, z];
 }
-const CUBE_FACES=[
- {c:"#2563eb",v:[[-.5,0,.5],[.5,0,.5],[.5,1,.5],[-.5,1,.5]]},
- {c:"#16a34a",v:[[.5,0,-.5],[-.5,0,-.5],[-.5,1,-.5],[.5,1,-.5]]},
- {c:"#dc2626",v:[[-.5,0,-.5],[-.5,0,.5],[-.5,1,.5],[-.5,1,-.5]]},
- {c:"#06b6d4",v:[[.5,0,.5],[.5,0,-.5],[.5,1,-.5],[.5,1,.5]]},
- {c:"#d946ef",v:[[-.5,1,.5],[.5,1,.5],[.5,1,-.5],[-.5,1,-.5]]},
- {c:"#f59e0b",v:[[-.5,0,-.5],[.5,0,-.5],[.5,0,.5],[-.5,0,.5]]}];
-function draw(cam){
-  ctx.fillStyle="#1a0b2e"; ctx.fillRect(0,0,cv.width,cv.height);
+/* Erik scene direction: avatar on floating island in ethereal matrix inside
+   a root complex; hologram gateways at Zenith-axis portals; NO vehicles. */
+const PORTALS=["ZENITH-01","SOLAR-02","MANDALA-03","AXIS-04","ORACLE-05","ATLAS-06","EVIDENCE-07","ROOT-00"]
+  .map((name,i)=>{const a=i/8*Math.PI*2;return{name,x:Math.sin(a)*8.6,z:Math.cos(a)*8.6,a};});
+const STARS=Array.from({length:220},(_,i)=>{const a=i*2.39996,r=26+(i%37);
+  return[Math.sin(a)*r,-6+(i*7%29),Math.cos(a)*r];});
+let walkPhase=0, nearestPortal=null;
+function box(cam,cx,cy,cz,hx,hy,hz,yaw,col){
+  const s=Math.sin(yaw),c=Math.cos(yaw);
+  const L=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]];
+  const W=L.map(v=>[cx+v[0]*c+v[2]*s,cy+v[1],cz-v[0]*s+v[2]*c]);
+  const F=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]];
+  const faces=F.map(f=>{const pr=f.map(i=>project(W[i],cam));
+    return{pr,depth:pr.every(Boolean)?pr.reduce((a,q)=>a+q[2],0)/4:-1};})
+    .filter(f=>f.depth>0).sort((a,b)=>b.depth-a.depth);
+  for(const f of faces){ctx.fillStyle=col;ctx.strokeStyle="rgba(0,0,0,.45)";ctx.beginPath();
+    f.pr.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();ctx.stroke();}
+}
+function draw(cam,t){
+  ctx.fillStyle="#05030f"; ctx.fillRect(0,0,cv.width,cv.height);
+  for(const st of STARS){const q=project(st,cam);if(!q)continue;
+    ctx.fillStyle="rgba(180,220,255,"+(0.35+0.4*Math.abs(Math.sin(t/700+st[0])))+")";
+    ctx.fillRect(q[0],q[1],2,2);}
   const line=(a,b,col,w)=>{const pa=project(a,cam),pb=project(b,cam);if(!pa||!pb)return;
     ctx.strokeStyle=col;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.stroke();};
-  for(let i=-10;i<=10;i++){
-    const col=i===0?"#00ff00":"rgba(150,140,200,.45)";
-    line([i,0,-10],[i,0,10],col,i===0?2:1); line([-10,0,i],[10,0,i],col,i===0?2:1);
+  const ring=(cy,r,col,w,seg)=>{let prev=null;for(let i=0;i<=(seg||48);i++){const a=i/(seg||48)*Math.PI*2;
+    const q=project([Math.sin(a)*r,cy,Math.cos(a)*r],cam);
+    if(q&&prev){ctx.strokeStyle=col;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
+    prev=q;}};
+  /* root-complex rings beneath / around the island */
+  ring(-3.2,7.5,"rgba(139,92,246,.55)",2); ring(-4.6,9.5,"rgba(34,211,238,.4)",2);
+  ring(-6.2,12,"rgba(139,92,246,.3)",1);
+  for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+    line([Math.sin(a)*7.5,-3.2,Math.cos(a)*7.5],[Math.sin(a)*12,-6.2,Math.cos(a)*12],"rgba(139,92,246,.35)");}
+  /* island underside taper */
+  for(let i=0;i<24;i++){const a=i/24*Math.PI*2,a2=(i+1)/24*Math.PI*2;
+    const pts=[[Math.sin(a)*10,0,Math.cos(a)*10],[Math.sin(a2)*10,0,Math.cos(a2)*10],[0,-3.4,0]]
+      .map(q=>project(q,cam));
+    if(pts.every(Boolean)){ctx.fillStyle=i%2?"rgba(46,26,90,.95)":"rgba(34,18,70,.95)";
+      ctx.beginPath();pts.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));
+      ctx.closePath();ctx.fill();}}
+  /* flat test plane: grid clipped to island disc r=10, green axes */
+  for(let i=-10;i<=10;i++){const e=Math.sqrt(Math.max(0,100-i*i));
+    const col=i===0?"#00ff00":"rgba(150,140,200,.4)";
+    line([i,0,-e],[i,0,e],col,i===0?2:1); line([-e,0,i],[e,0,i],col,i===0?2:1);}
+  ring(0,10,"rgba(34,211,238,.8)",2,64);
+  /* zenith-axis beam at center + Erik height marker 1.778 m */
+  line([0,0,0],[0,9,0],"rgba(245,197,66,.75)",2);
+  line([-0.35,1.778,0],[0.35,1.778,0],"#f5c542",2);
+  const zm=project([0,1.9,0],cam);
+  if(zm){ctx.fillStyle="#f5c542";ctx.font="12px Rajdhani,sans-serif";ctx.textAlign="center";
+    ctx.fillText("ZENITH AXIS · 1.778 m",zm[0],zm[1]);}
+  /* hologram gateway portals */
+  nearestPortal=null;
+  for(const pt of PORTALS){
+    const d=Math.hypot(posX-pt.x,posZ-pt.z);
+    if(!nearestPortal||d<nearestPortal.d)nearestPortal={name:pt.name,d};
+    const near=d<2.2, shimmer=0.45+0.3*Math.sin(t/240+pt.a*3);
+    const col=near?"rgba(245,197,66,"+(shimmer+0.3)+")":"rgba(34,211,238,"+shimmer+")";
+    const tx=Math.cos(pt.a),tz=-Math.sin(pt.a); /* tangent */
+    let prev=null;
+    for(let i=0;i<=40;i++){const th=i/40*Math.PI*2;
+      const q=project([pt.x+tx*Math.cos(th)*1.05,1.25+Math.sin(th)*1.25,pt.z+tz*Math.cos(th)*1.05],cam);
+      if(q&&prev){ctx.strokeStyle=col;ctx.lineWidth=near?3:2;ctx.beginPath();
+        ctx.moveTo(prev[0],prev[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();}
+      prev=q;}
+    line([pt.x,0,pt.z],[pt.x,2.5,pt.z],col,1);
+    const lp=project([pt.x,2.85,pt.z],cam);
+    if(lp){ctx.fillStyle=near?"#f5c542":"#a5f3fc";ctx.font="bold 13px Rajdhani,sans-serif";
+      ctx.textAlign="center";ctx.fillText(pt.name,lp[0],lp[1]);}
   }
   if(trail.length>1){ctx.strokeStyle="#f5c542";ctx.lineWidth=2;ctx.beginPath();let started=false;
-    for(const t of trail){const p=project([t[0],0.02,t[1]],cam);if(!p){started=false;continue;}
-      if(!started){ctx.moveTo(p[0],p[1]);started=true;}else ctx.lineTo(p[0],p[1]);}ctx.stroke();}
-  const s=Math.sin(playerYaw),c=Math.cos(playerYaw);
-  const faces=CUBE_FACES.map(f=>{
-    const pts=f.v.map(v=>[posX+v[0]*c+v[2]*s, v[1], posZ-v[0]*s+v[2]*c]);
-    const pr=pts.map(p=>project(p,cam));
-    const depth=pr.every(Boolean)?pr.reduce((a,p)=>a+p[2],0)/4:-1;
-    return {c:f.c,pr,depth};
-  }).filter(f=>f.depth>0).sort((a,b)=>b.depth-a.depth);
-  for(const f of faces){ctx.fillStyle=f.c;ctx.strokeStyle="rgba(0,0,0,.5)";ctx.beginPath();
-    f.pr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();}
+    for(const tr of trail){const q=project([tr[0],0.02,tr[1]],cam);if(!q){started=false;continue;}
+      if(!started){ctx.moveTo(q[0],q[1]);started=true;}else ctx.lineTo(q[0],q[1]);}ctx.stroke();}
+  /* procedural humanoid avatar (player) — head/torso/arms/legs, walk swing */
+  const sw=Math.sin(walkPhase)*0.28, s=Math.sin(playerYaw), c=Math.cos(playerYaw);
+  const off=(lx,lz)=>[posX+lx*c+lz*s, posZ-lx*s+lz*c];
+  let q;
+  q=off(-0.14,sw); box(cam,q[0],0.42,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg L */
+  q=off(0.14,-sw); box(cam,q[0],0.42,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg R */
+  box(cam,posX,1.12,posZ,0.30,0.34,0.17,playerYaw,"#6d28d9");                     /* torso */
+  q=off(-0.42,-sw*0.8); box(cam,q[0],1.08,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95");/* arm L */
+  q=off(0.42,sw*0.8);  box(cam,q[0],1.08,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95"); /* arm R */
+  box(cam,posX,1.66,posZ,0.17,0.19,0.17,playerYaw,"#e7c9a9");                     /* head ~1.85 top */
+  q=off(0,0.20); box(cam,q[0],1.12,q[1],0.10,0.10,0.03,playerYaw,"#22d3ee");      /* chest core */
 }
 function frame(){
   const dz=parseFloat($("dz").value), curve=parseFloat($("cv").value);
@@ -218,12 +277,14 @@ function frame(){
   const cam=[posX-Math.sin(camYaw)*Math.cos(camPitch)*CAM_DIST,
              1+Math.sin(camPitch)*CAM_DIST,
              posZ-Math.cos(camYaw)*Math.cos(camPitch)*CAM_DIST];
-  draw(cam);
+  if(velX||velZ)walkPhase+=Math.hypot(velX,velZ)*2.4;
+  draw(cam,performance.now());
   $("hud").textContent=
     "Raw Nub : ("+String(rawX).padStart(3)+", "+String(rawY).padStart(3)+")   deadzone "+dz.toFixed(2)+"  curve "+curve.toFixed(1)+"\n"+
     "Filtered: ("+(moveX>=0?"+":"")+moveX.toFixed(3)+", "+(moveY>=0?"+":"")+moveY.toFixed(3)+")   Cam: ("+(camX>=0?"+":"")+camX+", "+(camY>=0?"+":"")+camY+")\n"+
     "Vel XZ  : ("+(velX>=0?"+":"")+velX.toFixed(3)+", "+(velZ>=0?"+":"")+velZ.toFixed(3)+")   Pos XZ: ("+(posX>=0?"+":"")+posX.toFixed(2)+", "+(posZ>=0?"+":"")+posZ.toFixed(2)+")\n"+
     "CamYaw  : "+camYaw.toFixed(2)+" rad   CamPitch: "+camPitch.toFixed(2)+" rad (clamp 0.08–1.25)   PlayerYaw: "+playerYaw.toFixed(2)+"\n"+
+    "Gateway : "+(nearestPortal?nearestPortal.name+"  "+nearestPortal.d.toFixed(2)+" m"+(nearestPortal.d<2.2?"  ◈ NEAR (simulated, no teleport)":""):"—")+"\n"+
     "SIMULATED · external_actions_enabled=false";
   requestAnimationFrame(frame);
 }

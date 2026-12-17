@@ -8,6 +8,14 @@
 #include <math.h>
 #include <string.h>
 #include "psp_input.h"
+#ifdef PSP_VFPU_MATH
+#include "psp_vfpu_math.h"
+#define PSP_SINF vfpu_sinf
+#define PSP_COSF vfpu_cosf
+#else
+#define PSP_SINF sinf
+#define PSP_COSF cosf
+#endif
 PSP_MODULE_INFO("PSP3DNubDemo", 0, 1, 0);
 PSP_MAIN_THREAD_ATTR(THREAD_ATTR_USER | THREAD_ATTR_VFPU);
 static int exit_callback(int a,int b,void*c){(void)a;(void)b;(void)c;sceKernelExitGame();return 0;}
@@ -34,7 +42,9 @@ static int buildGrid(void){
     }
     return n;
 }
-/* Colored cube, 36 verts, 0.5 half-extent, sits on ground (y 0..1) */
+/* Avatar-proxy cube (placeholder for the avatar model), 36 verts, y 0..1.
+   Browser psp.html renders the procedural humanoid avatar on a floating
+   island; native keeps this labelled proxy. No vehicles in either scene. */
 static const Vertex cubeVerts[36] = {
  {0xFF0000FF,-.5f,0,.5f},{0xFF0000FF,.5f,0,.5f},{0xFF0000FF,.5f,1,.5f},
  {0xFF0000FF,-.5f,0,.5f},{0xFF0000FF,.5f,1,.5f},{0xFF0000FF,-.5f,1,.5f},
@@ -84,9 +94,9 @@ int main(void){
         PspInput_Compute3DMove(&input, camYaw, 0.14f, &velX, &velZ);
         posX += velX; posZ += velZ;
         if (velX*velX + velZ*velZ > 0.000001f) playerYaw = atan2f(velX, velZ);
-        float camX = posX - sinf(camYaw)*cosf(camPitch)*camDist;
-        float camY = 1.0f + sinf(camPitch)*camDist;
-        float camZ = posZ - cosf(camYaw)*cosf(camPitch)*camDist;
+        float camX = posX - PSP_SINF(camYaw)*PSP_COSF(camPitch)*camDist;
+        float camY = 1.0f + PSP_SINF(camPitch)*camDist;
+        float camZ = posZ - PSP_COSF(camYaw)*PSP_COSF(camPitch)*camDist;
         sceGuStart(GU_DIRECT, list);
         sceGuClearColor(0xFF1A0B2E); sceGuClearDepth(0);
         sceGuClear(GU_COLOR_BUFFER_BIT | GU_DEPTH_BUFFER_BIT);
@@ -106,7 +116,7 @@ int main(void){
         pspDebugScreenSetXY(0,0);
         pspDebugScreenPrintf("Raw Nub:(%3u,%3u) Filtered:(%+.3f,%+.3f) Cam:(%+.0f,%+.0f)\n",
             input.rawX,input.rawY,input.moveX,input.moveY,input.camX,input.camY);
-        pspDebugScreenPrintf("Pos XZ:(%+.2f,%+.2f) Yaw:%.2f Pitch:%.2f SIMULATED\n",
+        pspDebugScreenPrintf("Pos XZ:(%+.2f,%+.2f) Yaw:%.2f Pitch:%.2f avatar-proxy SIMULATED\n",
             posX,posZ,camYaw,camPitch);
         sceDisplayWaitVblankStart(); sceGuSwapBuffers();
     }

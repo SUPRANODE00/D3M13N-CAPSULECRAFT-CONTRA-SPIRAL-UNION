@@ -51,6 +51,18 @@ class TestPspInput(unittest.TestCase):
     def test_makefile(self):
         m = (ROOT/"psp/Makefile").read_text()
         self.assertIn("TARGET = psp_3d_nub",m); self.assertIn("-lpspgum -lpspgu",m); self.assertIn("-lm",m)
+    def test_rxry_and_vfpu(self):
+        h=(ROOT/"psp/psp_input.h").read_text(); c=(ROOT/"psp/psp_input.c").read_text()
+        v=(ROOT/"psp/psp_vfpu_math.h").read_text()
+        for tok in ("rawRx","rawRy"): self.assertIn(tok,h); self.assertIn(tok,c)
+        for tok in ("vfpu_sqrtf","vfpu_sinf","vfpu_cosf","vsqrt.s","vsin.s","vcos.s","0.63661977236758134308f","UNVERIFIED"):
+            self.assertIn(tok,v)
+        self.assertIn("PSP_VFPU_MATH",c)
+    def test_island_scene_no_vehicles(self):
+        h=(ROOT/"psp.html").read_text()
+        for tok in ("floating island","ZENITH-01","EVIDENCE-07","1.778","nearestPortal","no teleport"):
+            self.assertIn(tok,h)
+        self.assertNotIn("CUBE_FACES",h)
     def test_browser_mirror_constants(self):
         h = (ROOT/"psp.html").read_text()
         for tok in ("SIMULATED","external_actions_enabled=false","0.18","2.2","PITCH_MIN=0.08","PITCH_MAX=1.25","camX*0.045","camY*0.035"):

@@ -46,3 +46,24 @@ Linux / Windows MSYS2 with PSPSDK installed: just `make` in this directory
   (`powf(x, ≤0)` is degenerate); negative axis clamp added for symmetry.
 - Everything else is Erik's spec as supplied. No live hardware claim is made
   by the browser simulator; a browser gamepad there is your own device only.
+
+## Controller facts (PSP hardware)
+- The PSP controller defaults to **digital-only**: you must call
+  `sceCtrlSetSamplingCycle(0)` + `sceCtrlSetSamplingMode(PSP_CTRL_MODE_ANALOG)`
+  (done in `PspInput_Init`) or `Lx/Ly` never update.
+- This module uses `sceCtrlPeekBufferPositive` (**non-blocking** — returns the
+  latest sample immediately, ideal for a fixed game loop).
+  `sceCtrlReadBufferPositive` instead **blocks** until a new sample arrives.
+- `Lx/Ly` are bytes 0–255, center ~128 (up = smaller Ly).
+- `Rx/Ry` right-stick bytes exist only with a **PSP Go + DualShock 3**,
+  **PS Vita** (Adrenaline), or **RJOY_TOUCH**-style mods. On stock PSP they
+  stay centered; `psp_input.c` uses them for camera only when they deviate
+  from center, face buttons remain the fallback. Targets: real hardware,
+  PPSSPP, Vita Adrenaline.
+- Optional VFPU math (`psp_vfpu_math.h`, `-DPSP_VFPU_MATH`): vsqrt/vsin/vcos
+  with quadrant scaling (rad × 2/π). **UNVERIFIED** until built with pspdev
+  Docker and run in PPSSPP — not claimed tested on hardware. Default build
+  uses libm.
+- Scene direction: browser `psp.html` renders the avatar on a floating
+  island in the ethereal matrix inside a root complex, hologram gateways at
+  Zenith-axis portals, no vehicles. Native cube is a labelled avatar-proxy.

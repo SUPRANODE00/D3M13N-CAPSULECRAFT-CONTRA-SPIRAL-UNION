@@ -1,5 +1,6 @@
 TARGET = psp_3d_nub
 OBJS = main.o psp_input.o
+# Optional VFPU math (UNVERIFIED until pspdev/PPSSPP build): make CFLAGS="-O2 -G0 -Wall -DPSP_VFPU_MATH"
 CFLAGS = -O2 -G0 -Wall
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS = $(CFLAGS)

@@ -197,6 +197,26 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 <button class="alt" id="exportLog">Export audit JSON</button>
 </section>
 
+
+<section class="card"><h2>Piping Backplanes — houstonsataniccouncil.org DNS Spherical-Compound <span class="pill sim">SIMULATED</span></h2>
+<p class="mut">Erik supplied his IONOS DNS panel for <b>houstonsataniccouncil.org</b> on 2026-12-17 — .org control now evidenced by that panel (previously UNVERIFIED). Integrated here as <b>piping backplanes</b> reserving an <b>intermittent pulsating radar spherical-compound complex-compartment</b>: each public record type/host is a node on the compound sphere, pipes are the backplane routes between apex, web, mail and authentication compartments, and radar pulses sweep intermittently in-tab only.</p>
+<p class="mut"><b>Sanitized:</b> public record types and host names only. Deployment-mutex TXT values omitted entirely; Google site-verification shown as label only, token omitted; no IP values published here. <b>No DNS changes made, no network calls to the domain, no lookup performed by this page.</b> <code>external_actions_enabled=false</code> · human approval required for any real DNS change (Erik's IONOS step).</p>
+<canvas id="dnsRadar" width="720" height="420" style="width:100%;max-width:720px;background:#05030d;border:1px solid #3b0764;border-radius:12px" aria-label="Simulated pulsating radar spherical compound of DNS backplane nodes"></canvas>
+<p class="mut" id="dnsRadarState">Radar: intermittent pulse reserved · SIMULATED · transmitted nowhere</p>
+<button id="dnsPulse">Fire one radar pulse (simulated)</button><button class="alt" id="dnsToggle">Pause intermittent pulses</button>
+<table><tr><th>Backplane node</th><th>Record types</th><th>Pipe / role</th><th>State</th></tr>
+<tr><td><code>@</code> apex</td><td>A · AAAA · MX · TXT (SPF) · TXT (site-verification label)</td><td>apex pipe → MyWebsite NOW customer domain; mail pipe → mx00/mx01.ionos.com; SPF include _spf-us.ionos.com</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>www</code></td><td>A · AAAA</td><td>web pipe → MyWebsite NOW customer domain</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>d3m13n</code></td><td>A · AAAA · MX · TXT (SPF)</td><td>subdomain pipe → Default Site; own mail pipe → mx00/mx01.ionos.com</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>_domainconnect</code></td><td>CNAME → _domainconnect.ionos.com</td><td>Domain Connect pipe</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>_dmarc</code></td><td>CNAME → dmarc.ionos.com</td><td>DMARC authentication pipe</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>s1-ionos._domainkey</code> · <code>s2-ionos._domainkey</code></td><td>CNAME → s1/s2.dkim.ionos.com</td><td>DKIM signing pipes (apex + d3m13n)</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td><code>autodiscover</code></td><td>CNAME → adsredir.ionos.info</td><td>mail autodiscover pipe (apex + d3m13n)</td><td><span class="pill sim">SIMULATED</span></td></tr>
+<tr><td>DNSSEC</td><td>panel: activating / deactivate control shown</td><td>reserved — state not asserted, no change made</td><td><span class="pill unv">UNVERIFIED</span></td></tr>
+</table>
+<p class="mut">Compound compartments: <b>WEB</b> (@/www/d3m13n A+AAAA) · <b>MAIL</b> (MX/SPF/autodiscover) · <b>AUTH</b> (DKIM/DMARC/verification label) · <b>CONNECT</b> (_domainconnect). Pipes reserve routes only — nothing resolves, sends, or connects from this page.</p>
+</section>
+
 <section class="card"><h2>Announcement — Advocates &amp; Game Developers</h2><p>Advocates and game developers: contact Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT, via <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/issues">GitHub Issues</a> (no email/phone published). DRIE v1.0 bot-head dual-rotational engine · CELL site simulator modules (own-device, consent-gated, simulated) · D3MON REVOLUTIONS POV game · statement-architecture dialects for advocacy.</p>
 <h3>Threat model — Erik's report <span class="pill">UNVERIFIED</span> <span class="pill sim">SIMULATED</span></h3>
 <p class="mut">Symbolic model only, no named allegations, no person or organization accused:</p>
@@ -385,5 +405,38 @@ const blob=new Blob([JSON.stringify({lineage:[{node_id:"DRIE-G01-ROOT",generatio
 const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="drie-telemetry.json";a.click();logEvent("EXPORT","DRIE telemetry JSON downloaded (local, simulated)")};
 $("hostShareReq").onclick=()=>{$("hostOut").innerHTML="<p>Request recorded in-tab only → <b>DENIED by default</b>. No host contacted, nothing transmitted. Erik explicit approval required for any change.</p>";logEvent("DENY","active-host sharing request denied by default (simulated, UNVERIFIED report)")};
 $("hostIsolate").onclick=()=>{$("hostOut").innerHTML="<p>Isolation (simulated): namespace sealed · quota ceiling enforced · sharing <b>DENY</b> · approval gate closed · external_actions_enabled=false</p>";logEvent("ISOLATE","erik-compartment namespace sealed (simulated)")};
+
+/* DNS piping backplanes — intermittent pulsating radar spherical-compound, SIMULATED, zero network */
+(function(){const cv=$("dnsRadar");if(!cv)return;const ctx=cv.getContext("2d");
+const NODES=[["@ apex","WEB",0], ["www","WEB",1],["d3m13n","WEB",2],["mx00/mx01","MAIL",3],["SPF","MAIL",4],["autodiscover","MAIL",5],["DKIM s1/s2","AUTH",6],["DMARC","AUTH",7],["verification","AUTH",8],["_domainconnect","CONNECT",9]];
+const COLORS={WEB:"#22d3ee",MAIL:"#a855f7",AUTH:"#f59e0b",CONNECT:"#34d399"};
+let pulses=[],running=true,lastPulse=0,rot=0;
+function fire(){pulses.push({r:0});$("dnsRadarState").textContent="Radar pulse fired (simulated) · nodes flash as ring passes · transmitted nowhere";logEvent("DNS_RADAR","intermittent pulse fired (simulated, houstonsataniccouncil.org backplanes, no network)")}
+$("dnsPulse").onclick=fire;
+$("dnsToggle").onclick=()=>{running=!running;$("dnsToggle").textContent=running?"Pause intermittent pulses":"Resume intermittent pulses";logEvent("DNS_RADAR",running?"intermittent pulses resumed (simulated)":"intermittent pulses paused")};
+function draw(ts){requestAnimationFrame(draw);const cx=cv.width/2,cy=cv.height/2,R=165;rot+=0.0025;
+if(running&&ts-lastPulse>2600){lastPulse=ts;pulses.push({r:0})}
+ctx.clearRect(0,0,cv.width,cv.height);
+// spherical compound shells
+[0.45,0.72,1].forEach((f,i)=>{ctx.strokeStyle="rgba(168,85,247,"+(0.16+i*0.1)+")";ctx.beginPath();ctx.arc(cx,cy,R*f,0,7);ctx.stroke();
+ctx.beginPath();ctx.ellipse(cx,cy,R*f,R*f*0.36,rot*0.4,0,7);ctx.stroke();
+ctx.beginPath();ctx.ellipse(cx,cy,R*f*0.36,R*f,0,0,7);ctx.stroke()});
+// zenith axis
+ctx.strokeStyle="#f59e0b88";ctx.beginPath();ctx.moveTo(cx,cy-R-24);ctx.lineTo(cx,cy+R+24);ctx.stroke();
+// node positions on sphere (golden angle)
+const pts=NODES.map((n,i)=>{const phi=Math.acos(1-2*(i+0.5)/NODES.length),th=Math.PI*(1+Math.sqrt(5))*i+rot;
+return{n,x:cx+R*Math.sin(phi)*Math.cos(th),y:cy+R*Math.cos(phi)*0.92,z:Math.sin(phi)*Math.sin(th)}});
+// piping backplanes: apex hub + compartment chain
+ctx.lineWidth=1;pts.forEach((p,i)=>{ctx.strokeStyle="rgba(34,211,238,0.28)";ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);ctx.lineTo(p.x,p.y);ctx.stroke();
+const q=pts[(i+1)%pts.length];ctx.strokeStyle="rgba(168,85,247,0.22)";ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()});
+// intermittent pulses
+pulses=pulses.filter(p=>p.r<R+30);pulses.forEach(p=>{p.r+=2.1;ctx.strokeStyle="rgba(52,211,153,"+Math.max(0,0.75-p.r/(R+30))+")";ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,p.r,0,7);ctx.stroke()});
+pts.forEach(p=>{const d=Math.hypot(p.x-cx,p.y-cy);const hit=pulses.some(pl=>Math.abs(pl.r-d)<9);
+ctx.fillStyle=COLORS[p.n[1]];ctx.shadowColor=COLORS[p.n[1]];ctx.shadowBlur=hit?22:6;
+ctx.beginPath();ctx.arc(p.x,p.y,hit?8:5.5,0,7);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle="#e9d5ff";ctx.font="11px Rajdhani,sans-serif";ctx.fillText(p.n[0],p.x+9,p.y+4)});
+ctx.fillStyle="#f59e0b";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+ctx.fillStyle="#c4b5fd";ctx.font="700 12px Rajdhani,sans-serif";ctx.fillText("houstonsataniccouncil.org · SPHERICAL-COMPOUND · SIMULATED",cx-150,24)}
+requestAnimationFrame(draw)})();
 logEvent("BOOT","parallel reality compartment injunction shared-host server v1.3.1 — SIMULATED, external UNVERIFIED, external_actions_enabled=false");
 </script></body></html>

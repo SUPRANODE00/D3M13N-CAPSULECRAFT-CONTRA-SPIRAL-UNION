@@ -50,6 +50,10 @@ A connected browser gamepad, if you use one, is your own device only and nothing
 <p class="mut">Move: drag the nub, WASD, or gamepad left stick · Camera: face buttons / IJKL / arrow keys · L/R or Q/E also yaw · pitch clamp 0.08–1.25 rad</p>
 <button id="reset" class="alt">Reset position / camera</button>
 <button id="trailBtn" class="alt">Clear trail</button>
+<button id="audioBtn" class="alt">▶ Enable movement audio (WebAudio, your gesture)</button>
+<button id="muteBtn" class="alt" disabled>Mute</button>
+<canvas id="stick" width="110" height="110" aria-label="2D stick visualizer raw vs filtered" style="vertical-align:middle;background:#0b0720;border:1px solid var(--line);border-radius:10px"></canvas>
+<span class="mut">stick HUD: red=raw, green=filtered, gold=deadzone · FPS <b id="fps">—</b></span>
 <label><input type="checkbox" id="faceToggle" checked style="width:auto"> Face-button camera remap enabled (Triangle/Cross/Square/Circle → pitch/yaw)</label>
 </section>
 <div class="grid">
@@ -138,6 +142,32 @@ function dzRing(){
   $("dzVal").textContent=d.toFixed(2); $("cvVal").textContent=parseFloat($("cv").value).toFixed(1);
 }
 $("dz").addEventListener("input",dzRing); $("cv").addEventListener("input",dzRing); dzRing();
+/* Consent-first WebAudio mirror of psp_audio.c: fundamental+harmonic,
+   95+140*speed Hz, gain 0 or 0.25+0.75*speed (scaled). No autoplay. */
+let audioCtx=null,osc1=null,osc2=null,audioGain=null,muted=false;
+$("audioBtn").onclick=()=>{
+  if(audioCtx){audioCtx.resume();return;}
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  osc1=audioCtx.createOscillator(); osc2=audioCtx.createOscillator();
+  const g1=audioCtx.createGain(),g2=audioCtx.createGain();
+  g1.gain.value=0.6; g2.gain.value=0.4;
+  audioGain=audioCtx.createGain(); audioGain.gain.value=0;
+  osc1.connect(g1).connect(audioGain); osc2.connect(g2).connect(audioGain);
+  audioGain.connect(audioCtx.destination); osc1.start(); osc2.start();
+  $("muteBtn").disabled=false; $("audioBtn").textContent="Movement audio on";
+};
+$("muteBtn").onclick=()=>{muted=!muted;$("muteBtn").textContent=muted?"Unmute":"Mute";};
+let lastT=performance.now(),fpsSmooth=0;
+function drawStick(rawX,rawY,moveX,moveY,dz){
+  const c=$("stick").getContext("2d"),cx=55,cy=55,r=48;
+  c.clearRect(0,0,110,110);
+  c.strokeStyle="#aaa";c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();
+  c.strokeStyle="#f5c542";c.beginPath();c.arc(cx,cy,r*dz,0,7);c.stroke();
+  c.strokeStyle="#ef4444";c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);
+  c.lineTo(cx+(rawX-128)/128*r,cy+(rawY-128)/128*r);c.stroke();
+  c.strokeStyle="#22c55e";c.beginPath();c.moveTo(cx,cy);
+  c.lineTo(cx+moveX*r,cy+moveY*r);c.stroke();c.lineWidth=1;
+}
 $("reset").onclick=()=>{posX=0;posZ=0;playerYaw=0;camYaw=0;camPitch=0.35;trail=[];};
 $("trailBtn").onclick=()=>{trail=[];};
 addEventListener("gamepadconnected",e=>{$("padState").textContent="Gamepad: "+e.gamepad.id+" (your own device, this tab only)";});
@@ -274,6 +304,13 @@ function frame(){
   if(velX*velX+velZ*velZ>1e-6){playerYaw=Math.atan2(velX,velZ);
     if(!trail.length||Math.hypot(posX-trail[trail.length-1][0],posZ-trail[trail.length-1][1])>0.15){
       trail.push([posX,posZ]); if(trail.length>600)trail.shift();}}
+  const speed01=Math.min(1,Math.hypot(moveX,moveY));
+  if(audioCtx&&osc1){const f=95+140*speed01,t=audioCtx.currentTime;
+    osc1.frequency.setTargetAtTime(f,t,0.05); osc2.frequency.setTargetAtTime(2*f,t,0.05);
+    audioGain.gain.setTargetAtTime(muted||speed01<=0.001?0:(0.25+0.75*speed01)*0.08,t,0.05);}
+  drawStick(rawX,rawY,moveX,moveY,dz);
+  const nowT=performance.now(); fpsSmooth=fpsSmooth*0.9+1000/Math.max(1,nowT-lastT)*0.1; lastT=nowT;
+  $("fps").textContent=fpsSmooth.toFixed(0);
   const cam=[posX-Math.sin(camYaw)*Math.cos(camPitch)*CAM_DIST,
              1+Math.sin(camPitch)*CAM_DIST,
              posZ-Math.cos(camYaw)*Math.cos(camPitch)*CAM_DIST];

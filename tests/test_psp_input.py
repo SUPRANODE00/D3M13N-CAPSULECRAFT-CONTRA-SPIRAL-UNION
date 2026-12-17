@@ -46,11 +46,11 @@ class TestPspInput(unittest.TestCase):
             self.assertIn(tok,c)
     def test_main_scene_constants(self):
         c = (ROOT/"psp/main.c").read_text()
-        for tok in ("0.18f, 2.2f","0.045f","0.035f","0.08f","1.25f","0.35f","6.0f","0.14f","60.0f","atan2f(velX, velZ)"):
+        for tok in ("0.18f,2.2f","0.045f","0.035f","0.08f","1.25f","0.35f","6.0f","0.14f","60.0f","atan2f(velX,velZ)"):
             self.assertIn(tok,c)
     def test_makefile(self):
         m = (ROOT/"psp/Makefile").read_text()
-        self.assertIn("TARGET = psp_3d_nub",m); self.assertIn("-lpspgum -lpspgu",m); self.assertIn("-lm",m)
+        self.assertIn("TARGET = psp_3d_vfpu_full",m); self.assertIn("-lpspvfpu",m); self.assertIn("-lpspaudiolib",m); self.assertIn("psp_audio.o",m)
     def test_rxry_and_vfpu(self):
         h=(ROOT/"psp/psp_input.h").read_text(); c=(ROOT/"psp/psp_input.c").read_text()
         v=(ROOT/"psp/psp_vfpu_math.h").read_text()
@@ -63,6 +63,14 @@ class TestPspInput(unittest.TestCase):
         for tok in ("floating island","ZENITH-01","EVIDENCE-07","1.778","nearestPortal","no teleport"):
             self.assertIn(tok,h)
         self.assertNotIn("CUBE_FACES",h)
+    def test_audio_and_full_main(self):
+        a=(ROOT/"psp/psp_audio.c").read_text(); m=(ROOT/"psp/main.c").read_text()
+        v=(ROOT/"psp/psp_vfpu_math.h").read_text()
+        for tok in ("pspAudioSetChannelCallback(0","95.0f + 140.0f","0.25f + 0.75f","4500.0f","pspAudioEnd"):
+            self.assertIn(tok,a)
+        for tok in ("vfpu_sincosf","vfpu_length2f"): self.assertIn(tok,v)
+        for tok in ("PSP3DVfpuFull","swizzle_texture","sceKernelDcacheWritebackAll","draw_2d_stick_hud","sceRtcGetCurrentTick","pspvfpu_initcontext","FRAME_SIZE"):
+            self.assertIn(tok,m)
     def test_browser_mirror_constants(self):
         h = (ROOT/"psp.html").read_text()
         for tok in ("SIMULATED","external_actions_enabled=false","0.18","2.2","PITCH_MIN=0.08","PITCH_MAX=1.25","camX*0.045","camY*0.035"):

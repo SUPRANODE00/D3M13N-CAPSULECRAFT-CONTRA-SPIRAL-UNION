@@ -36,4 +36,14 @@ static inline float vfpu_cosf(float radians){
         : "=r"(r) : "r"(q));
     return r;
 }
+
+/* Combined sin+cos. VFPU has no single scalar sincos; issue vsin then vcos.
+   UNVERIFIED like the rest of this header until pspdev/PPSSPP build. */
+static inline void vfpu_sincosf(float radians, float *outSin, float *outCos){
+    *outSin = vfpu_sinf(radians);
+    *outCos = vfpu_cosf(radians);
+}
+static inline float vfpu_length2f(float x, float y){
+    return vfpu_sqrtf(x*x + y*y);
+}
 #endif

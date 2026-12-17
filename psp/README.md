@@ -67,3 +67,17 @@ Linux / Windows MSYS2 with PSPSDK installed: just `make` in this directory
 - Scene direction: browser `psp.html` renders the avatar on a floating
   island in the ethereal matrix inside a root complex, hologram gateways at
   Zenith-axis portals, no vehicles. Native cube is a labelled avatar-proxy.
+
+## VFPU Full build (audio, swizzle, stick HUD)
+`TARGET=psp_3d_vfpu_full`, OBJS main/psp_input/psp_audio, LIBS include
+`-lpspvfpu -lpsprtc -lpspaudiolib -lpspaudio`. Docker one-liner unchanged.
+- `psp_audio.c`: pspaudiolib channel-0 callback thread, fundamental+harmonic
+  synth (0.6/0.4), movement pitch 95+140·speed Hz, volume 0 or 0.25+0.75·speed.
+  Browser mirror is consent-first WebAudio (button start, mute toggle, no autoplay).
+- 64×64 RGBA8888 checker/border texture, 16×8-block swizzle +
+  `sceKernelDcacheWritebackAll`, GU swizzled tex mode on avatar boxes.
+- 2D stick HUD (outer/deadzone rings, raw red vs filtered green), RTC FPS,
+  VRAM draw-buffer telemetry. Native scene: island disc grid + 8 portal rings
+  + zenith beam + textured humanoid avatar; browser remains canonical.
+- **UNVERIFIED**: VFPU/audio/swizzle/pspvfpu paths not yet built with pspdev
+  Docker or run in PPSSPP/hardware. Host fallback (libm) is compile-tested.

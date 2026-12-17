@@ -69,7 +69,7 @@ a{color:#22d3ee}#log{font-size:12px;color:#a99fd1;max-height:64px;overflow:hidde
 @media(max-width:900px){#epsilon,#right{display:none}#epsilon.open,#right.open{display:block;top:132px}#right{right:12px}
  #minimap{width:112px;height:112px}#stats{min-width:170px}#touch{display:flex}.sub{display:none}}
 
-/* v1.1.6 Death in the Shadow script + dark theme — font: Great Vibes (Google Fonts, closest elegant brush script to Erik's reference; reference image not published) */
+/* v1.1.6 Great Vibes script + dark theme — font: Great Vibes (Google Fonts, closest elegant brush script to Erik's reference; reference image not published) */
 :root{--shadow-bg:#030208;--shadow-violet:#8b5cf6;--shadow-cyan:#22d3ee;--shadow-ink:#f2ecff}
 body{background-color:var(--shadow-bg)}
 h1,.bootLogo,.tile b,.shadow-script{font-family:'Great Vibes','Alex Brush',cursive!important;font-weight:400!important;letter-spacing:.01em}
@@ -84,7 +84,7 @@ button{font-family:'Rajdhani',system-ui,sans-serif;letter-spacing:.04em}
 .badge{background:rgba(5,3,15,.82);border-color:rgba(139,92,246,.55)}
 ::selection{background:#8b5cf6;color:#fff}
 
-/* v1.1.6b Violent Brave blackletter — font: Pirata One (Google Fonts spiky gothic closest to Erik's reference; reference image not published). Death script (Great Vibes) kept for subtitles/tagline. */
+/* v1.1.6b Pirata One blackletter — font: Pirata One (Google Fonts spiky gothic closest to Erik's reference; reference image not published). Script (Great Vibes) kept for subtitles/tagline. */
 h1,.bootLogo,.tile b,#wanted,#missionState .mission-title{font-family:'Pirata One','UnifrakturMaguntia',serif!important;font-weight:400!important;letter-spacing:.03em}
 h1{font-size:clamp(38px,5.6vw,64px)!important}
 .bootLogo{font-size:clamp(56px,9.5vw,112px)!important;text-transform:uppercase}
@@ -122,7 +122,7 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 @media(max-width:900px){.poster{width:clamp(92px,29vw,150px);opacity:.78}.poster.p5,.poster.p6{display:none}.poster.p1{left:-4%}.poster.p3{right:-4%}.poster.p2{left:-5%}.poster.p4{right:-5%}#menuCard{padding:18px 14px}}
 @media(prefers-reduced-motion:reduce){.uvTube{animation:none}.kb{animation:none}}
 /* v1.1.8 menu introduction typography — Pirata One blackletter title,
-   Great Vibes Death in the Shadow script animated reveal. Logo/posters kept. */
+   Great Vibes script animated reveal. Logo/posters kept. */
 .introTitle{font-family:'Pirata One','UnifrakturMaguntia',serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.045em;font-size:clamp(54px,9.5vw,108px);margin:.08em 0 0;background:linear-gradient(100deg,#fff 5%,#c4b5fd 34%,#22d3ee 62%,#f0abfc 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(139,92,246,.78)) drop-shadow(3px 3px 0 rgba(236,72,153,.28));animation:introTitleIn 1.5s cubic-bezier(.16,1,.3,1) both}
 .introTitle span{display:block}
 .introScript{font-family:'Great Vibes','Alex Brush',cursive;font-size:clamp(42px,7.2vw,82px);line-height:1.08;margin:-.12em 0 .12em;padding:.08em .18em;background:linear-gradient(100deg,#fff,#f0abfc 38%,#a78bfa 65%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(236,72,153,.65));animation:scriptReveal 2.2s .45s cubic-bezier(.16,1,.3,1) both}
@@ -145,8 +145,8 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 <div id="visor"></div><div id="prompt"></div>
 
 <header class="hud" id="top">
-<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.3.0 parallel reality compartment · blackletter + script menu introduction · blacklight posters</span>
-<h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World</h1><div class="shadow-tagline" style="font-size:clamp(26px,3.4vw,40px)">Death in the Shadow — Humanoid Avatar × DS Daemon Radar</div>
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.3.1 parallel reality compartment · blackletter + script menu introduction · blacklight posters</span>
+<h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World</h1><div class="shadow-tagline" style="font-size:clamp(26px,3.4vw,40px)">D3M13N Capsulecraft — Humanoid Avatar × DS Daemon Radar</div>
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="console.html">Live Online Console</a> · <a href="compartment.html">Parallel Reality Compartment</a></div>
 <div>
 <button data-cam="1" class="cam alt">[1] POV VISOR</button><button data-cam="2" class="cam on">[2] FOLLOW CAM</button><button data-cam="3" class="cam alt">[3] OMNI-LENS ORB</button>
@@ -247,26 +247,26 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 <div class="posterWall" aria-hidden="true"><div class="uvTube"></div>
 <article class="poster p1"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M34 58C14 62 10 82 22 96c8 9 20 2 16-7"/><path d="M86 58c20 4 24 24 12 38-8 9-20 2-16-7"/><path d="M44 72c-8 12-4 24 5 29"/><path d="M76 72c8 12 4 24-5 29"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>ABYSSAL<br>CHOIR</b><span>TIDE OF TEETH</span><i>blacklight tour</i></article>
 <article class="poster p2"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M16 22h24l8 10M104 22H80l-8 10M18 90h28l8-10M102 90H74l-8-10"/><circle cx="16" cy="22" r="3"/><circle cx="104" cy="22" r="3"/><circle cx="18" cy="90" r="3"/><circle cx="102" cy="90" r="3"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>GRAVE<br>CIRCUIT</b><span>NEON NECROPOLIS</span><i>live in the grid</i></article>
-<article class="poster p3"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M88 12a34 34 0 1 0 18 52A40 40 0 0 1 88 12z"/><path d="M20 92c18-14 30 4 44-6 12 9 24-5 36 3"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>VOID<br>HARVEST</b><span>BLACKLIGHT REQUIEM</span><i>death in the shadow</i></article>
+<article class="poster p3"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M88 12a34 34 0 1 0 18 52A40 40 0 0 1 88 12z"/><path d="M20 92c18-14 30 4 44-6 12 9 24-5 36 3"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>VOID<br>HARVEST</b><span>BLACKLIGHT REQUIEM</span><i>capsulecraft</i></article>
 <article class="poster p4"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M22 30l18 12M98 30L80 42M60 2v18M30 12l13 16M90 12L77 28"/><path d="M24 88c14-12 24 6 36-4 12 10 22-8 36 4"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>CARRION<br>SAINTS</b><span>UV FUNERAL RITES</span><i>one night only</i></article>
 <article class="poster p5"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><path d="M8 78c14-16 24 8 38-6s24 8 38-4 20 2 28-6"/><path d="M14 94c16-12 26 6 40-4s26 6 40-4"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>THRONE<br>OF TIDES</b><span>ABYSSAL SERMON</span><i>houston underground</i></article>
 <article class="poster p6"><svg viewBox="0 0 120 104" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".92"><circle cx="60" cy="48" r="43" stroke-dasharray="5 7"/><path d="M18 94l18-18M102 94L84 76"/></g><path d="M38 34c0-17 10-27 22-27s22 10 22 27c0 11-5 16-9 20v13H47V54c-4-4-9-9-9-20z" fill="rgba(2,20,20,.88)" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#22d3ee"/><circle cx="70" cy="39" r="6" fill="#f472b6"/><path d="M60 47l-4 10h8z" fill="currentColor"/><path d="M49 68v9M57 68v9M65 68v9M73 68v9" stroke="currentColor" stroke-width="3"/></svg><b>SEPULCHRE<br>SIGNAL</b><span>STATIC FROM BELOW</span><i>epsilon transmission</i></article>
 <div class="posterShade"></div></div>
 
 <div class="launchCard" id="bootCard">
-<div class="bootSub">ERIK IVAN RIVERA · DBA D3M13N 𖤐 CAPSULECRAFT</div><div class="introTitle" aria-label="D3MON REVOLUTIONS"><span>D3MON</span><span>REVOLUTIONS</span></div><div class="introScript">Death in the Shadow</div><img class="bootImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo">
+<div class="bootSub">ERIK IVAN RIVERA · DBA D3M13N 𖤐 CAPSULECRAFT</div><div class="introTitle" aria-label="D3MON REVOLUTIONS"><span>D3MON</span><span>REVOLUTIONS</span></div><div class="introScript">Capsulecraft</div><img class="bootImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo">
 <div class="bootSub">CAPSULECRAFT · EPSILON ZERO-SPOOF</div>
 <p class="legal">SIMULATED WORLD — servers UNVERIFIED, external_actions_enabled=false, human_approval_required=true. No real tracking or live feed. Location/BLE only with your consent. Do not turn off while checkpoint saving (local browser storage).</p>
 <button id="bootSkip" class="alt">Skip boot ▸</button><div class="mut" id="bootHint">Boot sequence… skippable after 1.5 s (any key / tap)</div>
 </div>
 <div class="launchCard" id="loadingCard" style="display:none">
-<div class="bootSub">LOADING HOUSTON GRID</div><div class="bootLogo">D3MON REVOLUTIONS</div><div class="tipHeading">Death in the Shadow</div>
+<div class="bootSub">LOADING HOUSTON GRID</div><div class="bootLogo">D3MON REVOLUTIONS</div><div class="tipHeading">Capsulecraft</div>
 <div class="loadBar"><i id="loadFill"></i></div><div id="loadPct">0%</div>
 <div class="tipHeading" aria-hidden="true">Whispers from the Grid</div><p class="legal" id="loadTip">Tip: EPSILON establishes what infrastructure can prove — simulated never displays as connected.</p>
 </div>
 <div class="launchCard" id="menuCard" style="display:none">
 <img class="menuImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS — D3M13N CAPSULECRAFT logo"><div class="bootSub">BLACKLIGHT MENU · SIMULATED CITY ORBIT</div>
-<div class="bootLogo">D3MON REVOLUTIONS</div><div class="shadow-tagline">Death in the Shadow</div><div class="mut" style="font-family:'Pirata One',serif;font-size:24px;letter-spacing:.08em">REALITY POV WORLD</div>
+<div class="bootLogo">D3MON REVOLUTIONS</div><div class="shadow-tagline">Capsulecraft</div><div class="mut" style="font-family:'Pirata One',serif;font-size:24px;letter-spacing:.08em">REALITY POV WORLD</div>
 <div class="mut">Avatar Cortex × DS Daemon Radar × Contra-Generative Spiral Union · FreeBSD-first v1.1 · OpenBSD Phase 2</div>
 <div class="tiles">
 <button class="tile" id="menuStory"><b>▶ Story</b><span>Missions M01–M04, wanted/patrol, vehicles, creator. Sky-drop into your grid cell.</span></button>
@@ -884,7 +884,7 @@ function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
  if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
   log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
  else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
-function serializeSave(){return{version:'1.3.0',state:'SIMULATED',
+function serializeSave(){return{version:'1.3.1',state:'SIMULATED',
  external_actions_enabled:false,saved_at:new Date().toISOString(),
  cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
  missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,

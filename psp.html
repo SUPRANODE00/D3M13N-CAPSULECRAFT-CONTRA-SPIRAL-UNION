@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSP 3D Nub Simulator — D3M13N 𖤐 CAPSULECRAFT Contra Spiral Union</title>
+<meta name="description" content="Browser mirror of the native PSPSDK PSP analog-nub module: radial deadzone 0.18, response curve 2.2, face-button virtual right-stick camera, chase-camera 3D grid + cube. SIMULATED, external_actions_enabled=false. By Erik Ivan Rivera.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pirata+One&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030208;--panel:#120c26;--ink:#f2ecff;--mut:#a99fd1;--acc:#8b5cf6;--acc2:#22d3ee;--gold:#f5c542;--line:rgba(139,92,246,.5)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#2a1660,transparent),var(--bg);color:var(--ink);font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif}
+header,main,footer{max-width:1080px;margin:auto;padding:20px}
+h1{font-family:'Pirata One',serif;font-weight:400;font-size:clamp(38px,5.6vw,64px);line-height:1.12;margin:.2em 0;background:linear-gradient(100deg,#fff 8%,#c4b5fd 38%,#22d3ee 68%,#f0abfc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-family:'Great Vibes',cursive;font-size:clamp(30px,4.6vw,52px);background:linear-gradient(100deg,#fff,#a78bfa 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:'Pirata One',serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:#e9d5ff}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px;color:var(--gold);font-size:13px;background:rgba(5,3,15,.82)}
+.card{background:linear-gradient(165deg,rgba(26,16,54,.94),rgba(5,3,15,.96));border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+a{color:var(--acc2)}code{color:var(--acc2)}.mut{color:var(--mut)}
+button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;margin:6px 6px 6px 0;font-family:'Rajdhani',system-ui,sans-serif;letter-spacing:.04em}
+button.alt{background:transparent;border:1px solid var(--acc2);color:var(--acc2)}
+button:active,button.on{background:var(--acc2);color:#03121a}
+#scene{width:100%;aspect-ratio:16/9;display:block;background:#1a0b2e;border:1px solid var(--line);border-radius:12px;touch-action:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+#nub{width:180px;height:180px;border-radius:50%;border:2px solid var(--line);background:radial-gradient(circle,#1a1238,#070510);position:relative;margin:auto;touch-action:none;cursor:grab}
+#nubDot{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4b5fd,#6d28d9);position:absolute;left:62px;top:62px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+#dzRing{position:absolute;border:1px dashed var(--gold);border-radius:50%;pointer-events:none}
+.face{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(3,64px);justify-content:center;gap:4px}
+.face button{border-radius:50%;margin:0;padding:0;font-size:20px}
+.lr{display:flex;gap:10px;justify-content:center}.lr button{flex:1}
+label{display:block;margin:10px 0}input[type=range]{width:100%}
+#hud{font-family:ui-monospace,Consolas,monospace;font-size:14px;white-space:pre-wrap;background:#0b0720;border:1px solid var(--line);border-radius:10px;padding:12px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+</style></head><body>
+<header>
+<span class="badge">SIMULATED</span><span class="badge">external_actions_enabled=false</span><span class="badge">PSPSDK / PPSSPP native module in psp/</span><span class="badge">no external transmission</span>
+<h1>PSP 3D Nub Simulator</h1><div class="tag">Capsulecraft</div>
+<p class="mut" style="letter-spacing:.18em;font-weight:700">D3M13N 𖤐 CAPSULECRAFT</p>
+<p>By <b>Erik Ivan Rivera</b>, DBA D3M13N 𖤐 CAPSULECRAFT. Browser mirror of the native
+<a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/tree/main/psp">psp/ PSPSDK module</a> —
+exact same math as <code>psp_input.c</code>: radial deadzone, response curve, camera-relative
+3D movement, and a virtual right-stick camera on the face buttons (GTA Liberty/Vice City
+Stories style). This page is a simulation in your tab; it makes no live-hardware claim.
+A connected browser gamepad, if you use one, is your own device only and nothing is sent anywhere.</p>
+<p><a href="index.html">← Contra Spiral Union</a> · <a href="pov.html">Reality POV World</a> · <a href="console.html">Console</a> · <a href="compartment.html">Compartment</a></p>
+</header>
+<main>
+<section class="card">
+<canvas id="scene" width="960" height="540" aria-label="3D ground grid and player cube with chase camera"></canvas>
+<div id="hud" aria-live="polite">starting…</div>
+<p class="mut">Move: drag the nub, WASD, or gamepad left stick · Camera: face buttons / IJKL / arrow keys · L/R or Q/E also yaw · pitch clamp 0.08–1.25 rad</p>
+<button id="reset" class="alt">Reset position / camera</button>
+<button id="trailBtn" class="alt">Clear trail</button>
+<label><input type="checkbox" id="faceToggle" checked style="width:auto"> Face-button camera remap enabled (Triangle/Cross/Square/Circle → pitch/yaw)</label>
+</section>
+<div class="grid">
+<section class="card"><h2>Analog nub</h2>
+<div id="nub" aria-label="Virtual PSP analog nub"><div id="dzRing"></div><div id="nubDot"></div></div>
+<p class="mut" style="text-align:center">Drag (pointer / touch). Gold ring = radial deadzone.</p>
+<label>Radial deadzone <b id="dzVal">0.18</b> (worn PSP-1000/2000/3000 nubs)
+<input type="range" id="dz" min="0" max="0.6" step="0.01" value="0.18"></label>
+<label>Response curve exponent <b id="cvVal">2.2</b> (1 = linear, 2 = quadratic, 3 = cubic)
+<input type="range" id="cv" min="0.5" max="4" step="0.1" value="2.2"></label>
+</section>
+<section class="card"><h2>Face-button camera</h2>
+<div class="face">
+<span></span><button data-face="tri" aria-label="Triangle camera pitch minus">△</button><span></span>
+<button data-face="sq" aria-label="Square camera yaw minus">□</button><span></span>
+<button data-face="circ" aria-label="Circle camera yaw plus">○</button>
+<span></span><button data-face="cross" aria-label="Cross camera pitch plus">✕</button><span></span>
+</div>
+<div class="lr"><button data-face="L">L trigger</button><button data-face="R">R trigger</button></div>
+<p class="mut">Square/Circle = camX yaw −/+ · Triangle/Cross = camY pitch −/+ · hold to orbit, exactly like <code>main.c</code> (yaw 0.045/frame, pitch 0.035/frame, L/R 0.04/frame).</p>
+<p class="mut" id="padState">Gamepad: none detected (press any button on your own controller to connect it to this tab).</p>
+</section>
+</div>
+<section class="card"><h2>Native build</h2>
+<p>Source in repo <code>psp/</code>: <code>psp_input.h/.c</code>, <code>main.c</code> (PSP GU scene, 480×272,
+grid ±10, 36-vert cube, chase camera dist 6), <code>Makefile</code>
+(<code>TARGET=psp_3d_nub</code>, <code>-lpspgum -lpspgu -lpspctrl -lpspdisplay -lpspge -lm</code>).</p>
+<p>One-line Docker build: <code>docker run --rm -v "$(pwd):/src" -w /src pspdev/pspdev make</code> —
+then open <code>EBOOT.PBP</code> in PPSSPP, or copy to <code>/PSP/GAME/NUBDEMO/</code> on a CFW PSP.
+Full notes: <a href="https://github.com/SUPRANODE00/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/blob/main/psp/README.md">psp/README.md</a>.</p>
+<table><tr><th>Input</th><th>Native PSP</th><th>This simulator</th></tr>
+<tr><td>Move</td><td>Analog nub</td><td>Drag nub / WASD / gamepad stick</td></tr>
+<tr><td>Camera yaw</td><td>Square / Circle, L / R</td><td>□ / ○, J / L, ← / →, Q / E, gamepad</td></tr>
+<tr><td>Camera pitch</td><td>Triangle / Cross</td><td>△ / ✕, I / K, ↑ / ↓, gamepad</td></tr></table>
+</section>
+</main>
+<footer class="mut">D3M13N 𖤐 CAPSULECRAFT — PSP 3D Nub Simulator · Erik Ivan Rivera · SIMULATED · external_actions_enabled=false · Open source (MIT)</footer>
+<script>
+"use strict";
+/* Exact mirror of psp/psp_input.c + main.c constants */
+const SPEED=0.14, CAM_DIST=6, PITCH_MIN=0.08, PITCH_MAX=1.25;
+function filterNub(rawX,rawY,deadzone,curve){
+  let nx=(rawX-128)/128, ny=(rawY-128)/128;
+  nx=Math.max(-1,Math.min(1,nx)); ny=Math.max(-1,Math.min(1,ny));
+  deadzone=Math.max(0,Math.min(0.95,deadzone)); curve=Math.max(0.1,curve);
+  const mag=Math.hypot(nx,ny);
+  if(mag<=deadzone) return {moveX:0,moveY:0};
+  const norm=(Math.min(mag,1)-deadzone)/(1-deadzone);
+  const curved=Math.pow(norm,curve);
+  return {moveX:nx/mag*curved, moveY:ny/mag*curved};
+}
+function compute3DMove(moveX,moveY,camYaw,speed){
+  const forward=-moveY, strafe=moveX, s=Math.sin(camYaw), c=Math.cos(camYaw);
+  return {velX:(forward*s+strafe*c)*speed, velZ:(forward*c-strafe*s)*speed};
+}
+const $=id=>document.getElementById(id);
+const cv=$("scene"), ctx=cv.getContext("2d");
+let posX=0,posZ=0,playerYaw=0,camYaw=0,camPitch=0.35,trail=[];
+let nubVec={x:0,y:0}, nubActive=false;
+const keys={}, faceHeld={};
+addEventListener("keydown",e=>{keys[e.key.toLowerCase()]=true; if(e.key.startsWith("Arrow"))e.preventDefault();});
+addEventListener("keyup",e=>{keys[e.key.toLowerCase()]=false;});
+document.querySelectorAll("[data-face]").forEach(b=>{
+  const k=b.dataset.face;
+  const on=e=>{e.preventDefault();faceHeld[k]=true;b.classList.add("on");};
+  const off=()=>{faceHeld[k]=false;b.classList.remove("on");};
+  b.addEventListener("pointerdown",on); b.addEventListener("pointerup",off);
+  b.addEventListener("pointerleave",off); b.addEventListener("pointercancel",off);
+});
+const nub=$("nub"), dot=$("nubDot");
+function setNub(e){
+  const r=nub.getBoundingClientRect();
+  let dx=(e.clientX-(r.left+r.width/2))/(r.width/2), dy=(e.clientY-(r.top+r.height/2))/(r.height/2);
+  const m=Math.hypot(dx,dy); if(m>1){dx/=m;dy/=m;}
+  nubVec={x:dx,y:dy};
+  dot.style.left=(62+dx*62)+"px"; dot.style.top=(62+dy*62)+"px";
+}
+nub.addEventListener("pointerdown",e=>{nubActive=true;nub.setPointerCapture(e.pointerId);setNub(e);});
+nub.addEventListener("pointermove",e=>{if(nubActive)setNub(e);});
+const nubEnd=()=>{nubActive=false;nubVec={x:0,y:0};dot.style.left="62px";dot.style.top="62px";};
+nub.addEventListener("pointerup",nubEnd); nub.addEventListener("pointercancel",nubEnd);
+function dzRing(){
+  const d=parseFloat($("dz").value), s=180*d;
+  const r=$("dzRing"); r.style.width=s+"px"; r.style.height=s+"px";
+  r.style.left=(90-s/2)+"px"; r.style.top=(90-s/2)+"px";
+  $("dzVal").textContent=d.toFixed(2); $("cvVal").textContent=parseFloat($("cv").value).toFixed(1);
+}
+$("dz").addEventListener("input",dzRing); $("cv").addEventListener("input",dzRing); dzRing();
+$("reset").onclick=()=>{posX=0;posZ=0;playerYaw=0;camYaw=0;camPitch=0.35;trail=[];};
+$("trailBtn").onclick=()=>{trail=[];};
+addEventListener("gamepadconnected",e=>{$("padState").textContent="Gamepad: "+e.gamepad.id+" (your own device, this tab only)";});
+addEventListener("gamepaddisconnected",()=>{$("padState").textContent="Gamepad: none detected.";});
+/* Canvas 3D projection mirroring sceGumPerspective(60,16/9,.5,100)+LookAt */
+function project(p,cam){
+  const fwd=[Math.sin(camYaw)*Math.cos(camPitch),-Math.sin(camPitch),Math.cos(camYaw)*Math.cos(camPitch)];
+  const right=[Math.cos(camYaw),0,-Math.sin(camYaw)];
+  const up=[right[1]*fwd[2]-right[2]*fwd[1],right[2]*fwd[0]-right[0]*fwd[2],right[0]*fwd[1]-right[1]*fwd[0]];
+  const d=[p[0]-cam[0],p[1]-cam[1],p[2]-cam[2]];
+  const z=d[0]*fwd[0]+d[1]*fwd[1]+d[2]*fwd[2];
+  if(z<0.5) return null;
+  const x=d[0]*right[0]+d[1]*right[1]+d[2]*right[2];
+  const y=d[0]*up[0]+d[1]*up[1]+d[2]*up[2];
+  const f=(cv.height/2)/Math.tan(Math.PI/6); /* 60deg vertical */
+  return [cv.width/2+x*f/z, cv.height/2-y*f/z, z];
+}
+const CUBE_FACES=[
+ {c:"#2563eb",v:[[-.5,0,.5],[.5,0,.5],[.5,1,.5],[-.5,1,.5]]},
+ {c:"#16a34a",v:[[.5,0,-.5],[-.5,0,-.5],[-.5,1,-.5],[.5,1,-.5]]},
+ {c:"#dc2626",v:[[-.5,0,-.5],[-.5,0,.5],[-.5,1,.5],[-.5,1,-.5]]},
+ {c:"#06b6d4",v:[[.5,0,.5],[.5,0,-.5],[.5,1,-.5],[.5,1,.5]]},
+ {c:"#d946ef",v:[[-.5,1,.5],[.5,1,.5],[.5,1,-.5],[-.5,1,-.5]]},
+ {c:"#f59e0b",v:[[-.5,0,-.5],[.5,0,-.5],[.5,0,.5],[-.5,0,.5]]}];
+function draw(cam){
+  ctx.fillStyle="#1a0b2e"; ctx.fillRect(0,0,cv.width,cv.height);
+  const line=(a,b,col,w)=>{const pa=project(a,cam),pb=project(b,cam);if(!pa||!pb)return;
+    ctx.strokeStyle=col;ctx.lineWidth=w||1;ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(pb[0],pb[1]);ctx.stroke();};
+  for(let i=-10;i<=10;i++){
+    const col=i===0?"#00ff00":"rgba(150,140,200,.45)";
+    line([i,0,-10],[i,0,10],col,i===0?2:1); line([-10,0,i],[10,0,i],col,i===0?2:1);
+  }
+  if(trail.length>1){ctx.strokeStyle="#f5c542";ctx.lineWidth=2;ctx.beginPath();let started=false;
+    for(const t of trail){const p=project([t[0],0.02,t[1]],cam);if(!p){started=false;continue;}
+      if(!started){ctx.moveTo(p[0],p[1]);started=true;}else ctx.lineTo(p[0],p[1]);}ctx.stroke();}
+  const s=Math.sin(playerYaw),c=Math.cos(playerYaw);
+  const faces=CUBE_FACES.map(f=>{
+    const pts=f.v.map(v=>[posX+v[0]*c+v[2]*s, v[1], posZ-v[0]*s+v[2]*c]);
+    const pr=pts.map(p=>project(p,cam));
+    const depth=pr.every(Boolean)?pr.reduce((a,p)=>a+p[2],0)/4:-1;
+    return {c:f.c,pr,depth};
+  }).filter(f=>f.depth>0).sort((a,b)=>b.depth-a.depth);
+  for(const f of faces){ctx.fillStyle=f.c;ctx.strokeStyle="rgba(0,0,0,.5)";ctx.beginPath();
+    f.pr.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill();ctx.stroke();}
+}
+function frame(){
+  const dz=parseFloat($("dz").value), curve=parseFloat($("cv").value);
+  let rawX=128, rawY=128;
+  if(nubActive){rawX=Math.round(128+nubVec.x*127);rawY=Math.round(128+nubVec.y*127);}
+  else{
+    let kx=(keys["d"]?1:0)-(keys["a"]?1:0), ky=(keys["s"]?1:0)-(keys["w"]?1:0);
+    const gp=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;
+    if(gp&&(Math.abs(gp.axes[0])>0.02||Math.abs(gp.axes[1])>0.02)){kx=gp.axes[0];ky=gp.axes[1];}
+    rawX=Math.round(128+kx*127); rawY=Math.round(128+ky*127);
+  }
+  rawX=Math.max(0,Math.min(255,rawX)); rawY=Math.max(0,Math.min(255,rawY));
+  const {moveX,moveY}=filterNub(rawX,rawY,dz,curve);
+  let camX=0,camY=0;
+  if($("faceToggle").checked){
+    camX=((faceHeld.circ||keys["l"]||keys["arrowright"])?1:0)-((faceHeld.sq||keys["j"]||keys["arrowleft"])?1:0);
+    camY=((faceHeld.cross||keys["k"]||keys["arrowdown"])?1:0)-((faceHeld.tri||keys["i"]||keys["arrowup"])?1:0);
+    const gp=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;
+    if(gp&&gp.buttons.length>=4){
+      camX+=(gp.buttons[1].pressed?1:0)-(gp.buttons[2].pressed?1:0);
+      camY+=(gp.buttons[0].pressed?1:0)-(gp.buttons[3].pressed?1:0);
+      camX=Math.max(-1,Math.min(1,camX)); camY=Math.max(-1,Math.min(1,camY));
+    }
+  }
+  camYaw+=camX*0.045;
+  const gp2=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;
+  if(faceHeld.L||keys["q"]||(gp2&&gp2.buttons[4]&&gp2.buttons[4].pressed))camYaw-=0.04;
+  if(faceHeld.R||keys["e"]||(gp2&&gp2.buttons[5]&&gp2.buttons[5].pressed))camYaw+=0.04;
+  camPitch=Math.max(PITCH_MIN,Math.min(PITCH_MAX,camPitch+camY*0.035));
+  const {velX,velZ}=compute3DMove(moveX,moveY,camYaw,SPEED);
+  posX+=velX; posZ+=velZ;
+  if(velX*velX+velZ*velZ>1e-6){playerYaw=Math.atan2(velX,velZ);
+    if(!trail.length||Math.hypot(posX-trail[trail.length-1][0],posZ-trail[trail.length-1][1])>0.15){
+      trail.push([posX,posZ]); if(trail.length>600)trail.shift();}}
+  const cam=[posX-Math.sin(camYaw)*Math.cos(camPitch)*CAM_DIST,
+             1+Math.sin(camPitch)*CAM_DIST,
+             posZ-Math.cos(camYaw)*Math.cos(camPitch)*CAM_DIST];
+  draw(cam);
+  $("hud").textContent=
+    "Raw Nub : ("+String(rawX).padStart(3)+", "+String(rawY).padStart(3)+")   deadzone "+dz.toFixed(2)+"  curve "+curve.toFixed(1)+"\n"+
+    "Filtered: ("+(moveX>=0?"+":"")+moveX.toFixed(3)+", "+(moveY>=0?"+":"")+moveY.toFixed(3)+")   Cam: ("+(camX>=0?"+":"")+camX+", "+(camY>=0?"+":"")+camY+")\n"+
+    "Vel XZ  : ("+(velX>=0?"+":"")+velX.toFixed(3)+", "+(velZ>=0?"+":"")+velZ.toFixed(3)+")   Pos XZ: ("+(posX>=0?"+":"")+posX.toFixed(2)+", "+(posZ>=0?"+":"")+posZ.toFixed(2)+")\n"+
+    "CamYaw  : "+camYaw.toFixed(2)+" rad   CamPitch: "+camPitch.toFixed(2)+" rad (clamp 0.08–1.25)   PlayerYaw: "+playerYaw.toFixed(2)+"\n"+
+    "SIMULATED · external_actions_enabled=false";
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script></body></html>

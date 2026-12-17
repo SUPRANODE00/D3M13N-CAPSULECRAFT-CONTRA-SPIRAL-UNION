@@ -47,6 +47,18 @@ endpoints, approval queue, audit log, rate limits, optional API-key auth with
 roles, and OBSERVED / VERIFIED / INFERRED / SIMULATED / PENDING classifications.
 Config contract in `.env.example` (defaults, not credentials).
 
+## PSP 3D Nub module + simulator
+
+Native PSPSDK/PPSSPP module in [`psp/`](psp/README.md): analog-nub radial
+deadzone 0.18 + response curve 2.2, camera-relative 3D movement, virtual
+right-stick camera from face buttons (Square/Circle yaw, Triangle/Cross pitch,
+GTA LCS/VCS style), PSP GU scene (480×272, grid ±10, 36-vert cube, chase
+camera). One-line Docker build:
+`docker run --rm -v "$(pwd):/src" -w /src pspdev/pspdev make` in `psp/`, then
+open `EBOOT.PBP` in PPSSPP or copy to `/PSP/GAME/NUBDEMO/`.
+Browser mirror with the same math (SIMULATED, `external_actions_enabled=false`):
+https://supranode00.github.io/D3M13N-CAPSULECRAFT-CONTRA-SPIRAL-UNION/psp.html
+
 ## The six agents
 
 | Stage | Agent | Node | Function |

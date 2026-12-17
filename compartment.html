@@ -121,6 +121,16 @@ canvas{width:100%;height:auto;display:block;background:radial-gradient(circle at
 <tbody id="tenants"></tbody></table>
 </section>
 
+<section class="card"><h2>Active Host Sharing My Compartment — Erik Report <span class="pill unv">UNVERIFIED</span> <span class="pill sim">SIMULATED</span></h2>
+<p class="mut">Erik reports: <b>“I have an active host sharing my compartment.”</b> Recorded as his report only, <b>UNVERIFIED</b> — no real host is accessed, probed, traced, or contacted, and no person or organization is accused. Simulated tenant model only.</p>
+<table><tr><th>Tenant</th><th>Namespace</th><th>Quota (simulated)</th><th>Sharing</th><th>Approval</th></tr>
+<tr><td><code>erik-compartment</code></td><td>isolated · private</td><td>ceiling enforced</td><td><b>DENY default</b></td><td>human approval required</td></tr>
+<tr><td><code>active-host (reported)</code></td><td>isolated · separate</td><td>separate ceiling</td><td><b>DENY — no read/write</b></td><td>DENY default</td></tr>
+<tr><td><code>other-tenants</code></td><td>isolated · separate</td><td>separate ceiling</td><td><b>DENY</b></td><td>DENY default</td></tr></table>
+<p class="mut">Host compartment injunction: no tenant may read another tenant's memory, keys, ledger, identifiers, or telemetry. Namespace isolation + quota ceiling + approval gate. <code>external_actions_enabled=false</code> · <code>human_approval_required=true</code> · EPSILON zero-spoof: simulated never displays as connected.</p>
+<button id="hostShareReq">Request host sharing (simulated)</button><button class="alt" id="hostIsolate">Isolate my compartment (simulated)</button>
+<div id="hostOut" class="mut"><p>Injunction state: <b>DENY</b> · host sharing: <b>NOT AUTHORIZED</b> · real host access: <b>NONE</b></p></div></section>
+
 <section class="card"><h2>Agent Model Registry — Symbolic Codes Only</h2>
 <p class="mut">Geographical module-agent models as <b>symbolic codes only</b> — no personal addresses, phone numbers, or names beyond the codes are stored or shown on this page. Associated organisation labels are recorded <b>as Erik stated them</b>; <b>no affiliation, employment, or endorsement is claimed or verified</b> for any label. Timelines are Erik's statements, labelled as such, not independently verified findings. Click a card to load its code into the node converter below.</p>
 <label>Filter registry<input id="agentFilter" placeholder="type a code, e.g. GNH"></label>
@@ -373,5 +383,7 @@ $("drieToggle").onclick=()=>{drieRunning=!drieRunning;if(drieRunning)drieT0=perf
 $("drieExport").onclick=()=>{const gain=+$("drieGain").value;const records=[];for(let i=0;i<8;i++)records.push(drieStep(i*0.25,gain));
 const blob=new Blob([JSON.stringify({lineage:[{node_id:"DRIE-G01-ROOT",generation:1,direction:"CW",parent_id:null},{node_id:"DRIE-G02-COUNTER",generation:2,direction:"CCW",parent_id:"DRIE-G01-ROOT"}],records},null,2)],{type:"application/json"});
 const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="drie-telemetry.json";a.click();logEvent("EXPORT","DRIE telemetry JSON downloaded (local, simulated)")};
+$("hostShareReq").onclick=()=>{$("hostOut").innerHTML="<p>Request recorded in-tab only → <b>DENIED by default</b>. No host contacted, nothing transmitted. Erik explicit approval required for any change.</p>";logEvent("DENY","active-host sharing request denied by default (simulated, UNVERIFIED report)")};
+$("hostIsolate").onclick=()=>{$("hostOut").innerHTML="<p>Isolation (simulated): namespace sealed · quota ceiling enforced · sharing <b>DENY</b> · approval gate closed · external_actions_enabled=false</p>";logEvent("ISOLATE","erik-compartment namespace sealed (simulated)")};
 logEvent("BOOT","parallel reality compartment injunction shared-host server v1.3.1 — SIMULATED, external UNVERIFIED, external_actions_enabled=false");
 </script></body></html>

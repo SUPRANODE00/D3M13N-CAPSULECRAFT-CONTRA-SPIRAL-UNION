@@ -145,7 +145,7 @@ h1{font-size:clamp(38px,5.6vw,64px)!important}
 <div id="visor"></div><div id="prompt"></div>
 
 <header class="hud" id="top">
-<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.2.0 parallel reality compartment · blackletter + script menu introduction · blacklight posters</span>
+<span class="badge sim">SIMULATED WORLD</span><span class="badge">external_actions_enabled=false</span><span class="badge">human_approval_required=true</span><span class="badge">FreeBSD-first v1.1</span><span class="badge">OpenBSD Phase 2</span><span class="badge warn">EPSILON zero-spoof</span><span class="badge">v1.3.0 parallel reality compartment · blackletter + script menu introduction · blacklight posters</span>
 <h1><img class="headImg" src="assets/logo-d3mon-revolutions.jpg" alt="D3MON REVOLUTIONS logo">Reality POV World</h1><div class="shadow-tagline" style="font-size:clamp(26px,3.4vw,40px)">Death in the Shadow — Humanoid Avatar × DS Daemon Radar</div>
 <div class="sub">GTA-style third-person POV over a simulated Houston grid wired to a global server map. By <b>Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</b>. The Avatar visualizes, the Cortex reasons, <b>EPSILON establishes what infrastructure can prove</b> — every server here is <b>UNVERIFIED</b> until its real verification succeeds. No real tracking, no live feed. <a href="index.html">← Spiral dashboard</a> · <a href="avatar.html">Avatar Cortex</a> · <a href="console.html">Live Online Console</a> · <a href="compartment.html">Parallel Reality Compartment</a></div>
 <div>
@@ -884,7 +884,7 @@ function damage(n,why){if(armor>0){const absorbed=Math.min(armor,n*.65);
  if(health<=0){health=65;armor=25;avatar.position.set(0,0,18);heat=0;wanted=0;syncPatrol();
   log('Wasted (simulated) — respawn at Houston origin, heat cleared');}
  else log('Impact damage · health '+health.toFixed(0)+' armor '+armor.toFixed(0)+' · '+why);}
-function serializeSave(){return{version:'1.2.0',state:'SIMULATED',
+function serializeSave(){return{version:'1.3.0',state:'SIMULATED',
  external_actions_enabled:false,saved_at:new Date().toISOString(),
  cash,garage,weapons:{loadout:LOADOUTS[loadoutIdx].name,loadoutIdx,ammo},
  missions:{missionIdx,missionId:mission().id},xp,health,armor,wanted,heat,

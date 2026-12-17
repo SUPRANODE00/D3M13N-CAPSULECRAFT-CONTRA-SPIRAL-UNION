@@ -54,6 +54,13 @@ A connected browser gamepad, if you use one, is your own device only and nothing
 <button id="muteBtn" class="alt" disabled>Mute</button>
 <canvas id="stick" width="110" height="110" aria-label="2D stick visualizer raw vs filtered" style="vertical-align:middle;background:#0b0720;border:1px solid var(--line);border-radius:10px"></canvas>
 <span class="mut">stick HUD: red=raw, green=filtered, gold=deadzone · FPS <b id="fps">—</b></span>
+<div class="lr" style="max-width:520px">
+<button id="pillFloat" class="alt">FLOAT ON</button><button id="pillDz" class="alt">DZ 0.18</button><button id="pillRad" class="alt">RAD 19</button></div>
+<div class="lr" style="max-width:520px">
+<button data-act="jump">Jump</button><button data-act="sprint">Sprint (hold)</button><button data-act="interact">Interact</button></div>
+<label><input type="checkbox" id="haptics" checked style="width:auto"> Haptics (navigator.vibrate 18ms button / 10ms stick rim, after your tap)</label>
+<label><input type="checkbox" id="floatingOrigin" checked style="width:auto"> Floating-origin touch sticks (off = fixed anchors)</label>
+<label>Camera sensitivity <b id="sensVal">1.0</b><input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
 <label><input type="checkbox" id="faceToggle" checked style="width:auto"> Face-button camera remap enabled (Triangle/Cross/Square/Circle → pitch/yaw)</label>
 </section>
 <div class="grid">
@@ -168,7 +175,27 @@ function drawStick(rawX,rawY,moveX,moveY,dz){
   c.strokeStyle="#22c55e";c.beginPath();c.moveTo(cx,cy);
   c.lineTo(cx+moveX*r,cy+moveY*r);c.stroke();c.lineWidth=1;
 }
-$("reset").onclick=()=>{posX=0;posZ=0;playerYaw=0;camYaw=0;camPitch=0.35;trail=[];};
+document.querySelectorAll("[data-act]").forEach(b=>{
+  const k=b.dataset.act;
+  const on=e=>{e.preventDefault();actHeld[k]=true;b.classList.add("on");
+    if($("haptics").checked&&navigator.vibrate)navigator.vibrate(18);
+    if(k==="jump"&&posY<=0)velY=0.24;
+    if(k==="interact"&&nearestPortal)interactName=nearestPortal.name;};
+  const off=()=>{actHeld[k]=false;b.classList.remove("on");};
+  b.addEventListener("pointerdown",on);b.addEventListener("pointerup",off);
+  b.addEventListener("pointerleave",off);b.addEventListener("pointercancel",off);
+});
+$("pillFloat").onclick=()=>{const c=$("floatingOrigin");c.checked=!c.checked;
+  $("pillFloat").textContent=c.checked?"FLOAT ON":"FLOAT OFF";
+  if($("haptics").checked&&navigator.vibrate)navigator.vibrate(14);};
+$("pillDz").onclick=()=>{dzIdx=(dzIdx+1)%3;$("dz").value=DZ_CYCLE[dzIdx];dzRing();
+  $("pillDz").textContent="DZ "+DZ_CYCLE[dzIdx].toFixed(2);
+  if($("haptics").checked&&navigator.vibrate)navigator.vibrate(14);};
+$("pillRad").onclick=()=>{radIdx=(radIdx+1)%3;radFactor=RAD_CYCLE[radIdx];
+  $("pillRad").textContent="RAD "+Math.round(radFactor*100);
+  if($("haptics").checked&&navigator.vibrate)navigator.vibrate(14);};
+$("sens").addEventListener("input",()=>{$("sensVal").textContent=parseFloat($("sens").value).toFixed(1);});
+$("reset").onclick=()=>{posX=0;posZ=0;posY=0;velY=0;playerYaw=0;camYaw=0;camPitch=0.35;trail=[];};
 $("trailBtn").onclick=()=>{trail=[];};
 addEventListener("gamepadconnected",e=>{$("padState").textContent="Gamepad: "+e.gamepad.id+" (your own device, this tab only)";});
 addEventListener("gamepaddisconnected",()=>{$("padState").textContent="Gamepad: none detected.";});
@@ -191,7 +218,8 @@ const PORTALS=["ZENITH-01","SOLAR-02","MANDALA-03","AXIS-04","ORACLE-05","ATLAS-
   .map((name,i)=>{const a=i/8*Math.PI*2;return{name,x:Math.sin(a)*8.6,z:Math.cos(a)*8.6,a};});
 const STARS=Array.from({length:220},(_,i)=>{const a=i*2.39996,r=26+(i%37);
   return[Math.sin(a)*r,-6+(i*7%29),Math.cos(a)*r];});
-let walkPhase=0, nearestPortal=null;
+let walkPhase=0, nearestPortal=null, posY=0, velY=0, interactName=null, rimLatched=false;
+const actHeld={jump:false,sprint:false,interact:false};
 function box(cam,cx,cy,cz,hx,hy,hz,yaw,col){
   const s=Math.sin(yaw),c=Math.cos(yaw);
   const L=[[-hx,-hy,-hz],[hx,-hy,-hz],[hx,hy,-hz],[-hx,hy,-hz],[-hx,-hy,hz],[hx,-hy,hz],[hx,hy,hz],[-hx,hy,hz]];
@@ -263,25 +291,29 @@ function draw(cam,t){
   const sw=Math.sin(walkPhase)*0.28, s=Math.sin(playerYaw), c=Math.cos(playerYaw);
   const off=(lx,lz)=>[posX+lx*c+lz*s, posZ-lx*s+lz*c];
   let q;
-  q=off(-0.14,sw); box(cam,q[0],0.42,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg L */
-  q=off(0.14,-sw); box(cam,q[0],0.42,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg R */
-  box(cam,posX,1.12,posZ,0.30,0.34,0.17,playerYaw,"#6d28d9");                     /* torso */
-  q=off(-0.42,-sw*0.8); box(cam,q[0],1.08,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95");/* arm L */
-  q=off(0.42,sw*0.8);  box(cam,q[0],1.08,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95"); /* arm R */
-  box(cam,posX,1.66,posZ,0.17,0.19,0.17,playerYaw,"#e7c9a9");                     /* head ~1.85 top */
-  q=off(0,0.20); box(cam,q[0],1.12,q[1],0.10,0.10,0.03,playerYaw,"#22d3ee");      /* chest core */
+  q=off(-0.14,sw); box(cam,q[0],0.42+posY,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg L */
+  q=off(0.14,-sw); box(cam,q[0],0.42+posY,q[1],0.11,0.42,0.13,playerYaw,"#1e293b");   /* leg R */
+  box(cam,posX,1.12+posY,posZ,0.30,0.34,0.17,playerYaw,"#6d28d9");                     /* torso */
+  q=off(-0.42,-sw*0.8); box(cam,q[0],1.08+posY,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95");/* arm L */
+  q=off(0.42,sw*0.8);  box(cam,q[0],1.08+posY,q[1],0.09,0.36,0.11,playerYaw,"#4c1d95"); /* arm R */
+  box(cam,posX,1.66+posY,posZ,0.17,0.19,0.17,playerYaw,"#e7c9a9");                     /* head ~1.85 top */
+  q=off(0,0.20); box(cam,q[0],1.12+posY,q[1],0.10,0.10,0.03,playerYaw,"#22d3ee");      /* chest core */
 }
 /* Dual virtual touch sticks (Android conversion mirror): left half move,
    right half camera, floating origin, Pointer Events pointerId tracking.
    Defaults in android/touch_sticks.c: deadzone 0.16 / curve 2.0; here the
    sliders apply to both sticks. */
 const touchSticks={left:null,right:null};
+let radFactor=0.19; const DZ_CYCLE=[0.10,0.16,0.25], RAD_CYCLE=[0.15,0.19,0.24]; let dzIdx=1,radIdx=1;
 function scenePos(e){const r=cv.getBoundingClientRect();
   return{x:(e.clientX-r.left)/r.width*cv.width,y:(e.clientY-r.top)/r.height*cv.height};}
 cv.addEventListener("pointerdown",e=>{
   const p=scenePos(e), side=p.x<cv.width/2?"left":"right";
   if(touchSticks[side])return;
-  touchSticks[side]={id:e.pointerId,ax:p.x,ay:p.y,x:p.x,y:p.y};
+  const floating=$("floatingOrigin").checked;
+  touchSticks[side]={id:e.pointerId,
+    ax:floating?p.x:(side==="left"?cv.width*0.25:cv.width*0.75),
+    ay:floating?p.y:cv.height*0.75,x:p.x,y:p.y};
   cv.setPointerCapture(e.pointerId); e.preventDefault();
 });
 cv.addEventListener("pointermove",e=>{
@@ -293,14 +325,14 @@ const touchEnd=e=>{for(const side of["left","right"])
 cv.addEventListener("pointerup",touchEnd); cv.addEventListener("pointercancel",touchEnd);
 function touchRaw(st){
   if(!st)return null;
-  const maxR=cv.height*0.20;
+  const maxR=cv.height*radFactor;
   let dx=(st.x-st.ax)/maxR, dy=(st.y-st.ay)/maxR;
   const m=Math.hypot(dx,dy); if(m>1){dx/=m;dy/=m;}
   return{rawX:Math.max(0,Math.min(255,Math.round(128+dx*127))),
          rawY:Math.max(0,Math.min(255,Math.round(128+dy*127)))};
 }
 function drawTouchSticks(){
-  const maxR=cv.height*0.20;
+  const maxR=cv.height*radFactor;
   for(const side of["left","right"]){const st=touchSticks[side]; if(!st)continue;
     ctx.strokeStyle=side==="left"?"rgba(34,211,238,.9)":"rgba(217,70,239,.9)"; ctx.lineWidth=2;
     ctx.beginPath();ctx.arc(st.ax,st.ay,maxR,0,7);ctx.stroke();
@@ -341,12 +373,18 @@ function frame(){
   if(tRight){tRightF=filterNub(tRight.rawX,tRight.rawY,dz,curve);
     camX=Math.max(-1,Math.min(1,camX+tRightF.moveX));
     camY=Math.max(-1,Math.min(1,camY+tRightF.moveY));}
-  camYaw+=camX*0.045;
+  camYaw+=camX*0.045*parseFloat($("sens").value);
   const gp2=navigator.getGamepads?[...navigator.getGamepads()].find(Boolean):null;
   if(faceHeld.L||keys["q"]||(gp2&&gp2.buttons[4]&&gp2.buttons[4].pressed))camYaw-=0.04;
   if(faceHeld.R||keys["e"]||(gp2&&gp2.buttons[5]&&gp2.buttons[5].pressed))camYaw+=0.04;
-  camPitch=Math.max(PITCH_MIN,Math.min(PITCH_MAX,camPitch+camY*0.035));
-  const {velX,velZ}=compute3DMove(moveX,moveY,camYaw,SPEED);
+  camPitch=Math.max(PITCH_MIN,Math.min(PITCH_MAX,camPitch+camY*0.035*parseFloat($("sens").value)));
+  const speedNow=(actHeld.sprint||keys["shift"])?0.26:SPEED;
+  const {velX,velZ}=compute3DMove(moveX,moveY,camYaw,speedNow);
+  if(posY>0||velY>0){posY+=velY;velY-=0.014;if(posY<0){posY=0;velY=0;}}
+  const rimMag=Math.hypot(moveX,moveY);
+  if(rimMag>=0.98&&!rimLatched){rimLatched=true;
+    if($("haptics").checked&&navigator.vibrate)navigator.vibrate(10);}
+  if(rimMag<0.90)rimLatched=false;
   posX+=velX; posZ+=velZ;
   if(velX*velX+velZ*velZ>1e-6){playerYaw=Math.atan2(velX,velZ);
     if(!trail.length||Math.hypot(posX-trail[trail.length-1][0],posZ-trail[trail.length-1][1])>0.15){
@@ -368,9 +406,12 @@ function frame(){
     "Filtered: ("+(moveX>=0?"+":"")+moveX.toFixed(3)+", "+(moveY>=0?"+":"")+moveY.toFixed(3)+")   Cam: ("+(camX>=0?"+":"")+camX+", "+(camY>=0?"+":"")+camY+")\n"+
     "Vel XZ  : ("+(velX>=0?"+":"")+velX.toFixed(3)+", "+(velZ>=0?"+":"")+velZ.toFixed(3)+")   Pos XZ: ("+(posX>=0?"+":"")+posX.toFixed(2)+", "+(posZ>=0?"+":"")+posZ.toFixed(2)+")\n"+
     "CamYaw  : "+camYaw.toFixed(2)+" rad   CamPitch: "+camPitch.toFixed(2)+" rad (clamp 0.08–1.25)   PlayerYaw: "+playerYaw.toFixed(2)+"\n"+
+    "FPS "+fpsSmooth.toFixed(0)+"  L raw "+rawX+","+rawY+"  R raw "+(tRight?tRight.rawX+","+tRight.rawY:"128,128")+"\n"+
     "Touch   : L "+(tLeft?("("+tLeft.rawX+","+tLeft.rawY+") f("+(moveX>=0?"+":"")+moveX.toFixed(2)+","+(moveY>=0?"+":"")+moveY.toFixed(2)+")"):"—")+
       "  R "+(tRight?("("+tRight.rawX+","+tRight.rawY+") f("+(tRightF.moveX>=0?"+":"")+tRightF.moveX.toFixed(2)+","+(tRightF.moveY>=0?"+":"")+tRightF.moveY.toFixed(2)+")"):"—")+"\n"+
-    "Gateway : "+(nearestPortal?nearestPortal.name+"  "+nearestPortal.d.toFixed(2)+" m"+(nearestPortal.d<2.2?"  ◈ NEAR (simulated, no teleport)":""):"—")+"\n"+
+    "Gateway : "+(nearestPortal?nearestPortal.name+"  "+nearestPortal.d.toFixed(2)+" m"+(nearestPortal.d<2.2?"  ◈ NEAR (simulated, no teleport)":""):"—")+
+      (interactName?"  Interact ◈ "+interactName+" (simulated)":"")+
+      "  Y:"+posY.toFixed(2)+(actHeld.sprint?"  SPRINT":"")+"\n"+
     "SIMULATED · external_actions_enabled=false";
   requestAnimationFrame(frame);
 }

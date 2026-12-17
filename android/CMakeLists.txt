@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.18)
+project(touch_sticks C)
+add_library(touch_sticks SHARED touch_sticks.c touch_overlay_gles.c touch_hud_text.c jni_bridge.c)
+target_compile_options(touch_sticks PRIVATE -O2 -Wall)
+target_link_libraries(touch_sticks android GLESv2 m)

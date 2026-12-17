@@ -15,6 +15,7 @@ typedef struct {
     uint8_t rawX, rawY;     /* 0..255, center 128 — PSP Lx/Ly convention */
     float x, y;             /* filtered -1..+1 */
 } VirtualStick;
+enum { BTN_JUMP=1<<0, BTN_SPRINT=1<<1, BTN_INTERACT=1<<2 };
 typedef struct {
     VirtualStick left;      /* movement */
     VirtualStick right;     /* camera */
@@ -23,6 +24,9 @@ typedef struct {
     float deadzone;         /* 0.16 */
     float curve;            /* 2.0 */
     bool floatingOrigin;
+    float screenWidth, screenHeight; /* aliases kept in sync with screenW/H */
+    uint32_t heldButtons, pressedButtons, releasedButtons;
+    int32_t buttonPointerId[3];      /* JUMP/SPRINT/INTERACT, -1 = free */
 } DualTouchController;
 struct AInputEvent;
 void TouchCtrl_Init(DualTouchController *c, float screenW, float screenH);
@@ -30,6 +34,15 @@ void TouchCtrl_Resize(DualTouchController *c, float screenW, float screenH);
 /* Returns 1 if event consumed. Handles AMotionEvent multi-touch and
    AINPUT_SOURCE_JOYSTICK passthrough. */
 int TouchCtrl_HandleInput(DualTouchController *c, const struct AInputEvent *event);
+/* Shared raw path (JNI + AMotionEvent). actionMasked uses AMOTION_EVENT_ACTION_*
+   values: 0 DOWN,1 UP,2 MOVE,3 CANCEL,5 POINTER_DOWN,6 POINTER_UP. */
+int TouchCtrl_ProcessRawTouch(DualTouchController *c, int actionMasked,
+                              int32_t pointerId, float x, float y);
+/* Call at frame start after consuming pressed/released edges. */
+void TouchCtrl_BeginFrame(DualTouchController *c);
+/* Button hitbox center/radius in px: index 0 JUMP,1 SPRINT,2 INTERACT. */
+void TouchCtrl_ButtonHitbox(const DualTouchController *c, int index,
+                            float *cx, float *cy, float *r);
 void TouchCtrl_Compute3DMove(const DualTouchController *c, float cameraYawRad,
                              float speed, float *outVelX, float *outVelZ);
 #endif

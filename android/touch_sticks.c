@@ -10,10 +10,13 @@ static void stick_reset(VirtualStick *s){
 void TouchCtrl_Init(DualTouchController *c, float screenW, float screenH){
     stick_reset(&c->left); stick_reset(&c->right);
     c->deadzone=0.16f; c->curve=2.0f; c->floatingOrigin=true;
+    c->heldButtons=c->pressedButtons=c->releasedButtons=0;
+    c->buttonPointerId[0]=c->buttonPointerId[1]=c->buttonPointerId[2]=-1;
     TouchCtrl_Resize(c,screenW,screenH);
 }
 void TouchCtrl_Resize(DualTouchController *c, float screenW, float screenH){
     c->screenW=screenW; c->screenH=screenH;
+    c->screenWidth=screenW; c->screenHeight=screenH;
     c->maxRadiusPx=0.20f*screenH;
     if(c->maxRadiusPx<1.0f)c->maxRadiusPx=1.0f;
 }
@@ -47,6 +50,68 @@ static void stick_update(DualTouchController *c, VirtualStick *s, float px, floa
 static VirtualStick *stick_for(DualTouchController *c, float px){
     return px < c->screenW*0.5f ? &c->left : &c->right; /* left half move, right half camera */
 }
+
+void TouchCtrl_ButtonHitbox(const DualTouchController *c, int index,
+                            float *cx, float *cy, float *r){
+    /* Right side, above the camera-stick zone */
+    static const float fx[3]={0.93f,0.82f,0.93f};
+    static const float fy[3]={0.52f,0.62f,0.72f};
+    if(index<0)index=0;
+    if(index>2)index=2;
+    *cx=fx[index]*c->screenWidth; *cy=fy[index]*c->screenHeight;
+    *r=0.075f*c->screenHeight;
+}
+void TouchCtrl_BeginFrame(DualTouchController *c){
+    c->pressedButtons=0; c->releasedButtons=0;
+}
+static int button_at(DualTouchController *c, float x, float y){
+    for(int i=0;i<3;i++){ float cx,cy,r; TouchCtrl_ButtonHitbox(c,i,&cx,&cy,&r);
+        float dx=x-cx, dy=y-cy;
+        if(dx*dx+dy*dy<=r*r) return i; }
+    return -1;
+}
+int TouchCtrl_ProcessRawTouch(DualTouchController *c, int actionMasked,
+                              int32_t pointerId, float x, float y){
+    if(!c) return 0;
+    switch(actionMasked){
+    case 3: /* ACTION_CANCEL: no meaningful pointer index — reset all */
+        stick_reset(&c->left); stick_reset(&c->right);
+        c->releasedButtons|=c->heldButtons; c->heldButtons=0;
+        c->buttonPointerId[0]=c->buttonPointerId[1]=c->buttonPointerId[2]=-1;
+        return 1;
+    case 0: case 5: { /* DOWN / POINTER_DOWN */
+        int b=button_at(c,x,y);
+        if(b>=0 && c->buttonPointerId[b]<0){
+            c->buttonPointerId[b]=pointerId;
+            static const uint32_t bits[3]={BTN_JUMP,BTN_SPRINT,BTN_INTERACT};
+            uint32_t bit=bits[b];
+            if(!(c->heldButtons&bit)) c->pressedButtons|=bit;
+            c->heldButtons|=bit;
+            return 1;
+        }
+        VirtualStick *st=stick_for(c,x);
+        if(st->active) return 0;
+        st->pointerId=pointerId; st->active=true;
+        st->anchorX=c->floatingOrigin?x:(x<c->screenWidth*0.5f?c->screenWidth*0.25f:c->screenWidth*0.75f);
+        st->anchorY=c->floatingOrigin?y:c->screenHeight*0.75f;
+        stick_update(c,st,x,y);
+        return 1; }
+    case 2: /* MOVE */
+        if(c->left.active&&c->left.pointerId==pointerId) stick_update(c,&c->left,x,y);
+        if(c->right.active&&c->right.pointerId==pointerId) stick_update(c,&c->right,x,y);
+        return 1;
+    case 1: case 6: /* UP / POINTER_UP */
+        if(c->left.pointerId==pointerId) stick_reset(&c->left);
+        if(c->right.pointerId==pointerId) stick_reset(&c->right);
+        for(int i=0;i<3;i++) if(c->buttonPointerId[i]==pointerId){
+            c->buttonPointerId[i]=-1;
+            static const uint32_t bits[3]={BTN_JUMP,BTN_SPRINT,BTN_INTERACT};
+            c->heldButtons&=~bits[i]; c->releasedButtons|=bits[i];
+        }
+        return 1;
+    default: return 0;
+    }
+}
 int TouchCtrl_HandleInput(DualTouchController *c, const AInputEvent *event){
     if(!c||!event) return 0;
     int32_t source=AInputEvent_getSource(event);
@@ -70,45 +135,23 @@ int TouchCtrl_HandleInput(DualTouchController *c, const AInputEvent *event){
     if(AInputEvent_getType(event)!=AINPUT_EVENT_TYPE_MOTION) return 0;
     int32_t action=AMotionEvent_getAction(event);
     int32_t masked=action & AMOTION_EVENT_ACTION_MASK;
-    /* Bug-fix vs naive paste: ACTION_CANCEL has no meaningful pointer index;
-       reset BOTH sticks instead of indexing a possibly-invalid pointer. */
-    if(masked==AMOTION_EVENT_ACTION_CANCEL){
-        stick_reset(&c->left); stick_reset(&c->right); return 1;
-    }
     size_t count=AMotionEvent_getPointerCount(event);
-    if(masked==AMOTION_EVENT_ACTION_DOWN||masked==AMOTION_EVENT_ACTION_POINTER_DOWN){
-        int idx=(action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK)
-                >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
-        if(idx<0||(size_t)idx>=count) return 0;
-        float px=AMotionEvent_getX(event,idx), py=AMotionEvent_getY(event,idx);
-        VirtualStick *s=stick_for(c,px);
-        if(s->active) return 0; /* half already claimed */
-        s->pointerId=AMotionEvent_getPointerId(event,idx);
-        s->active=true;
-        s->anchorX=c->floatingOrigin?px:(px<c->screenW*0.5f?c->screenW*0.25f:c->screenW*0.75f);
-        s->anchorY=c->floatingOrigin?py:c->screenH*0.75f;
-        stick_update(c,s,px,py);
-        return 1;
-    }
     if(masked==AMOTION_EVENT_ACTION_MOVE){
-        for(size_t i=0;i<count;i++){
-            int32_t id=AMotionEvent_getPointerId(event,i);
-            float px=AMotionEvent_getX(event,i), py=AMotionEvent_getY(event,i);
-            if(c->left.active&&c->left.pointerId==id) stick_update(c,&c->left,px,py);
-            if(c->right.active&&c->right.pointerId==id) stick_update(c,&c->right,px,py);
-        }
-        return 1;
+        int handled=0;
+        for(size_t i=0;i<count;i++)
+            handled|=TouchCtrl_ProcessRawTouch(c,masked,
+                AMotionEvent_getPointerId(event,i),
+                AMotionEvent_getX(event,i),AMotionEvent_getY(event,i));
+        return handled;
     }
-    if(masked==AMOTION_EVENT_ACTION_UP||masked==AMOTION_EVENT_ACTION_POINTER_UP){
-        int idx=(action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK)
-                >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
-        if(idx<0||(size_t)idx>=count) return 0;
-        int32_t id=AMotionEvent_getPointerId(event,idx);
-        if(c->left.pointerId==id) stick_reset(&c->left);
-        if(c->right.pointerId==id) stick_reset(&c->right);
-        return 1;
-    }
-    return 0;
+    if(masked==AMOTION_EVENT_ACTION_CANCEL)
+        return TouchCtrl_ProcessRawTouch(c,masked,-1,0,0);
+    int idx=(action & AMOTION_EVENT_ACTION_POINTER_INDEX_MASK)
+            >> AMOTION_EVENT_ACTION_POINTER_INDEX_SHIFT;
+    if(idx<0||(size_t)idx>=count) return 0;
+    return TouchCtrl_ProcessRawTouch(c,masked,
+        AMotionEvent_getPointerId(event,idx),
+        AMotionEvent_getX(event,idx),AMotionEvent_getY(event,idx));
 }
 void TouchCtrl_Compute3DMove(const DualTouchController *c, float cameraYawRad,
                              float speed, float *outVelX, float *outVelZ){

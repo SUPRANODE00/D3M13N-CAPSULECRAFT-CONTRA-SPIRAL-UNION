@@ -80,6 +80,31 @@ class TestPspInput(unittest.TestCase):
             self.assertIn(tok,c)
         for tok in ("UNVERIFIED","libtouch_sticks.so","0.18","0.16"): self.assertIn(tok,r)
         for tok in ("touchSticks","floating-origin movement stick","drawTouchSticks"): self.assertIn(tok,b)
+    def test_jni_gles_haptics(self):
+        j=(ROOT/"android/jni_bridge.c").read_text(); t=(ROOT/"android/touch_sticks.c").read_text()
+        k=(ROOT/"android/TouchStickSurfaceView.kt").read_text()
+        m=(ROOT/"android/AndroidManifest.xml").read_text(); b=(ROOT/"psp.html").read_text()
+        for tok in ("JNI_OnLoad","vibrateHaptic","mat4_multiply","nativeSetSettings","0.24f","0.014f","call_haptic(18)","call_haptic(10)"):
+            self.assertIn(tok,j)
+        for tok in ("TouchCtrl_ProcessRawTouch","TouchCtrl_BeginFrame","BTN_JUMP","pressedButtons"):
+            self.assertIn(tok,t)
+        for tok in ("VibratorManager","VibrationEffect"): self.assertIn(tok,k)
+        for tok in ("VIBRATE","sensorLandscape","configChanges"): self.assertIn(tok,m)
+        for tok in ("data-act","navigator.vibrate(18)","floatingOrigin","interactName"): self.assertIn(tok,b)
+        self.assertTrue((ROOT/"android/CMakeLists.txt").exists())
+        self.assertTrue((ROOT/"android/MainActivity.kt").exists())
+    def test_hud_pills_packaging(self):
+        h=(ROOT/"android/touch_hud_text.c").read_text(); j=(ROOT/"android/jni_bridge.c").read_text()
+        m=(ROOT/"android/AndroidManifest.xml").read_text(); a=(ROOT/"android/MainActivity.kt").read_text()
+        b=(ROOT/"psp.html").read_text(); cm=(ROOT/"android/CMakeLists.txt").read_text()
+        for tok in ("TouchHud_RenderGLES","TouchHud_HandleSettingsTap","0.10f,0.16f,0.25f","0.15f,0.19f,0.24f"):
+            self.assertIn(tok,h)
+        for tok in ("TouchHud_InitGLES","call_haptic(14)","CLOCK_MONOTONIC"): self.assertIn(tok,j)
+        self.assertIn("http://schemas.android.com/apk/res/android",m)
+        self.assertIn("D3M13N Touch Sticks",m)
+        self.assertIn("LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES",a)
+        for tok in ("pillFloat","pillDz","pillRad","DZ_CYCLE"): self.assertIn(tok,b)
+        self.assertIn("touch_hud_text.c",cm)
     def test_browser_mirror_constants(self):
         h = (ROOT/"psp.html").read_text()
         for tok in ("SIMULATED","external_actions_enabled=false","0.18","2.2","PITCH_MIN=0.08","PITCH_MAX=1.25","camX*0.045","camY*0.035"):
